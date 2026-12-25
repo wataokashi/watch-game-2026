@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WATCH DUNGEON</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #050608;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 6px;
+  }
+
+  /* Watch筐体（PC・スマホ向け表示） */
+  .watch-case {
+    width: 260px;
+    height: 340px;
+    max-width: 100%;
+    background: #0b0c10;
+    border-radius: 40px;
+    border: 4px solid #2c2f36;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    padding: 12px 12px 14px;
+    color: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Apple Watch等の極小画面では枠を省いて全画面フィット */
+  @media (max-width: 300px) {
+    body { padding: 0; background: #0b0c10; }
+    .watch-case {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      padding: 6px 8px 8px;
+    }
+  }
+
+  /* ヘッダー */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #9aa3b2;
+    padding: 0 2px;
+  }
+
+  .floor-badge {
+    color: #4fd1c5;
+    font-size: 13px;
+  }
+
+  .stat-btn {
+    background: #1f242d;
+    border: 1px solid #353c4a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 2px 7px;
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .stat-btn:active { transform: scale(0.94); }
+
+  /* プレイヤーステータス */
+  .player-bar {
+    background: #151820;
+    border-radius: 10px;
+    padding: 5px 8px;
+    margin-top: 3px;
+  }
+
+  .hp-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .bar-bg {
+    width: 100%;
+    height: 5px;
+    background: #2b303b;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #22c55e);
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+
+  .mini-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3px;
+    font-size: 10px;
+    color: #cbd5e1;
+  }
+
+  .sp-dots {
+    letter-spacing: 2px;
+    color: #fbbf24;
+  }
+
+  /* 仲間スロット（最大3人） */
+  .party-bar {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 4px;
+    min-height: 20px;
+  }
+
+  .ally-slot {
+    flex: 1;
+    background: #141821;
+    border: 1px solid #262d3d;
+    border-radius: 8px;
+    padding: 2px 4px;
+    font-size: 10px;
+    color: #64748b;
+    text-align: center;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+
+  .ally-slot.joined {
+    color: #e2e8f0;
+    border-color: #475569;
+    background: #1d2433;
+  }
+
+  .ally-slot.acting {
+    transform: scale(1.08);
+    border-color: #fbbf24;
+    background: #362a14;
+    color: #fef08a;
+  }
+
+  /* 中央ステージ */
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2px;
+    text-align: center;
+  }
+
+  .enemy-hp-wrap {
+    width: 86%;
+    margin-bottom: 3px;
+    min-height: 17px;
+  }
+
+  .enemy-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #fca5a5;
+    margin-bottom: 2px;
+  }
+
+  .enemy-bar-fill {
+    height: 100%;
+    background: #f43f5e;
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+
+  .icon-box {
+    font-size: 38px;
+    line-height: 1.05;
+    margin: 2px 0;
+  }
+
+  .buff-badge {
+    font-size: 9px;
+    color: #93c5fd;
+    min-height: 12px;
+  }
+
+  .log-text {
+    font-size: 11px;
+    line-height: 1.3;
+    color: #e2e8f0;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+
+  /* ポップアップ文字 */
+  .float-num {
+    position: absolute;
+    top: 26%;
+    font-size: 14px;
+    font-weight: 900;
+    pointer-events: none;
+    animation: popUp 0.65s ease-out forwards;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+  }
+
+  @keyframes popUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
+  }
+
+  .shake { animation: shakeAnim 0.2s ease; }
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* 2択ボタン */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .choice-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 5px 8px;
+    border-radius: 14px;
+    border: 1.5px solid #334155;
+    background: #1e2430;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+  }
+
+  .choice-btn:active:not(:disabled) { transform: scale(0.96); }
+  .choice-btn:disabled { opacity: 0.5; cursor: default; }
+
+  .btn-main {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .btn-sub {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 1px;
+  }
+
+  /* カラーバリエーション */
+  .btn-atk  { background: #2b1d24; border-color: #f43f5e; }
+  .btn-skl  { background: #2c2414; border-color: #f59e0b; }
+  .btn-def  { background: #162636; border-color: #38bdf8; }
+  .btn-ally { background: #152b27; border-color: #2dd4bf; }
+  .btn-N    { background: #1e2430; border-color: #64748b; }
+  .btn-R    { background: #16253b; border-color: #3b82f6; }
+  .btn-SR   { background: #2a193d; border-color: #a855f7; }
+  .btn-UR   { background: #362811; border-color: #eab308; }
+
+  /* ビルド＆仲間詳細モーダル */
+  .modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 12, 16, 0.97);
+    padding: 14px 12px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 10;
+  }
+  .modal.open { display: flex; }
+
+  .modal-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #4fd1c5;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  .ally-card {
+    background: #171c26;
+    border: 1px solid #2dd4bf;
+    border-radius: 8px;
+    padding: 4px 7px;
+    margin-top: 4px;
+    font-size: 10px;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    padding: 1px 5px;
+    margin: 2px 3px 2px 0;
+    font-size: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="watch-case">
+  <!-- ヘッダー -->
+  <div class="header">
+    <span class="floor-badge" id="floorText">B1F</span>
+    <span id="bestText">BEST: B1F</span>
+    <button class="stat-btn" id="openStatBtn" type="button">📊 仲間/装備</button>
+  </div>
+
+  <!-- プレイヤー情報 -->
+  <div class="player-bar">
+    <div class="hp-row">
+      <span id="hpText">HP 50/50</span>
+      <span class="sp-dots" id="spText">○○○</span>
+    </div>
+    <div class="bar-bg">
+      <div class="bar-fill" id="hpBar" style="width: 100%;"></div>
+    </div>
+    <div class="mini-stats">
+      <span id="atkDefText">⚔️8 🛡️1</span>
+      <span id="critText">⚡10%</span>
+    </div>
+  </div>
+
+  <!-- 仲間スロット（3枠） -->
+  <div class="party-bar" id="partyBar">
+    <div class="ally-slot" id="allySlot0">・</div>
+    <div class="ally-slot" id="allySlot1">・</div>
+    <div class="ally-slot" id="allySlot2">・</div>
+  </div>
+
+  <!-- 中央ステージ -->
+  <div class="stage" id="stage">
+    <div class="enemy-hp-wrap" id="enemyHpWrap" style="visibility: hidden;">
+      <div class="enemy-name" id="enemyName">スライム</div>
+      <div class="bar-bg">
+        <div class="enemy-bar-fill" id="enemyHpBar" style="width: 100%;"></div>
+      </div>
+    </div>
+    <div class="icon-box" id="stageIcon">⌚</div>
+    <div class="buff-badge" id="buffBadge"></div>
+    <div class="log-text" id="logText">仲間と進む2択ハクスラRPG</div>
+  </div>
+
+  <!-- 2択ボタン -->
+  <div class="choices">
+    <button class="choice-btn" id="btn1" type="button">
+      <span class="btn-main" id="btn1Main">冒険をはじめる</span>
+      <span class="btn-sub" id="btn1Sub">地下迷宮へ挑戦</span>
+    </button>
+    <button class="choice-btn" id="btn2" type="button">
+      <span class="btn-main" id="btn2Main">あそびかた</span>
+      <span class="btn-sub" id="btn2Sub">仲間とルールを確認</span>
+    </button>
+  </div>
+
+  <!-- 仲間＆装備モーダル -->
+  <div class="modal" id="statModal">
+    <div class="modal-title">仲間 ＆ ビルド</div>
+    <div class="modal-body" id="modalBody"></div>
+    <button class="choice-btn btn-def" id="closeStatBtn" type="button" style="min-height: 36px; margin-top: 6px;">
+      <span class="btn-main">とじる</span>
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = "watch_dungeon_ally_best";
+  function getBestFloor() {
+    try { return Math.max(1, parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10)); }
+    catch { return 1; }
+  }
+  function saveBestFloor(f) {
+    try { localStorage.setItem(STORAGE_KEY, String(f)); }
+    catch {}
+  }
+
+  const el = {
+    floorText: document.getElementById("floorText"),
+    bestText: document.getElementById("bestText"),
+    hpText: document.getElementById("hpText"),
+    hpBar: document.getElementById("hpBar"),
+    spText: document.getElementById("spText"),
+    atkDefText: document.getElementById("atkDefText"),
+    critText: document.getElementById("critText"),
+    allySlots: [
+      document.getElementById("allySlot0"),
+      document.getElementById("allySlot1"),
+      document.getElementById("allySlot2"),
+    ],
+    enemyHpWrap: document.getElementById("enemyHpWrap"),
+    enemyName: document.getElementById("enemyName"),
+    enemyHpBar: document.getElementById("enemyHpBar"),
+    stage: document.getElementById("stage"),
+    stageIcon: document.getElementById("stageIcon"),
+    buffBadge: document.getElementById("buffBadge"),
+    logText: document.getElementById("logText"),
+    btn1: document.getElementById("btn1"),
+    btn1Main: document.getElementById("btn1Main"),
+    btn1Sub: document.getElementById("btn1Sub"),
+    btn2: document.getElementById("btn2"),
+    btn2Main: document.getElementById("btn2Main"),
+    btn2Sub: document.getElementById("btn2Sub"),
+    openStatBtn: document.getElementById("openStatBtn"),
+    statModal: document.getElementById("statModal"),
+    modalBody: document.getElementById("modalBody"),
+    closeStatBtn: document.getElementById("closeStatBtn"),
+  };
+
+  let state = {};
+  let bestFloor = getBestFloor();
+  let isBusy = false;
+  let action1 = null;
+  let action2 = null;
+
+  // === 特別スキル：仲間3人定義 ===
+  const ALLY_MASTER = [
+    {
+      id: "mage",
+      name: "炎魔導士",
+      icon: "🧙‍♀️",
+      role: "ダメージ魔法",
+      baseChance: 34,     // 基本発動率(%)
+      chancePerLv: 4,     // Lvごとの発動率増加(%)
+      maxChance: 70,
+      desc: (lv) => `行動後 確率で火球(${5 + lv * 4}+)ダメ`,
+    },
+    {
+      id: "healer",
+      name: "聖女",
+      icon: "👼",
+      role: "回復魔法",
+      baseChance: 32,
+      chancePerLv: 4,
+      maxChance: 68,
+      desc: (lv) => `行動後 確率でHP(${6 + lv * 4}+)回復`,
+    },
+    {
+      id: "sage",
+      name: "賢者",
+      icon: "🔮",
+      role: "強化/弱体魔法",
+      baseChance: 34,
+      chancePerLv: 4,
+      maxChance: 70,
+      desc: (lv) => `行動後 確率でATK+${2 + lv * 2}か敵弱体`,
+    },
+  ];
+
+  // 敵リスト
+  const ENEMIES = [
+    { name: "スライム", icon: "🟢", minF: 1 },
+    { name: "コウモリ", icon: "🦇", minF: 1 },
+    { name: "ゴブリン", icon: "👺", minF: 1 },
+    { name: "がいこつ", icon: "💀", minF: 3 },
+    { name: "オーク", icon: "👹", minF: 5 },
+    { name: "ゴースト", icon: "👻", minF: 7 },
+    { name: "デーモン", icon: "😈", minF: 10 },
+    { name: "ドラゴン", icon: "🐉", minF: 12 },
+  ];
+
+  const BOSSES = [
+    { name: "キングスライム", icon: "👑" },
+    { name: "死神", icon: "☠️" },
+    { name: "紅蓮の竜", icon: "🐲" },
+    { name: "深淵の魔王", icon: "👾" },
+  ];
+
+  // 通常スキル＆装備プール
+  const LOOT_POOL = [
+    { id: "atk",    icon: "⚔️", title: "剛剣",       base: 3,  desc: (v) => `攻撃力 +${v}`,              apply: (p, v) => { p.atk += v; } },
+    { id: "def",    icon: "🛡️", title: "聖盾",       base: 2,  desc: (v) => `防御 +${v} / HP回復`,        apply: (p, v) => { p.def += v; healPlayer(Math.ceil(p.maxHp * 0.2)); } },
+    { id: "hp",     icon: "❤️", title: "生命の器",   base: 14, desc: (v) => `最大HP +${v} & 回復`,       apply: (p, v) => { p.maxHp += v; healPlayer(v + 8); } },
+    { id: "crit",   icon: "⚡", title: "会心の指輪", base: 8,  desc: (v) => `会心率 +${v}%`,             apply: (p, v) => { p.crit = Math.min(85, p.crit + v); } },
+    { id: "vamp",   icon: "🩸", title: "吸血の牙",   base: 2,  desc: (v) => `攻撃時HP +${v}吸収`,        apply: (p, v) => { p.vamp += v; } },
+    { id: "double", icon: "🌪️", title: "連撃の極意", base: 10, desc: (v) => `追撃発生 +${v}%`,           apply: (p, v) => { p.doubleHit = Math.min(80, p.doubleHit + v); } },
+    { id: "skill",  icon: "🔥", title: "必殺強化",   base: 4,  desc: (v) => `必殺倍率 +${(v*0.1).toFixed(1)}x`, apply: (p, v) => { p.skillMult = +(p.skillMult + v * 0.1).toFixed(1); } },
+    { id: "thorn",  icon: "🌵", title: "反撃の鎧",   base: 3,  desc: (v) => `被弾時 ${v} ダメ反射`,       apply: (p, v) => { p.thorns += v; } },
+  ];
+
+  const RARITIES = [
+    { code: "N",  label: "",       mult: 1.0, weight: 55 },
+    { code: "R",  label: "上質な", mult: 1.5, weight: 30 },
+    { code: "SR", label: "英雄の", mult: 2.2, weight: 12 },
+    { code: "UR", label: "伝説の", mult: 3.0, weight: 3  },
+  ];
+
+  function resetPlayer() {
+    state = {
+      floor: 0,
+      kills: 0,
+      hp: 50,
+      maxHp: 50,
+      atk: 8,
+      def: 1,
+      crit: 10,
+      vamp: 0,
+      doubleHit: 0,
+      thorns: 0,
+      skillMult: 2.0,
+      sp: 0,
+      maxSp: 3,
+      battleAtkBuff: 0,
+      allies: [], // { id, name, icon, role, lv }
+      skills: [],
+      enemy: null,
+      guarding: false,
+    };
+  }
+
+  function getAllyChance(ally) {
+    const def = ALLY_MASTER.find((a) => a.id === ally.id);
+    return Math.min(def.maxChance, def.baseChance + (ally.lv - 1) * def.chancePerLv);
+  }
+
+  function addOrLevelAlly(allyId) {
+    const existing = state.allies.find((a) => a.id === allyId);
+    if (existing) {
+      existing.lv += 1;
+      spawnFloat(`${existing.icon}Lv${existing.lv}!`, "#2dd4bf");
+      return `${existing.icon}${existing.name}がLv${existing.lv}に成長！`;
+    }
+    const master = ALLY_MASTER.find((a) => a.id === allyId);
+    const created = { id: master.id, name: master.name, icon: master.icon, role: master.role, lv: 1 };
+    state.allies.push(created);
+    spawnFloat(`${created.icon}加入!`, "#2dd4bf");
+    return `${created.icon}${created.name}が仲間になった！`;
+  }
+
+  function updateUI() {
+    el.floorText.textContent = `B${Math.max(1, state.floor)}F`;
+    el.bestText.textContent = `BEST: B${bestFloor}F`;
+
+    const hpPct = Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100));
+    el.hpText.textContent = `HP ${state.hp}/${state.maxHp}`;
+    el.hpBar.style.width = `${hpPct}%`;
+
+    el.spText.textContent = "●".repeat(state.sp) + "○".repeat(state.maxSp - state.sp);
+
+    const atkDisplay = state.battleAtkBuff > 0
+      ? `⚔️${state.atk}+${state.battleAtkBuff}`
+      : `⚔️${state.atk}`;
+    el.atkDefText.textContent = `${atkDisplay} 🛡️${state.def}`;
+    el.critText.textContent = `⚡${state.crit}%`;
+
+    // 仲間スロット表示
+    for (let i = 0; i < 3; i++) {
+      const slot = el.allySlots[i];
+      const ally = state.allies[i];
+      if (ally) {
+        slot.textContent = `${ally.icon}Lv${ally.lv}`;
+        slot.classList.add("joined");
+      } else {
+        slot.textContent = "・";
+        slot.classList.remove("joined", "acting");
+      }
+    }
+
+    // 敵＆バフ/デバフ表示
+    if (state.enemy) {
+      el.enemyHpWrap.style.visibility = "visible";
+      el.enemyName.textContent = `${state.enemy.name} (HP ${state.enemy.hp})`;
+      const ePct = Math.max(0, (state.enemy.hp / state.enemy.maxHp) * 100);
+      el.enemyHpBar.style.width = `${ePct}%`;
+
+      const badges = [];
+      if (state.battleAtkBuff > 0) badges.push(`⬆️自ATK+${state.battleAtkBuff}`);
+      if (state.enemy.atkDebuff > 0) badges.push(`⬇️敵ATK-${state.enemy.atkDebuff}`);
+      el.buffBadge.textContent = badges.join(" / ");
+    } else {
+      el.enemyHpWrap.style.visibility = "hidden";
+      el.buffBadge.textContent = "";
+    }
+  }
+
+  function highlightAlly(index, active) {
+    if (el.allySlots[index]) {
+      el.allySlots[index].classList.toggle("acting", active);
+    }
+  }
+
+  function setChoices(c1, c2) {
+    el.btn1.className = `choice-btn ${c1.cls || ""}`;
+    el.btn1Main.textContent = c1.main;
+    el.btn1Sub.textContent = c1.sub || "";
+    action1 = c1.onClick;
+
+    el.btn2.className = `choice-btn ${c2.cls || ""}`;
+    el.btn2Main.textContent = c2.main;
+    el.btn2Sub.textContent = c2.sub || "";
+    action2 = c2.onClick;
+  }
+
+  function setBusy(flag) {
+    isBusy = flag;
+    el.btn1.disabled = flag;
+    el.btn2.disabled = flag;
+  }
+
+  function spawnFloat(text, color = "#ffffff") {
+    const node = document.createElement("div");
+    node.className = "float-num";
+    node.textContent = text;
+    node.style.color = color;
+    el.stage.appendChild(node);
+    setTimeout(() => node.remove(), 650);
+  }
+
+  function shakeIcon() {
+    el.stageIcon.classList.remove("shake");
+    void el.stageIcon.offsetWidth;
+    el.stageIcon.classList.add("shake");
+  }
+
+  function healPlayer(amount) {
+    const before = state.hp;
+    state.hp = Math.min(state.maxHp, state.hp + amount);
+    const healed = state.hp - before;
+    if (healed > 0) spawnFloat(`+${healed}`, "#4ade80");
+    return healed;
+  }
+
+  // === タイトル＆遊び方 ===
+  function showTitle() {
+    resetPlayer();
+    el.stageIcon.textContent = "⌚";
+    el.logText.textContent = "仲間3人と進む2択ハクスラRPG";
+    updateUI();
+
+    setChoices(
+      {
+        main: "⚔️ 冒険をはじめる",
+        sub: "地下迷宮へ挑戦",
+        cls: "btn-atk",
+        onClick: () => { resetPlayer(); nextFloor(); },
+      },
+      {
+        main: "📖 あそびかた",
+        sub: "仲間スキルを確認",
+        cls: "btn-def",
+        onClick: showHelp,
+      }
+    );
+  }
+
+  function showHelp() {
+    el.stageIcon.textContent = "🧙‍♀️";
+    el.logText.textContent = "特別スキルで仲間(最大3人)が加入！行動後に確率で魔法＆ランダムLvUP！";
+    setChoices(
+      {
+        main: "⚔️ さっそく始める",
+        sub: "B1Fからスタート",
+        cls: "btn-atk",
+        onClick: () => { resetPlayer(); nextFloor(); },
+      },
+      {
+        main: "↩️ タイトルへ",
+        sub: "もどる",
+        cls: "btn-N",
+        onClick: showTitle,
+      }
+    );
+  }
+
+  // === 次の階層へ ===
+  function nextFloor() {
+    state.floor += 1;
+    state.enemy = null;
+    state.battleAtkBuff = 0;
+    if (state.floor > bestFloor) {
+      bestFloor = state.floor;
+      saveBestFloor(bestFloor);
+    }
+    updateUI();
+
+    if (state.floor % 5 === 0) {
+      startBattle("boss");
+      return;
+    }
+
+    // 仲間が揃っていない時は「酒場イベント」も出現
+    const hasMissingAlly = state.allies.length < ALLY_MASTER.length;
+    const roll = Math.random();
+
+    if (roll < 0.52) {
+      startBattle("normal");
+    } else if (hasMissingAlly && roll < 0.65) {
+      eventTavern();
+    } else if (roll < 0.77) {
+      eventCrossroad();
+    } else if (roll < 0.87) {
+      eventChest();
+    } else if (roll < 0.94) {
+      eventFountain();
+    } else {
+      eventAltar();
+    }
+  }
+
+  // === 探索イベント（2択） ===
+  function eventTavern() {
+    const missing = ALLY_MASTER.filter((m) => !state.allies.some((a) => a.id === m.id));
+    if (missing.length === 0) {
+      eventCrossroad();
+      return;
+    }
+    const pick = missing[Math.floor(Math.random() * missing.length)];
+    el.stageIcon.textContent = pick.icon;
+    el.logText.textContent = `迷宮で${pick.name}に出会った！仲間に誘う？`;
+    setChoices(
+      {
+        main: `${pick.icon} ${pick.name}を誘う`,
+        sub: `特別スキル：${pick.role}`,
+        cls: "btn-ally",
+        onClick: () => {
+          el.logText.textContent = addOrLevelAlly(pick.id);
+          updateUI();
+          setBusy(true);
+          setTimeout(() => { setBusy(false); nextFloor(); }, 500);
+        },
+      },
+      {
+        main: "🍖 焚き火で休む",
+        sub: "HP40%回復して先へ進む",
+        cls: "btn-def",
+        onClick: () => {
+          healPlayer(Math.ceil(state.maxHp * 0.4));
+          updateUI();
+          setTimeout(nextFloor, 260);
+        },
+      }
+    );
+  }
+
+  function eventCrossroad() {
+    el.stageIcon.textContent = "🚪";
+    el.logText.textContent = "分かれ道だ。どちらへ進む？";
+    setChoices(
+      {
+        main: "🔥 強敵の気配",
+        sub: "エリート戦 (R以上確定)",
+        cls: "btn-SR",
+        onClick: () => startBattle("elite"),
+      },
+      {
+        main: "🌿 静かな小道",
+        sub: "HP30%回復して次へ",
+        cls: "btn-def",
+        onClick: () => {
+          healPlayer(Math.ceil(state.maxHp * 0.3));
+          updateUI();
+          setTimeout(nextFloor, 260);
+        },
+      }
+    );
+  }
+
+  function eventChest() {
+    el.stageIcon.textContent = "🧰";
+    el.logText.textContent = "古びた宝箱を見つけた！";
+    setChoices(
+      {
+        main: "🔓 宝箱をあける",
+        sub: "レア報酬 or ミミック",
+        cls: "btn-skl",
+        onClick: () => {
+          if (Math.random() < 0.72) {
+            offerLoot(1, "宝箱からスキルを発見！");
+          } else {
+            startBattle("mimic");
+          }
+        },
+      },
+      {
+        main: "🚶 通りすぎる",
+        sub: "安全にHP+10して次へ",
+        cls: "btn-N",
+        onClick: () => {
+          healPlayer(10);
+          updateUI();
+          setTimeout(nextFloor, 240);
+        },
+      }
+    );
+  }
+
+  function eventFountain() {
+    el.stageIcon.textContent = "⛲";
+    el.logText.textContent = "光る泉がある。どうする？";
+    setChoices(
+      {
+        main: "💧 泉の水を飲む",
+        sub: "大回復 or 少しダメージ",
+        cls: "btn-def",
+        onClick: () => {
+          if (Math.random() < 0.75) {
+            healPlayer(Math.ceil(state.maxHp * 0.55));
+            el.logText.textContent = "HPが大きく回復した！";
+          } else {
+            const dmg = Math.max(4, Math.floor(state.maxHp * 0.15));
+            state.hp = Math.max(1, state.hp - dmg);
+            spawnFloat(`-${dmg}`, "#f43f5e");
+            el.logText.textContent = "苦い水だった…腹痛！";
+          }
+          updateUI();
+          setBusy(true);
+          setTimeout(() => { setBusy(false); nextFloor(); }, 520);
+        },
+      },
+      {
+        main: "⚔️ 武器を清める",
+        sub: "確実に攻撃力 +2",
+        cls: "btn-atk",
+        onClick: () => {
+          state.atk += 2;
+          spawnFloat("ATK+2", "#fbbf24");
+          updateUI();
+          setTimeout(nextFloor, 280);
+        },
+      }
+    );
+  }
+
+  function eventAltar() {
+    const cost = Math.max(6, Math.floor(state.hp * 0.25));
+    el.stageIcon.textContent = "⛩️";
+    el.logText.textContent = "血の祭壇だ。力を求めるか？";
+    setChoices(
+      {
+        main: "🩸 血を捧げる",
+        sub: `HP-${cost} / SR以上確定`,
+        cls: "btn-UR",
+        onClick: () => {
+          state.hp = Math.max(1, state.hp - cost);
+          spawnFloat(`-${cost}`, "#f43f5e");
+          updateUI();
+          offerLoot(2, "祭壇が強力な力を授けた！");
+        },
+      },
+      {
+        main: "🙏 祈って進む",
+        sub: "SP全快 & HP+12",
+        cls: "btn-def",
+        onClick: () => {
+          state.sp = state.maxSp;
+          healPlayer(12);
+          updateUI();
+          setTimeout(nextFloor, 260);
+        },
+      }
+    );
+  }
+
+  // === バトル処理 ===
+  function startBattle(type) {
+    const f = state.floor;
+    let baseHp = 20 + f * 7 + Math.floor(f * f * 0.28);
+    let baseAtk = 5 + Math.floor(f * 1.75);
+    let name = "";
+    let icon = "";
+
+    if (type === "boss") {
+      const b = BOSSES[(Math.floor(f / 5) - 1) % BOSSES.length];
+      name = `BOSS ${b.name}`;
+      icon = b.icon;
+      baseHp = Math.floor(baseHp * 2.1);
+      baseAtk = Math.floor(baseAtk * 1.3);
+    } else if (type === "mimic") {
+      name = "ミミック";
+      icon = "👾";
+      baseHp = Math.floor(baseHp * 1.35);
+      baseAtk = Math.floor(baseAtk * 1.25);
+    } else {
+      const pool = ENEMIES.filter((e) => e.minF <= f);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      name = type === "elite" ? `強敵 ${pick.name}` : pick.name;
+      icon = pick.icon;
+      if (type === "elite") {
+        baseHp = Math.floor(baseHp * 1.45);
+        baseAtk = Math.floor(baseAtk * 1.2);
+      }
+    }
+
+    state.battleAtkBuff = 0;
+    state.enemy = {
+      type,
+      name,
+      icon,
+      hp: baseHp,
+      maxHp: baseHp,
+      atk: baseAtk,
+      atkDebuff: 0,
+    };
+    state.guarding = false;
+
+    el.stageIcon.textContent = icon;
+    el.logText.textContent = `${name} が現れた！`;
+    updateUI();
+    renderBattleChoices();
+  }
+
+  function renderBattleChoices() {
+    const canSkill = state.sp >= 2;
+    setChoices(
+      {
+        main: "⚔️ こうげき",
+        sub: "通常攻撃 (SP+1)",
+        cls: "btn-atk",
+        onClick: () => playerAction("attack"),
+      },
+      canSkill
+        ? {
+            main: "🔥 必殺スキル",
+            sub: `${state.skillMult}倍ダメ (SP-2)`,
+            cls: "btn-skl",
+            onClick: () => playerAction("skill"),
+          }
+        : {
+            main: "🛡️ まもる",
+            sub: "被ダメ半減・回復・SP+2",
+            cls: "btn-def",
+            onClick: () => playerAction("guard"),
+          }
+    );
+  }
+
+  function calcDamage(raw) {
+    const variance = 0.88 + Math.random() * 0.24;
+    return Math.max(1, Math.round(raw * variance));
+  }
+
+  function playerAction(mode) {
+    if (isBusy || !state.enemy) return;
+    setBusy(true);
+    state.guarding = false;
+
+    if (mode === "guard") {
+      state.guarding = true;
+      state.sp = Math.min(state.maxSp, state.sp + 2);
+      const recover = Math.max(4, Math.ceil(state.maxHp * 0.14));
+      healPlayer(recover);
+      el.logText.textContent = "防御体勢！体力を整えSPを溜めた。";
+      updateUI();
+      setTimeout(() => runAlliesPhase(0), 340);
+      return;
+    }
+
+    let mult = 1.0;
+    if (mode === "skill") {
+      state.sp -= 2;
+      mult = state.skillMult;
+    } else {
+      state.sp = Math.min(state.maxSp, state.sp + 1);
+    }
+
+    const totalAtk = state.atk + state.battleAtkBuff;
+    let dmg = calcDamage(totalAtk * mult);
+    let isCrit = Math.random() * 100 < state.crit;
+    if (isCrit) dmg = Math.round(dmg * 1.75);
+
+    let extra = 0;
+    if (Math.random() * 100 < state.doubleHit) {
+      extra = calcDamage(totalAtk * 0.65);
+      dmg += extra;
+    }
+
+    state.enemy.hp = Math.max(0, state.enemy.hp - dmg);
+    shakeIcon();
+    spawnFloat(isCrit ? `💥${dmg}` : `${dmg}`, isCrit ? "#fbbf24" : "#ffffff");
+
+    if (state.vamp > 0) healPlayer(state.vamp);
+
+    const prefix = mode === "skill" ? "必殺技！" : (isCrit ? "会心の一撃！" : "攻撃！");
+    const extraTxt = extra > 0 ? " 連撃！" : "";
+    el.logText.textContent = `${prefix}${dmg}ダメージ！${extraTxt}`;
+    updateUI();
+
+    if (state.enemy.hp <= 0) {
+      setTimeout(onWinBattle, 360);
+    } else {
+      setTimeout(() => runAlliesPhase(0), 340);
+    }
+  }
+
+  // === 行動後：仲間3人の支援魔法＆ランダムレベルアップ ===
+  function runAlliesPhase(index) {
+    if (!state.enemy || state.enemy.hp <= 0) {
+      onWinBattle();
+      return;
+    }
+
+    // 全仲間のチェックが終わったら敵のターンへ
+    if (index >= state.allies.length) {
+      enemyTurn();
+      return;
+    }
+
+    const ally = state.allies[index];
+    const chance = getAllyChance(ally);
+
+    // 発動判定
+    if (Math.random() * 100 >= chance) {
+      runAlliesPhase(index + 1);
+      return;
+    }
+
+    highlightAlly(index, true);
+    let msg = "";
+
+    if (ally.id === "mage") {
+      // ダメージ魔法
+      const raw = 5 + ally.lv * 4 + Math.floor(state.atk * (0.25 + ally.lv * 0.08));
+      const dmg = calcDamage(raw);
+      state.enemy.hp = Math.max(0, state.enemy.hp - dmg);
+      shakeIcon();
+      spawnFloat(`🔥${dmg}`, "#fb923c");
+      msg = `${ally.icon}炎魔導士の火球！${dmg}ダメージ！`;
+    } else if (ally.id === "healer") {
+      // 回復魔法
+      const amount = 6 + ally.lv * 4 + Math.floor(state.maxHp * (0.06 + ally.lv * 0.015));
+      const healed = healPlayer(amount);
+      msg = healed > 0
+        ? `${ally.icon}聖女の癒やし！HPが${healed}回復！`
+        : `${ally.icon}聖女の光が体を包んだ！(HP満タン)`;
+    } else if (ally.id === "sage") {
+      // 強化または弱体化魔法（50%ずつ）
+      if (Math.random() < 0.5) {
+        const up = 2 + ally.lv * 2;
+        state.battleAtkBuff += up;
+        spawnFloat(`⬆️ATK+${up}`, "#38bdf8");
+        msg = `${ally.icon}賢者の強化魔法！攻撃力+${up}！`;
+      } else {
+        const down = 2 + Math.floor(ally.lv * 1.6);
+        state.enemy.atkDebuff += down;
+        spawnFloat(`⬇️敵ATK-${down}`, "#c084fc");
+        msg = `${ally.icon}賢者の弱体魔法！敵攻撃-${down}！`;
+      }
+    }
+
+    // 行動発動時にランダムでレベルアップ（22%）
+    if (Math.random() < 0.22) {
+      ally.lv += 1;
+      msg += ` ✨Lv${ally.lv}UP!`;
+      setTimeout(() => spawnFloat(`${ally.icon}Lv${ally.lv}UP!`, "#fde047"), 140);
+    }
+
+    el.logText.textContent = msg;
+    updateUI();
+
+    setTimeout(() => {
+      highlightAlly(index, false);
+      if (!state.enemy || state.enemy.hp <= 0) {
+        onWinBattle();
+      } else {
+        runAlliesPhase(index + 1);
+      }
+    }, 460);
+  }
+
+  function enemyTurn() {
+    if (!state.enemy) return;
+    const effectiveEnemyAtk = Math.max(1, state.enemy.atk - state.enemy.atkDebuff);
+    let raw = Math.max(1, effectiveEnemyAtk - state.def);
+    let dmg = calcDamage(raw);
+    if (state.guarding) dmg = Math.max(1, Math.floor(dmg * 0.45));
+
+    state.hp = Math.max(0, state.hp - dmg);
+    spawnFloat(`-${dmg}`, "#f43f5e");
+
+    let thornTxt = "";
+    if (state.thorns > 0) {
+      state.enemy.hp = Math.max(0, state.enemy.hp - state.thorns);
+      thornTxt = ` (反射${state.thorns})`;
+    }
+
+    el.logText.textContent = `${state.enemy.name}の攻撃！${dmg}受けた${thornTxt}`;
+    updateUI();
+
+    if (state.hp <= 0) {
+      setTimeout(gameOver, 420);
+    } else if (state.enemy.hp <= 0) {
+      setTimeout(onWinBattle, 360);
+    } else {
+      setBusy(false);
+      renderBattleChoices();
+    }
+  }
+
+  function onWinBattle() {
+    state.kills += 1;
+    const type = state.enemy ? state.enemy.type : "normal";
+    state.enemy = null;
+    state.battleAtkBuff = 0;
+    setBusy(false);
+
+    // 勝利時にも各仲間がランダムでレベルアップ（18%）
+    const leveledNames = [];
+    state.allies.forEach((ally) => {
+      if (Math.random() < 0.18) {
+        ally.lv += 1;
+        leveledNames.push(`${ally.icon}Lv${ally.lv}`);
+      }
+    });
+    const lvNote = leveledNames.length ? ` (${leveledNames.join(" ")}UP!)` : "";
+
+    if (type === "boss") {
+      healPlayer(state.maxHp);
+      offerLoot(2, `BOSS撃破！HP全快！${lvNote}`);
+    } else if (type === "elite" || type === "mimic") {
+      offerLoot(1, `強敵を撃破！${lvNote}`);
+    } else {
+      offerLoot(0, `勝利！報酬を1つ選ぼう！${lvNote}`);
+    }
+  }
+
+  // === 報酬（2択：特別スキルとして仲間も出現） ===
+  function rollRarity(minIdx = 0) {
+    const available = RARITIES.slice(minIdx);
+    const total = available.reduce((s, r) => s + r.weight, 0);
+    let r = Math.random() * total;
+    for (const item of available) {
+      r -= item.weight;
+      if (r <= 0) return item;
+    }
+    return available[0];
+  }
+
+  function makeLootOption(template, minRarityIdx) {
+    const rarity = rollRarity(minRarityIdx);
+    const floorBonus = 1 + Math.floor(state.floor / 6) * 0.25;
+    const value = Math.max(1, Math.round(template.base * rarity.mult * floorBonus));
+    return {
+      main: `${template.icon} ${rarity.label}${template.title}`,
+      sub: `[${rarity.code}] ${template.desc(value)}`,
+      cls: `btn-${rarity.code}`,
+      apply: () => {
+        template.apply(state, value);
+        state.skills.push(`${template.icon}${template.title}(${rarity.code})`);
+      },
+    };
+  }
+
+  function makeAllyOption(master) {
+    const existing = state.allies.find((a) => a.id === master.id);
+    if (existing) {
+      return {
+        main: `${master.icon} 【特別】${master.name}強化`,
+        sub: `Lv${existing.lv} → Lv${existing.lv + 1} (${master.role})`,
+        cls: "btn-ally",
+        apply: () => { addOrLevelAlly(master.id); },
+      };
+    }
+    return {
+      main: `${master.icon} 【特別】仲間:${master.name}`,
+      sub: master.desc(1),
+      cls: "btn-ally",
+      apply: () => { addOrLevelAlly(master.id); },
+    };
+  }
+
+  function offerLoot(minRarityIdx, message) {
+    el.stageIcon.textContent = "✨";
+    el.logText.textContent = message;
+    updateUI();
+
+    const shuffled = [...LOOT_POOL].sort(() => Math.random() - 0.5);
+    let opt1 = makeLootOption(shuffled[0], minRarityIdx);
+    const opt2 = makeLootOption(shuffled[1], minRarityIdx);
+
+    // 特別スキル（仲間）の出現判定
+    // 仲間が少ないほど出やすくして、序盤から3人パーティを組みやすく調整
+    const missing = ALLY_MASTER.filter((m) => !state.allies.some((a) => a.id === m.id));
+    const allyChance = state.allies.length === 0 ? 0.60 : (missing.length > 0 ? 0.35 : 0.20);
+
+    if (Math.random() < allyChance) {
+      const pool = missing.length > 0 ? missing : ALLY_MASTER;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      opt1 = makeAllyOption(pick);
+    }
+
+    setChoices(
+      {
+        main: opt1.main,
+        sub: opt1.sub,
+        cls: opt1.cls,
+        onClick: () => {
+          opt1.apply();
+          updateUI();
+          nextFloor();
+        },
+      },
+      {
+        main: opt2.main,
+        sub: opt2.sub,
+        cls: opt2.cls,
+        onClick: () => {
+          opt2.apply();
+          updateUI();
+          nextFloor();
+        },
+      }
+    );
+  }
+
+  // === ゲームオーバー ===
+  function gameOver() {
+    setBusy(false);
+    state.enemy = null;
+    state.battleAtkBuff = 0;
+    el.stageIcon.textContent = "🪦";
+    el.logText.textContent = `B${state.floor}Fで力尽きた… (撃破:${state.kills})`;
+    updateUI();
+
+    setChoices(
+      {
+        main: "🔄 もういちど挑戦",
+        sub: `BEST: B${bestFloor}F`,
+        cls: "btn-atk",
+        onClick: () => { resetPlayer(); nextFloor(); },
+      },
+      {
+        main: "📊 仲間とビルドを見る",
+        sub: `仲間 ${state.allies.length}人 / スキル ${state.skills.length}個`,
+        cls: "btn-def",
+        onClick: openStatModal,
+      }
+    );
+  }
+
+  // === 仲間＆ビルド確認モーダル ===
+  function openStatModal() {
+    const allyHtml = state.allies.length
+      ? state.allies.map((a) => {
+          const master = ALLY_MASTER.find((m) => m.id === a.id);
+          const ch = getAllyChance(a);
+          return `<div class="ally-card"><b>${a.icon} ${a.name} Lv.${a.lv}</b> (発動率${ch}%)<br>${master.desc(a.lv)}</div>`;
+        }).join("")
+      : "<div style='color:#64748b'>まだ仲間はいません</div>";
+
+    const tags = state.skills.length
+      ? state.skills.map((s) => `<span class="skill-tag">${s}</span>`).join("")
+      : "<div style='color:#64748b'>まだスキルはありません</div>";
+
+    el.modalBody.innerHTML = `
+      <div>到達：<b>B${Math.max(1, state.floor)}F</b> / 撃破：<b>${state.kills}</b></div>
+      <div>攻撃：<b>${state.atk}</b> / 防御：<b>${state.def}</b> / 会心：<b>${state.crit}%</b></div>
+      <div>連撃：<b>${state.doubleHit}%</b> / 吸血：<b>+${state.vamp}</b> / 反射：<b>${state.thorns}</b></div>
+      <div style="margin-top:6px; font-weight:700; color:#2dd4bf;">仲間パーティ (${state.allies.length}/3)</div>
+      ${allyHtml}
+      <div style="margin-top:8px; font-weight:700; color:#94a3b8;">取得スキル</div>
+      <div style="margin-top:3px;">${tags}</div>
+    `;
+    el.statModal.classList.add("open");
+  }
+
+  el.btn1.addEventListener("click", () => { if (!isBusy && action1) action1(); });
+  el.btn2.addEventListener("click", () => { if (!isBusy && action2) action2(); });
+  el.openStatBtn.addEventListener("click", openStatModal);
+  el.closeStatBtn.addEventListener("click", () => el.statModal.classList.remove("open"));
+
+  showTitle();
+})();
+</script>
+</body>
+</html>
