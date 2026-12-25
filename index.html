@@ -2,38 +2,48 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>WATCH DUNGEON</title>
 <style>
+  :root {
+    --app-h: 100%;
+  }
+
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     user-select: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
-    background: #050608;
+  html, body {
+    width: 100%;
+    height: var(--app-h);
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #0b0c10;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+
+  /* PC等の広い画面では中央にWatch枠で表示 */
+  body {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 6px;
   }
 
-  /* Watch筐体（PC・スマホ向け表示） */
   .watch-case {
-    width: 260px;
-    height: 340px;
+    width: 300px;
+    height: 360px;
     max-width: 100%;
+    max-height: 100%;
     background: #0b0c10;
-    border-radius: 40px;
+    border-radius: 36px;
     border: 4px solid #2c2f36;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-    padding: 12px 12px 14px;
+    padding: 10px;
     color: #f4f6f8;
     display: flex;
     flex-direction: column;
@@ -42,18 +52,31 @@
     overflow: hidden;
   }
 
-  /* Apple Watch等の極小画面では枠を省いて全画面フィット */
-  @media (max-width: 300px) {
-    body { padding: 0; background: #0b0c10; }
+  /* Apple Watch（仮想幅320px）およびスマホでは余白ゼロで全画面フィット */
+  @media (max-width: 480px) {
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: var(--app-h);
+      touch-action: manipulation;
+    }
     .watch-case {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--app-h);
       border-radius: 0;
       border: none;
       box-shadow: none;
-      padding: 6px 8px 8px;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     }
+  }
+
+  /* 上部エリアは縮まないように固定 */
+  .top-group {
+    flex-shrink: 0;
   }
 
   /* ヘッダー */
@@ -61,7 +84,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: #9aa3b2;
     padding: 0 2px;
@@ -69,7 +92,7 @@
 
   .floor-badge {
     color: #4fd1c5;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .stat-btn {
@@ -77,8 +100,8 @@
     border: 1px solid #353c4a;
     color: #e2e8f0;
     border-radius: 10px;
-    padding: 2px 7px;
-    font-size: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
     cursor: pointer;
   }
   .stat-btn:active { transform: scale(0.94); }
@@ -88,20 +111,20 @@
     background: #151820;
     border-radius: 10px;
     padding: 5px 8px;
-    margin-top: 3px;
+    margin-top: 4px;
   }
 
   .hp-row {
     display: flex;
     justify-content: space-between;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     margin-bottom: 3px;
   }
 
   .bar-bg {
     width: 100%;
-    height: 5px;
+    height: 6px;
     background: #2b303b;
     border-radius: 99px;
     overflow: hidden;
@@ -119,7 +142,7 @@
     justify-content: space-between;
     align-items: center;
     margin-top: 3px;
-    font-size: 10px;
+    font-size: 11px;
     color: #cbd5e1;
   }
 
@@ -128,13 +151,12 @@
     color: #fbbf24;
   }
 
-  /* 仲間スロット（最大3人） */
+  /* 仲間スロット（3枠） */
   .party-bar {
     display: flex;
     justify-content: center;
     gap: 5px;
     margin-top: 4px;
-    min-height: 20px;
   }
 
   .ally-slot {
@@ -143,7 +165,7 @@
     border: 1px solid #262d3d;
     border-radius: 8px;
     padding: 2px 4px;
-    font-size: 10px;
+    font-size: 11px;
     color: #64748b;
     text-align: center;
     transition: transform 0.15s, border-color 0.15s, background 0.15s;
@@ -157,32 +179,33 @@
   }
 
   .ally-slot.acting {
-    transform: scale(1.08);
+    transform: scale(1.06);
     border-color: #fbbf24;
     background: #362a14;
     color: #fef08a;
   }
 
-  /* 中央ステージ */
+  /* 中央ステージ（残り高さに自動フィット） */
   .stage {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
-    padding: 2px;
+    padding: 2px 4px;
     text-align: center;
+    overflow: hidden;
   }
 
   .enemy-hp-wrap {
-    width: 86%;
-    margin-bottom: 3px;
-    min-height: 17px;
+    width: 88%;
+    margin-bottom: 2px;
   }
 
   .enemy-name {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     color: #fca5a5;
     margin-bottom: 2px;
@@ -202,27 +225,27 @@
   }
 
   .buff-badge {
-    font-size: 9px;
+    font-size: 10px;
     color: #93c5fd;
-    min-height: 12px;
+    min-height: 13px;
   }
 
   .log-text {
-    font-size: 11px;
-    line-height: 1.3;
+    font-size: 12px;
+    line-height: 1.25;
     color: #e2e8f0;
     min-height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 3px;
+    padding: 0 2px;
   }
 
   /* ポップアップ文字 */
   .float-num {
     position: absolute;
-    top: 26%;
-    font-size: 14px;
+    top: 24%;
+    font-size: 15px;
     font-weight: 900;
     pointer-events: none;
     animation: popUp 0.65s ease-out forwards;
@@ -232,7 +255,7 @@
 
   @keyframes popUp {
     0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
+    100% { opacity: 0; transform: translateY(-22px) scale(1.1); }
   }
 
   .shake { animation: shakeAnim 0.2s ease; }
@@ -242,8 +265,9 @@
     75% { transform: translateX(5px); }
   }
 
-  /* 2択ボタン */
+  /* 下部：2択ボタン */
   .choices {
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -251,7 +275,7 @@
 
   .choice-btn {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
     padding: 5px 8px;
     border-radius: 14px;
     border: 1.5px solid #334155;
@@ -269,7 +293,7 @@
   .choice-btn:disabled { opacity: 0.5; cursor: default; }
 
   .btn-main {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.2;
   }
@@ -278,6 +302,17 @@
     font-size: 10px;
     color: #94a3b8;
     margin-top: 1px;
+  }
+
+  /* 縦幅が特に狭いWatch画面向けの自動圧縮 */
+  @media (max-height: 330px) {
+    .player-bar { padding: 4px 6px; margin-top: 3px; }
+    .party-bar { margin-top: 3px; }
+    .icon-box { font-size: 28px; margin: 0; }
+    .log-text { font-size: 11px; min-height: 22px; }
+    .choices { gap: 4px; }
+    .choice-btn { min-height: 38px; padding: 3px 6px; border-radius: 11px; }
+    .btn-main { font-size: 13px; }
   }
 
   /* カラーバリエーション */
@@ -294,8 +329,8 @@
   .modal {
     position: absolute;
     inset: 0;
-    background: rgba(11, 12, 16, 0.97);
-    padding: 14px 12px;
+    background: rgba(11, 12, 16, 0.98);
+    padding: 10px;
     display: none;
     flex-direction: column;
     justify-content: space-between;
@@ -309,11 +344,14 @@
     color: #4fd1c5;
     text-align: center;
     margin-bottom: 6px;
+    flex-shrink: 0;
   }
 
   .modal-body {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     font-size: 11px;
     line-height: 1.45;
     color: #cbd5e1;
@@ -325,7 +363,7 @@
     border-radius: 8px;
     padding: 4px 7px;
     margin-top: 4px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .skill-tag {
@@ -342,33 +380,35 @@
 <body>
 
 <div class="watch-case">
-  <!-- ヘッダー -->
-  <div class="header">
-    <span class="floor-badge" id="floorText">B1F</span>
-    <span id="bestText">BEST: B1F</span>
-    <button class="stat-btn" id="openStatBtn" type="button">📊 仲間/装備</button>
-  </div>
+  <div class="top-group">
+    <!-- ヘッダー -->
+    <div class="header">
+      <span class="floor-badge" id="floorText">B1F</span>
+      <span id="bestText">BEST: B1F</span>
+      <button class="stat-btn" id="openStatBtn" type="button">📊 仲間/装備</button>
+    </div>
 
-  <!-- プレイヤー情報 -->
-  <div class="player-bar">
-    <div class="hp-row">
-      <span id="hpText">HP 50/50</span>
-      <span class="sp-dots" id="spText">○○○</span>
+    <!-- プレイヤー情報 -->
+    <div class="player-bar">
+      <div class="hp-row">
+        <span id="hpText">HP 50/50</span>
+        <span class="sp-dots" id="spText">○○○</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="hpBar" style="width: 100%;"></div>
+      </div>
+      <div class="mini-stats">
+        <span id="atkDefText">⚔️8 🛡️1</span>
+        <span id="critText">⚡10%</span>
+      </div>
     </div>
-    <div class="bar-bg">
-      <div class="bar-fill" id="hpBar" style="width: 100%;"></div>
-    </div>
-    <div class="mini-stats">
-      <span id="atkDefText">⚔️8 🛡️1</span>
-      <span id="critText">⚡10%</span>
-    </div>
-  </div>
 
-  <!-- 仲間スロット（3枠） -->
-  <div class="party-bar" id="partyBar">
-    <div class="ally-slot" id="allySlot0">・</div>
-    <div class="ally-slot" id="allySlot1">・</div>
-    <div class="ally-slot" id="allySlot2">・</div>
+    <!-- 仲間スロット（3枠） -->
+    <div class="party-bar" id="partyBar">
+      <div class="ally-slot" id="allySlot0">・</div>
+      <div class="ally-slot" id="allySlot1">・</div>
+      <div class="ally-slot" id="allySlot2">・</div>
+    </div>
   </div>
 
   <!-- 中央ステージ -->
@@ -400,7 +440,7 @@
   <div class="modal" id="statModal">
     <div class="modal-title">仲間 ＆ ビルド</div>
     <div class="modal-body" id="modalBody"></div>
-    <button class="choice-btn btn-def" id="closeStatBtn" type="button" style="min-height: 36px; margin-top: 6px;">
+    <button class="choice-btn btn-def" id="closeStatBtn" type="button" style="min-height: 36px; margin-top: 6px; flex-shrink: 0;">
       <span class="btn-main">とじる</span>
     </button>
   </div>
@@ -408,6 +448,24 @@
 
 <script>
 (() => {
+  // 画面の実表示高さにピタッと合わせ、上下スクロールを防ぐ
+  function syncViewportHeight() {
+    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty("--app-h", `${Math.floor(h)}px`);
+  }
+  syncViewportHeight();
+  window.addEventListener("resize", syncViewportHeight);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncViewportHeight);
+  }
+
+  // モーダル以外のタッチスクロールを無効化
+  document.addEventListener("touchmove", (e) => {
+    if (!e.target.closest(".modal-body")) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
   const STORAGE_KEY = "watch_dungeon_ally_best";
   function getBestFloor() {
     try { return Math.max(1, parseInt(localStorage.getItem(STORAGE_KEY) || "1", 10)); }
@@ -463,8 +521,8 @@
       name: "炎魔導士",
       icon: "🧙‍♀️",
       role: "ダメージ魔法",
-      baseChance: 34,     // 基本発動率(%)
-      chancePerLv: 4,     // Lvごとの発動率増加(%)
+      baseChance: 34,
+      chancePerLv: 4,
       maxChance: 70,
       desc: (lv) => `行動後 確率で火球(${5 + lv * 4}+)ダメ`,
     },
@@ -511,14 +569,14 @@
 
   // 通常スキル＆装備プール
   const LOOT_POOL = [
-    { id: "atk",    icon: "⚔️", title: "剛剣",       base: 3,  desc: (v) => `攻撃力 +${v}`,              apply: (p, v) => { p.atk += v; } },
-    { id: "def",    icon: "🛡️", title: "聖盾",       base: 2,  desc: (v) => `防御 +${v} / HP回復`,        apply: (p, v) => { p.def += v; healPlayer(Math.ceil(p.maxHp * 0.2)); } },
-    { id: "hp",     icon: "❤️", title: "生命の器",   base: 14, desc: (v) => `最大HP +${v} & 回復`,       apply: (p, v) => { p.maxHp += v; healPlayer(v + 8); } },
-    { id: "crit",   icon: "⚡", title: "会心の指輪", base: 8,  desc: (v) => `会心率 +${v}%`,             apply: (p, v) => { p.crit = Math.min(85, p.crit + v); } },
-    { id: "vamp",   icon: "🩸", title: "吸血の牙",   base: 2,  desc: (v) => `攻撃時HP +${v}吸収`,        apply: (p, v) => { p.vamp += v; } },
-    { id: "double", icon: "🌪️", title: "連撃の極意", base: 10, desc: (v) => `追撃発生 +${v}%`,           apply: (p, v) => { p.doubleHit = Math.min(80, p.doubleHit + v); } },
+    { id: "atk",    icon: "⚔️", title: "剛剣",       base: 3,  desc: (v) => `攻撃力 +${v}`,                     apply: (p, v) => { p.atk += v; } },
+    { id: "def",    icon: "🛡️", title: "聖盾",       base: 2,  desc: (v) => `防御 +${v} / HP回復`,               apply: (p, v) => { p.def += v; healPlayer(Math.ceil(p.maxHp * 0.2)); } },
+    { id: "hp",     icon: "❤️", title: "生命の器",   base: 14, desc: (v) => `最大HP +${v} & 回復`,              apply: (p, v) => { p.maxHp += v; healPlayer(v + 8); } },
+    { id: "crit",   icon: "⚡", title: "会心の指輪", base: 8,  desc: (v) => `会心率 +${v}%`,                    apply: (p, v) => { p.crit = Math.min(85, p.crit + v); } },
+    { id: "vamp",   icon: "🩸", title: "吸血の牙",   base: 2,  desc: (v) => `攻撃時HP +${v}吸収`,               apply: (p, v) => { p.vamp += v; } },
+    { id: "double", icon: "🌪️", title: "連撃の極意", base: 10, desc: (v) => `追撃発生 +${v}%`,                  apply: (p, v) => { p.doubleHit = Math.min(80, p.doubleHit + v); } },
     { id: "skill",  icon: "🔥", title: "必殺強化",   base: 4,  desc: (v) => `必殺倍率 +${(v*0.1).toFixed(1)}x`, apply: (p, v) => { p.skillMult = +(p.skillMult + v * 0.1).toFixed(1); } },
-    { id: "thorn",  icon: "🌵", title: "反撃の鎧",   base: 3,  desc: (v) => `被弾時 ${v} ダメ反射`,       apply: (p, v) => { p.thorns += v; } },
+    { id: "thorn",  icon: "🌵", title: "反撃の鎧",   base: 3,  desc: (v) => `被弾時 ${v} ダメ反射`,              apply: (p, v) => { p.thorns += v; } },
   ];
 
   const RARITIES = [
@@ -544,7 +602,7 @@
       sp: 0,
       maxSp: 3,
       battleAtkBuff: 0,
-      allies: [], // { id, name, icon, role, lv }
+      allies: [],
       skills: [],
       enemy: null,
       guarding: false,
@@ -586,7 +644,6 @@
     el.atkDefText.textContent = `${atkDisplay} 🛡️${state.def}`;
     el.critText.textContent = `⚡${state.crit}%`;
 
-    // 仲間スロット表示
     for (let i = 0; i < 3; i++) {
       const slot = el.allySlots[i];
       const ally = state.allies[i];
@@ -599,7 +656,6 @@
       }
     }
 
-    // 敵＆バフ/デバフ表示
     if (state.enemy) {
       el.enemyHpWrap.style.visibility = "visible";
       el.enemyName.textContent = `${state.enemy.name} (HP ${state.enemy.hp})`;
@@ -721,7 +777,6 @@
       return;
     }
 
-    // 仲間が揃っていない時は「酒場イベント」も出現
     const hasMissingAlly = state.allies.length < ALLY_MASTER.length;
     const roll = Math.random();
 
@@ -740,7 +795,7 @@
     }
   }
 
-  // === 探索イベント（2択） ===
+  // === 探索イベント ===
   function eventTavern() {
     const missing = ALLY_MASTER.filter((m) => !state.allies.some((a) => a.id === m.id));
     if (missing.length === 0) {
@@ -1032,7 +1087,6 @@
       return;
     }
 
-    // 全仲間のチェックが終わったら敵のターンへ
     if (index >= state.allies.length) {
       enemyTurn();
       return;
@@ -1041,7 +1095,6 @@
     const ally = state.allies[index];
     const chance = getAllyChance(ally);
 
-    // 発動判定
     if (Math.random() * 100 >= chance) {
       runAlliesPhase(index + 1);
       return;
@@ -1051,7 +1104,6 @@
     let msg = "";
 
     if (ally.id === "mage") {
-      // ダメージ魔法
       const raw = 5 + ally.lv * 4 + Math.floor(state.atk * (0.25 + ally.lv * 0.08));
       const dmg = calcDamage(raw);
       state.enemy.hp = Math.max(0, state.enemy.hp - dmg);
@@ -1059,14 +1111,12 @@
       spawnFloat(`🔥${dmg}`, "#fb923c");
       msg = `${ally.icon}炎魔導士の火球！${dmg}ダメージ！`;
     } else if (ally.id === "healer") {
-      // 回復魔法
       const amount = 6 + ally.lv * 4 + Math.floor(state.maxHp * (0.06 + ally.lv * 0.015));
       const healed = healPlayer(amount);
       msg = healed > 0
         ? `${ally.icon}聖女の癒やし！HPが${healed}回復！`
         : `${ally.icon}聖女の光が体を包んだ！(HP満タン)`;
     } else if (ally.id === "sage") {
-      // 強化または弱体化魔法（50%ずつ）
       if (Math.random() < 0.5) {
         const up = 2 + ally.lv * 2;
         state.battleAtkBuff += up;
@@ -1080,7 +1130,6 @@
       }
     }
 
-    // 行動発動時にランダムでレベルアップ（22%）
     if (Math.random() < 0.22) {
       ally.lv += 1;
       msg += ` ✨Lv${ally.lv}UP!`;
@@ -1136,7 +1185,6 @@
     state.battleAtkBuff = 0;
     setBusy(false);
 
-    // 勝利時にも各仲間がランダムでレベルアップ（18%）
     const leveledNames = [];
     state.allies.forEach((ally) => {
       if (Math.random() < 0.18) {
@@ -1156,7 +1204,7 @@
     }
   }
 
-  // === 報酬（2択：特別スキルとして仲間も出現） ===
+  // === 報酬（2択） ===
   function rollRarity(minIdx = 0) {
     const available = RARITIES.slice(minIdx);
     const total = available.reduce((s, r) => s + r.weight, 0);
@@ -1210,8 +1258,6 @@
     let opt1 = makeLootOption(shuffled[0], minRarityIdx);
     const opt2 = makeLootOption(shuffled[1], minRarityIdx);
 
-    // 特別スキル（仲間）の出現判定
-    // 仲間が少ないほど出やすくして、序盤から3人パーティを組みやすく調整
     const missing = ALLY_MASTER.filter((m) => !state.allies.some((a) => a.id === m.id));
     const allyChance = state.allies.length === 0 ? 0.60 : (missing.length > 0 ? 0.35 : 0.20);
 
