@@ -36,7 +36,7 @@
   /* PC等の広い画面向け枠 */
   .watch-case {
     width: 320px;
-    height: 310px;
+    height: 300px;
     max-width: 100%;
     max-height: 100%;
     background: #090b10;
@@ -48,6 +48,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 3px;
     position: relative;
     overflow: hidden;
   }
@@ -70,19 +71,19 @@
       border-radius: 0;
       border: none;
       box-shadow: none;
-      padding: 4px 5px calc(4px + env(safe-area-inset-bottom, 0px));
+      padding: 3px 5px calc(4px + env(safe-area-inset-bottom, 0px));
     }
   }
 
-  /* === 上部ステータス（仲間枠なしで大きくスッキリ） === */
+  /* === 上部ステータス === */
   .top-group {
     flex-shrink: 0;
     background: #151a24;
     border-radius: 10px;
-    padding: 5px 7px;
+    padding: 4px 7px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
 
   .top-row1 {
@@ -117,7 +118,7 @@
     border: 1.5px solid #475569;
     color: #ffffff;
     border-radius: 8px;
-    padding: 3px 7px;
+    padding: 2px 7px;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
@@ -127,7 +128,7 @@
 
   .bar-bg {
     width: 100%;
-    height: 6px;
+    height: 5px;
     background: #2b3240;
     border-radius: 99px;
     overflow: hidden;
@@ -150,7 +151,7 @@
     text-overflow: ellipsis;
   }
 
-  /* === 中央ステージ（大きい敵・行動予告・はっきりログ） === */
+  /* === 中央ステージ === */
   .stage {
     flex: 1;
     min-height: 0;
@@ -158,9 +159,9 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     position: relative;
-    padding: 2px;
+    padding: 1px 2px;
     overflow: hidden;
   }
 
@@ -174,7 +175,7 @@
   }
 
   .icon-box {
-    font-size: 38px;
+    font-size: 36px;
     line-height: 1;
     flex-shrink: 0;
   }
@@ -184,8 +185,8 @@
     flex-direction: column;
     justify-content: center;
     flex: 1;
-    max-width: 235px;
-    gap: 3px;
+    max-width: 245px;
+    gap: 2px;
     text-align: left;
   }
   .enemy-info.active { display: flex; }
@@ -215,7 +216,7 @@
 
   .enemy-bar-bg {
     width: 100%;
-    height: 7px;
+    height: 6px;
     background: #2b3240;
     border-radius: 99px;
     overflow: hidden;
@@ -270,7 +271,7 @@
     width: 100%;
     font-size: 13px;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
     color: #f8fafc;
     text-align: center;
     display: -webkit-box;
@@ -279,10 +280,17 @@
     overflow: hidden;
   }
 
+  /* 戦闘中はログを1行に収めて3枚カードのスペースを最大化 */
+  .watch-case.in-battle .log-text {
+    -webkit-line-clamp: 1;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
   /* ポップアップ数値 */
   .float-num {
     position: absolute;
-    top: 12%;
+    top: 8%;
     left: 50%;
     transform: translateX(-50%);
     font-size: 18px;
@@ -296,7 +304,7 @@
 
   @keyframes popUp {
     0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -20px) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -18px) scale(1.1); }
   }
 
   .shake { animation: shakeAnim 0.2s ease; }
@@ -306,7 +314,7 @@
     75% { transform: translateX(5px); }
   }
 
-  /* === 下部操作エリア（大きくて押しやすい2択＆3カード） === */
+  /* === 下部操作エリア === */
   .action-area { flex-shrink: 0; }
 
   .choices-2 {
@@ -317,7 +325,7 @@
 
   .choice-btn {
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     padding: 5px 8px;
     border-radius: 12px;
     border: 2px solid #475569;
@@ -335,7 +343,7 @@
   .choice-btn:disabled { opacity: 0.45; cursor: default; }
 
   .btn-main {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     line-height: 1.15;
     white-space: nowrap;
@@ -356,84 +364,114 @@
     max-width: 100%;
   }
 
-  /* 戦闘用：3枚スキルカード横並び */
+  /* === 戦闘用：全幅・縦3段スキルカード（特大文字＆誤タップ防止） === */
   .cards-3 {
     display: none;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-direction: column;
     gap: 5px;
   }
-  .cards-3.active { display: grid; }
+  .cards-3.active { display: flex; }
   .choices-2.hidden { display: none; }
 
   .card-btn {
-    min-height: 94px;
-    padding: 6px 3px;
+    width: 100%;
+    min-height: 45px;
+    padding: 4px 10px;
     border-radius: 12px;
     border: 2px solid #475569;
     background: #1b2230;
     color: #ffffff;
     cursor: pointer;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    text-align: center;
+    gap: 6px;
+    text-align: left;
     transition: transform 0.1s;
     overflow: hidden;
   }
-  .card-btn:active:not(:disabled) { transform: scale(0.94); }
+  .card-btn:active:not(:disabled) { transform: scale(0.97); }
   .card-btn:disabled { opacity: 0.45; cursor: default; }
 
-  .card-icon { font-size: 24px; line-height: 1; }
+  .card-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .card-icon {
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
   .card-name {
-    font-size: 13px;
+    font-size: 17px;
     font-weight: 900;
     line-height: 1.1;
+    color: #ffffff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 100%;
   }
+
   .card-desc {
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.15;
-    color: #e2e8f0;
-    word-break: keep-all;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fef08a;
+    background: rgba(0, 0, 0, 0.36);
+    padding: 3px 7px;
+    border-radius: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
+
   .card-tag-up { color: #fde047; }
 
   /* カラーバリエーション */
-  .btn-atk, .card-atk   { background: #2f1721; border-color: #fb7185; }
-  .btn-def, .card-def   { background: #13283d; border-color: #38bdf8; }
-  .btn-mag, .card-mag   { background: #2a183f; border-color: #c084fc; }
-  .btn-psn, .card-psn   { background: #1d2e19; border-color: #a3e635; }
-  .btn-sup, .card-sup   { background: #143023; border-color: #4ade80; }
-  .btn-skl, .card-chg   { background: #332710; border-color: #fbbf24; }
-  .btn-relic            { background: #36280f; border-color: #facc15; }
+  .btn-atk, .card-atk   { background: #331823; border-color: #fb7185; }
+  .btn-def, .card-def   { background: #132a40; border-color: #38bdf8; }
+  .btn-mag, .card-mag   { background: #2c1842; border-color: #c084fc; }
+  .btn-psn, .card-psn   { background: #1e321a; border-color: #a3e635; }
+  .btn-sup, .card-sup   { background: #143325; border-color: #4ade80; }
+  .btn-skl, .card-chg   { background: #362910; border-color: #fbbf24; }
+  .btn-relic            { background: #382a0f; border-color: #facc15; }
   .btn-N                { background: #1f2633; border-color: #64748b; }
   .btn-R                { background: #162945; border-color: #60a5fa; }
   .btn-SR               { background: #2c1942; border-color: #c084fc; }
-  .btn-UR, .card-ur     { background: #3b2c0d; border-color: #facc15; }
+  .btn-UR, .card-ur     { background: #3e2e0d; border-color: #facc15; }
 
-  /* 縦幅が特に狭い端末向け（文字を大きく保ちつつ余白だけ圧縮） */
-  @media (max-height: 255px) {
+  /* 中くらいの縦幅（URLバー込み275px以下） */
+  @media (max-height: 275px) {
+    .icon-box { font-size: 32px; }
+    .cards-3 { gap: 4px; }
+    .card-btn { min-height: 41px; padding: 3px 9px; }
+    .card-icon { font-size: 20px; }
+    .card-name { font-size: 16px; }
+    .card-desc { font-size: 14px; padding: 2px 6px; }
+  }
+
+  /* 特に狭い縦幅（URLバー込み240px以下） */
+  @media (max-height: 240px) {
     .top-group { padding: 3px 6px; gap: 2px; }
     .floor-badge { font-size: 14px; }
     .hp-text { font-size: 13px; }
     .player-buffs { font-size: 11px; }
-    .icon-box { font-size: 30px; }
+    .icon-box { font-size: 26px; }
     .enemy-name { font-size: 13px; }
     .intent-badge { font-size: 12px; }
-    .log-text { font-size: 12px; }
     .choices-2 { gap: 4px; }
     .choice-btn { min-height: 38px; padding: 3px 6px; }
     .btn-main { font-size: 14px; }
     .btn-sub { font-size: 11px; margin-top: 1px; }
-    .card-btn { min-height: 78px; padding: 4px 2px; }
-    .card-icon { font-size: 20px; }
-    .card-name { font-size: 12px; }
-    .card-desc { font-size: 11px; }
+    .cards-3 { gap: 3px; }
+    .card-btn { min-height: 35px; padding: 2px 8px; border-radius: 10px; }
+    .card-icon { font-size: 18px; }
+    .card-name { font-size: 15px; }
+    .card-desc { font-size: 14px; padding: 2px 5px; }
   }
 
   /* 詳細モーダル（レリック・デッキ） */
@@ -505,14 +543,14 @@
     border-radius: 7px;
     padding: 5px 7px;
     margin-top: 4px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .deck-item.up { border-color: #facc15; }
 </style>
 </head>
 <body>
 
-<div class="watch-case">
+<div class="watch-case" id="watchCase">
   <!-- 上部：大きく見やすいステータス -->
   <div class="top-group">
     <div class="top-row1">
@@ -548,7 +586,7 @@
     <div class="log-text" id="logText">毒・防御・連撃のデッキ構築RPG</div>
   </div>
 
-  <!-- 下部：探索2択 or 戦闘3カード -->
+  <!-- 下部：探索2択 or 戦闘3カード（全幅3段） -->
   <div class="action-area">
     <div class="choices-2" id="choices2">
       <button class="choice-btn" id="btn1" type="button">
@@ -612,6 +650,7 @@
   }
 
   const el = {
+    watchCase: document.getElementById("watchCase"),
     floorText: document.getElementById("floorText"),
     hpText: document.getElementById("hpText"),
     hpBar: document.getElementById("hpBar"),
@@ -695,7 +734,7 @@
     return state.relics.includes(id);
   }
 
-  // === スキルカード定義（18種・大きい文字向けに簡潔表記） ===
+  // === スキルカード定義（18種・特大文字向け表記） ===
   const CARD_DB = {
     slash: {
       id: "slash", name: "斬撃", icon: "⚔️", rarity: "N", cls: "card-atk",
@@ -708,7 +747,7 @@
     },
     vamp: {
       id: "vamp", name: "吸血剣", icon: "🩸", rarity: "R", cls: "card-atk",
-      shortDesc: (u) => `${u ? 11 : 8}ダメ吸収`,
+      shortDesc: (u) => `${u ? 11 : 8}ダメ+吸収`,
       fullDesc: (u) => `${u ? 11 : 8}ダメ＋HP吸収`,
       play: (u) => {
         const dmg = performHits(u ? 11 : 8, 1, false);
@@ -719,7 +758,7 @@
     },
     magic: {
       id: "magic", name: "魔弾", icon: "🔥", rarity: "R", cls: "card-mag",
-      shortDesc: (u) => `貫通${u ? 12 : 8}弱体`,
+      shortDesc: (u) => `貫通${u ? 12 : 8} 弱体`,
       fullDesc: (u) => `盾貫通${u ? 12 : 8}＋敵ATK-${u ? 4 : 2}`,
       play: (u) => {
         const dmg = performHits(u ? 12 : 8, 1, true);
@@ -751,7 +790,7 @@
     },
     gamble: {
       id: "gamble", name: "博打斬り", icon: "🎲", rarity: "SR", cls: "card-chg",
-      shortDesc: (u) => `${u ? 32 : 24}か${u ? 6 : 4}`,
+      shortDesc: (u) => `${u ? 32 : 24} か ${u ? 6 : 4}`,
       fullDesc: (u) => `50%で${u ? 32 : 24} / ハズレ${u ? 6 : 4}`,
       play: (u) => {
         const win = Math.random() < 0.5;
@@ -761,7 +800,7 @@
     },
     meteor: {
       id: "meteor", name: "爆裂魔法", icon: "💥", rarity: "SR", cls: "card-mag",
-      shortDesc: (u) => `貫通${u ? 22 : 16}`,
+      shortDesc: (u) => `貫通${u ? 22 : 16}ダメ`,
       fullDesc: (u) => `盾貫通の大魔法 ${u ? 22 : 16}ダメ`,
       play: (u) => {
         const dmg = performHits(u ? 22 : 16, 1, true);
@@ -770,7 +809,7 @@
     },
     poison: {
       id: "poison", name: "毒刃", icon: "☠️", rarity: "R", cls: "card-psn",
-      shortDesc: (u) => `${u ? 8 : 5}ダメ 毒${u ? 5 : 3}`,
+      shortDesc: (u) => `${u ? 8 : 5}ダメ 毒+${u ? 5 : 3}`,
       fullDesc: (u) => `${u ? 8 : 5}ダメ＋毎ターン毒${u ? 5 : 3}`,
       play: (u) => {
         const dmg = performHits(u ? 8 : 5, 1, false);
@@ -780,7 +819,7 @@
     },
     venom_mist: {
       id: "venom_mist", name: "毒霧", icon: "🌫️", rarity: "R", cls: "card-psn",
-      shortDesc: (u) => `毒${u ? 9 : 6} 盾${u ? 8 : 5}`,
+      shortDesc: (u) => `毒+${u ? 9 : 6} 盾+${u ? 8 : 5}`,
       fullDesc: (u) => `敵に毒+${u ? 9 : 6}＆盾+${u ? 8 : 5}`,
       play: (u) => {
         const p = applyPoison(u ? 9 : 6);
@@ -819,7 +858,7 @@
     },
     shield_bash: {
       id: "shield_bash", name: "盾殴り", icon: "🧱", rarity: "R", cls: "card-def",
-      shortDesc: (u) => `盾${u ? 10 : 7}+盾打`,
+      shortDesc: (u) => `盾+${u ? 10 : 7}&盾打`,
       fullDesc: (u) => `盾+${u ? 10 : 7}後、盾値ぶん攻撃`,
       play: (u) => {
         const s = gainShield(u ? 10 : 7);
@@ -840,7 +879,7 @@
     },
     fortress: {
       id: "fortress", name: "聖防壁", icon: "🏰", rarity: "SR", cls: "card-def",
-      shortDesc: (u) => `盾${u ? 22 : 15} 持越`,
+      shortDesc: (u) => `盾+${u ? 22 : 15} 持越`,
       fullDesc: (u) => `盾+${u ? 22 : 15}＆次ターン半分持越`,
       play: (u) => {
         const s = gainShield(u ? 22 : 15);
@@ -871,7 +910,7 @@
     },
     battle_cry: {
       id: "battle_cry", name: "戦意高揚", icon: "💪", rarity: "R", cls: "card-chg",
-      shortDesc: (u) => `力+${u ? 5 : 3} 盾${u ? 8 : 5}`,
+      shortDesc: (u) => `力+${u ? 5 : 3} 盾+${u ? 8 : 5}`,
       fullDesc: (u) => `戦闘中ずっと力+${u ? 5 : 3}＆盾+${u ? 8 : 5}`,
       play: (u) => {
         const up = u ? 5 : 3;
@@ -883,7 +922,7 @@
     },
     holy: {
       id: "holy", name: "聖剣連舞", icon: "✨", rarity: "UR", cls: "card-ur",
-      shortDesc: (u) => `7×3 癒${u ? 12 : 8}`,
+      shortDesc: (u) => `7×3 癒+${u ? 12 : 8}`,
       fullDesc: (u) => `7ダメ×3連撃＋HP${u ? 12 : 8}回復`,
       play: (u) => {
         const dmg = performHits(7, 3, false);
@@ -994,6 +1033,7 @@
 
   // === UI切り替え ===
   function show2Choices(c1, c2) {
+    el.watchCase.classList.remove("in-battle");
     el.cards3.classList.remove("active");
     el.choices2.classList.remove("hidden");
 
@@ -1009,6 +1049,7 @@
   }
 
   function show3Cards() {
+    el.watchCase.classList.add("in-battle");
     el.choices2.classList.add("hidden");
     el.cards3.classList.add("active");
 
@@ -1026,8 +1067,10 @@
       btn.className = `card-btn ${def.cls}`;
       const upMark = card.upgraded ? `<span class="card-tag-up">+</span>` : "";
       btn.innerHTML = `
-        <span class="card-icon">${def.icon}</span>
-        <span class="card-name">${def.name}${upMark}</span>
+        <span class="card-left">
+          <span class="card-icon">${def.icon}</span>
+          <span class="card-name">${def.name}${upMark}</span>
+        </span>
         <span class="card-desc">${def.shortDesc(card.upgraded)}</span>
       `;
     }
@@ -1050,14 +1093,23 @@
       : "";
     el.openStatBtn.textContent = `🃏${state.deck.length} 🏺${state.relics.length}`;
 
-    const buffs = [];
-    if (state.enemy) buffs.push(`山札:${state.drawPile.length}`);
-    else buffs.push(`BEST:B${bestFloor}F`);
-    if (state.chargeMult > 1) buffs.push(`⚡x${state.chargeMult}`);
-    const totalBonus = state.powerBonus + state.battleAtkBuff;
-    if (totalBonus > 0) buffs.push(`⚔️+${totalBonus}`);
-    if (state.counterDmg > 0) buffs.push(`🌵反射${state.counterDmg}`);
-    el.playerBuffs.textContent = buffs.join("  ");
+    // 戦闘中はバフがある時だけ表示し、ない時は非表示にしてカード領域を最大化
+    if (state.enemy) {
+      const buffs = [];
+      if (state.chargeMult > 1) buffs.push(`⚡次${state.chargeMult}倍`);
+      const totalBonus = state.powerBonus + state.battleAtkBuff;
+      if (totalBonus > 0) buffs.push(`⚔️力+${totalBonus}`);
+      if (state.counterDmg > 0) buffs.push(`🌵反射${state.counterDmg}`);
+      if (buffs.length > 0) {
+        el.playerBuffs.textContent = buffs.join("  ");
+        el.playerBuffs.style.display = "block";
+      } else {
+        el.playerBuffs.style.display = "none";
+      }
+    } else {
+      el.playerBuffs.textContent = `BEST: B${bestFloor}F`;
+      el.playerBuffs.style.display = "block";
+    }
 
     if (state.enemy) {
       el.enemyInfo.classList.add("active");
