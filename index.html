@@ -2,2052 +2,987 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>WATCH DECK RPG</title>
 <style>
-  :root {
-    --app-h: 100%;
+  :root{--h:100%}
+  *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:var(--h);overflow:hidden;overscroll-behavior:none;background:#090b10;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+  body{display:flex;justify-content:center;align-items:center}
+  .app{width:320px;height:300px;max-width:100%;max-height:100%;background:#090b10;border-radius:30px;border:3px solid #2c2f36;padding:6px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:3px;position:relative;overflow:hidden}
+  @media (max-width:480px){
+    html,body{position:fixed;inset:0;touch-action:manipulation}
+    .app{position:fixed;top:0;left:0;width:100%;height:var(--h);border-radius:0;border:none;padding:3px 5px calc(4px + env(safe-area-inset-bottom,0px))}
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
+  /* 上部ステータス */
+  .top{flex-shrink:0;background:#151a24;border-radius:10px;padding:4px 7px;display:flex;flex-direction:column;gap:3px}
+  .row1{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:800;line-height:1}
+  .fl{color:#5eead4;font-size:15px;white-space:nowrap}
+  .hp{font-size:14px;white-space:nowrap}
+  .sh{color:#38bdf8;font-size:13px;white-space:nowrap}
+  .mbtn{background:#263042;border:1.5px solid #475569;color:#fff;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .mbtn:active{transform:scale(.94)}
+  .bar{width:100%;height:5px;background:#2b3240;border-radius:99px;overflow:hidden}
+  .fill{height:100%;background:#22c55e;border-radius:99px}
+  .fill.low{background:#ef4444}
+  .buffs{font-size:12px;font-weight:800;color:#fde047;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 中央ステージ */
+  .stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;position:relative;padding:1px 2px;overflow:hidden}
+  .smain{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
+  .ico{font-size:36px;line-height:1;flex-shrink:0}
+  .einfo{display:none;flex-direction:column;justify-content:center;flex:1;max-width:245px;gap:2px;text-align:left}
+  .einfo.on{display:flex}
+  .ehead{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-weight:800;line-height:1.1}
+  .ename{color:#fda4af;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ehp{font-size:13px;white-space:nowrap}
+  .ebar{width:100%;height:6px;background:#2b3240;border-radius:99px;overflow:hidden}
+  .efill{height:100%;background:#f43f5e;border-radius:99px}
+  .emeta{display:flex;justify-content:space-between;align-items:center;gap:4px;line-height:1.1}
+  .int{font-size:13px;font-weight:900;color:#fef08a;background:#33270d;border:1.5px solid #ca8a04;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .int.multi{color:#ffedd5;background:#4d220f;border-color:#fb923c}
+  .int.heavy{color:#fff;background:#5c1623;border-color:#fb7185}
+  .int.curse{color:#f3e8ff;background:#3d1652;border-color:#c084fc}
+  .int.guard{color:#e0f2fe;background:#12304a;border-color:#38bdf8}
+  .int.idle{color:#dcfce7;background:#143625;border-color:#4ade80}
+  .est{color:#d8b4fe;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .log{width:100%;font-size:13px;font-weight:700;line-height:1.2;color:#f8fafc;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .app.bat .log{-webkit-line-clamp:1;font-size:12px;color:#cbd5e1}
+
+  /* タイトル＆結果パネル */
+  .rec{display:none;width:100%;background:#141b27;border:1.5px solid #334155;border-radius:10px;padding:5px 8px;flex-direction:column;align-items:center;gap:3px;text-align:center}
+  .rec.on{display:flex}
+  .rec.go{background:#1e141c;border-color:#f43f5e}
+  .rtop{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:900;line-height:1.1;white-space:nowrap}
+  .rk{display:inline-block;padding:1px 7px;border-radius:6px;font-size:14px;font-weight:900;color:#090b10;background:#94a3b8}
+  .rk-SS{background:#fb923c}.rk-S{background:#facc15}.rk-A{background:#c084fc}.rk-B{background:#38bdf8}.rk-C{background:#4ade80}
+  .rsc{color:#fef08a;font-size:14px;font-weight:900}
+  .rlb{color:#94a3b8;font-size:11px;font-weight:800}
+  .rttl{font-size:14px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .rbns{font-size:11px;font-weight:800;color:#5eead4;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+  /* 演出 */
+  .flt{position:absolute;top:8%;left:50%;transform:translateX(-50%);font-size:18px;font-weight:900;pointer-events:none;z-index:5;animation:up .62s ease-out forwards;text-shadow:0 2px 4px #000;white-space:nowrap}
+  @keyframes up{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-18px)}}
+  .shk{animation:shk .18s ease}
+  @keyframes shk{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+
+  /* 下部操作エリア */
+  .act{flex-shrink:0}
+  .c2{display:flex;flex-direction:column;gap:6px}
+  .c2.hide{display:none}
+  .btn{width:100%;min-height:48px;padding:5px 8px;border-radius:12px;border:2px solid #475569;background:#1e2533;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+  .btn:active:not(:disabled),.cbtn:active:not(:disabled){transform:scale(.96)}
+  .btn:disabled,.cbtn:disabled{opacity:.45;cursor:default}
+  .bm{font-size:16px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .bs{font-size:12px;font-weight:600;color:#cbd5e1;line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+  /* 戦闘3カード（全幅縦3段） */
+  .c3{display:none;flex-direction:column;gap:5px}
+  .c3.on{display:flex}
+  .cbtn{width:100%;min-height:45px;padding:4px 10px;border-radius:12px;border:2px solid #475569;background:#1b2230;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;overflow:hidden}
+  .cl{display:flex;align-items:center;gap:6px;min-width:0}
+  .ci{font-size:22px;line-height:1;flex-shrink:0}
+  .cn{font-size:17px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cd{font-size:15px;font-weight:800;line-height:1.1;color:#fef08a;background:rgba(0,0,0,.38);padding:3px 7px;border-radius:7px;white-space:nowrap;flex-shrink:0}
+  .up{color:#fde047}
+
+  /* 色 */
+  .t-atk{background:#331823;border-color:#fb7185}
+  .t-def{background:#132a40;border-color:#38bdf8}
+  .t-mag{background:#2c1842;border-color:#c084fc}
+  .t-psn{background:#1e321a;border-color:#a3e635}
+  .t-sup{background:#143325;border-color:#4ade80}
+  .t-chg{background:#362910;border-color:#fbbf24}
+  .t-rel{background:#382a0f;border-color:#facc15}
+  .t-mrg{background:#122e2b;border-color:#2dd4bf}
+  .t-N{background:#1f2633;border-color:#64748b}
+  .t-R{background:#162945;border-color:#60a5fa}
+  .t-SR{background:#2c1942;border-color:#c084fc}
+  .t-UR{background:#3e2e0d;border-color:#facc15}
+
+  @media (max-height:275px){
+    .ico{font-size:32px}.c3{gap:4px}.cbtn{min-height:41px;padding:3px 9px}
+    .ci{font-size:20px}.cn{font-size:16px}.cd{font-size:14px;padding:2px 6px}
+  }
+  @media (max-height:245px){
+    .top{padding:3px 6px;gap:2px}.fl{font-size:14px}.hp{font-size:13px}.buffs{font-size:11px}
+    .ico{font-size:26px}.ename{font-size:13px}.int{font-size:12px}
+    .rec{padding:3px 6px;gap:2px}.rtop,.rttl{font-size:13px}.rk{font-size:13px;padding:0 6px}.rsc{font-size:13px}.rbns{font-size:10px}
+    .c2{gap:4px}.btn{min-height:38px;padding:3px 6px}.bm{font-size:14px}.bs{font-size:11px;margin-top:1px}
+    .c3{gap:3px}.cbtn{min-height:35px;padding:2px 8px;border-radius:10px}.ci{font-size:18px}.cn{font-size:15px}.cd{font-size:14px;padding:2px 5px}
   }
 
-  html, body {
-    width: 100%;
-    height: var(--app-h);
-    overflow: hidden;
-    overscroll-behavior: none;
-    background: #090b10;
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-  }
-
-  body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  /* PC等の広い画面向け枠 */
-  .watch-case {
-    width: 320px;
-    height: 300px;
-    max-width: 100%;
-    max-height: 100%;
-    background: #090b10;
-    border-radius: 32px;
-    border: 4px solid #2c2f36;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-    padding: 6px;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* Apple Watch（仮想幅320px）＆スマホは余白ゼロ全画面 */
-  @media (max-width: 480px) {
-    html, body {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: var(--app-h);
-      touch-action: manipulation;
-    }
-    .watch-case {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--app-h);
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
-      padding: 3px 5px calc(4px + env(safe-area-inset-bottom, 0px));
-    }
-  }
-
-  /* === 上部ステータス === */
-  .top-group {
-    flex-shrink: 0;
-    background: #151a24;
-    border-radius: 10px;
-    padding: 4px 7px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .top-row1 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-    font-weight: 800;
-    line-height: 1;
-  }
-
-  .floor-badge {
-    color: #5eead4;
-    font-size: 15px;
-    white-space: nowrap;
-  }
-
-  .hp-text {
-    color: #ffffff;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  .shield-pill {
-    color: #38bdf8;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .stat-btn {
-    background: #263042;
-    border: 1.5px solid #475569;
-    color: #ffffff;
-    border-radius: 8px;
-    padding: 2px 7px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .stat-btn:active { transform: scale(0.94); }
-
-  .bar-bg {
-    width: 100%;
-    height: 5px;
-    background: #2b3240;
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #ef4444, #22c55e);
-    border-radius: 99px;
-    transition: width 0.2s ease;
-  }
-
-  .player-buffs {
-    font-size: 12px;
-    font-weight: 800;
-    color: #fde047;
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* === 中央ステージ === */
-  .stage {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 2px;
-    position: relative;
-    padding: 1px 2px;
-    overflow: hidden;
-  }
-
-  .stage-main {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .icon-box {
-    font-size: 36px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .enemy-info {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    max-width: 245px;
-    gap: 2px;
-    text-align: left;
-  }
-  .enemy-info.active { display: flex; }
-
-  .enemy-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px;
-    font-weight: 800;
-    line-height: 1.1;
-  }
-
-  .enemy-name {
-    color: #fda4af;
-    font-size: 14px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .enemy-hp-num {
-    color: #ffffff;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .enemy-bar-bg {
-    width: 100%;
-    height: 6px;
-    background: #2b3240;
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .enemy-bar-fill {
-    height: 100%;
-    background: #f43f5e;
-    border-radius: 99px;
-    transition: width 0.2s ease;
-  }
-
-  .enemy-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-    line-height: 1.1;
-  }
-
-  .intent-badge {
-    font-size: 13px;
-    font-weight: 900;
-    color: #fef08a;
-    background: #33270d;
-    border: 1.5px solid #ca8a04;
-    border-radius: 6px;
-    padding: 1px 6px;
-    white-space: nowrap;
-  }
-  .intent-badge.heavy {
-    color: #ffffff;
-    background: #5c1623;
-    border-color: #fb7185;
-  }
-  .intent-badge.guard {
-    color: #e0f2fe;
-    background: #12304a;
-    border-color: #38bdf8;
-  }
-
-  .enemy-status {
-    color: #d8b4fe;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .log-text {
-    width: 100%;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #f8fafc;
-    text-align: center;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* 戦闘中はログを1行に収めて3枚カードのスペースを最大化 */
-  .watch-case.in-battle .log-text {
-    -webkit-line-clamp: 1;
-    font-size: 12px;
-    color: #cbd5e1;
-  }
-
-  /* ポップアップ数値 */
-  .float-num {
-    position: absolute;
-    top: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 18px;
-    font-weight: 900;
-    pointer-events: none;
-    z-index: 5;
-    animation: popUp 0.65s ease-out forwards;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
-    white-space: nowrap;
-  }
-
-  @keyframes popUp {
-    0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -18px) scale(1.1); }
-  }
-
-  .shake { animation: shakeAnim 0.2s ease; }
-  @keyframes shakeAnim {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
-  }
-
-  /* === 下部操作エリア === */
-  .action-area { flex-shrink: 0; }
-
-  .choices-2 {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .choice-btn {
-    width: 100%;
-    min-height: 48px;
-    padding: 5px 8px;
-    border-radius: 12px;
-    border: 2px solid #475569;
-    background: #1e2533;
-    color: #ffffff;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transition: transform 0.1s;
-    overflow: hidden;
-  }
-  .choice-btn:active:not(:disabled) { transform: scale(0.96); }
-  .choice-btn:disabled { opacity: 0.45; cursor: default; }
-
-  .btn-main {
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1.15;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
-
-  .btn-sub {
-    font-size: 12px;
-    font-weight: 600;
-    color: #cbd5e1;
-    line-height: 1.15;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
-
-  /* === 戦闘用：全幅・縦3段スキルカード（特大文字＆誤タップ防止） === */
-  .cards-3 {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .cards-3.active { display: flex; }
-  .choices-2.hidden { display: none; }
-
-  .card-btn {
-    width: 100%;
-    min-height: 45px;
-    padding: 4px 10px;
-    border-radius: 12px;
-    border: 2px solid #475569;
-    background: #1b2230;
-    color: #ffffff;
-    cursor: pointer;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    text-align: left;
-    transition: transform 0.1s;
-    overflow: hidden;
-  }
-  .card-btn:active:not(:disabled) { transform: scale(0.97); }
-  .card-btn:disabled { opacity: 0.45; cursor: default; }
-
-  .card-left {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .card-icon {
-    font-size: 22px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .card-name {
-    font-size: 17px;
-    font-weight: 900;
-    line-height: 1.1;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .card-desc {
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.1;
-    color: #fef08a;
-    background: rgba(0, 0, 0, 0.36);
-    padding: 3px 7px;
-    border-radius: 7px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .card-tag-up { color: #fde047; }
-
-  /* カラーバリエーション */
-  .btn-atk, .card-atk   { background: #331823; border-color: #fb7185; }
-  .btn-def, .card-def   { background: #132a40; border-color: #38bdf8; }
-  .btn-mag, .card-mag   { background: #2c1842; border-color: #c084fc; }
-  .btn-psn, .card-psn   { background: #1e321a; border-color: #a3e635; }
-  .btn-sup, .card-sup   { background: #143325; border-color: #4ade80; }
-  .btn-skl, .card-chg   { background: #362910; border-color: #fbbf24; }
-  .btn-relic            { background: #382a0f; border-color: #facc15; }
-  .btn-N                { background: #1f2633; border-color: #64748b; }
-  .btn-R                { background: #162945; border-color: #60a5fa; }
-  .btn-SR               { background: #2c1942; border-color: #c084fc; }
-  .btn-UR, .card-ur     { background: #3e2e0d; border-color: #facc15; }
-
-  /* 中くらいの縦幅（URLバー込み275px以下） */
-  @media (max-height: 275px) {
-    .icon-box { font-size: 32px; }
-    .cards-3 { gap: 4px; }
-    .card-btn { min-height: 41px; padding: 3px 9px; }
-    .card-icon { font-size: 20px; }
-    .card-name { font-size: 16px; }
-    .card-desc { font-size: 14px; padding: 2px 6px; }
-  }
-
-  /* 特に狭い縦幅（URLバー込み240px以下） */
-  @media (max-height: 240px) {
-    .top-group { padding: 3px 6px; gap: 2px; }
-    .floor-badge { font-size: 14px; }
-    .hp-text { font-size: 13px; }
-    .player-buffs { font-size: 11px; }
-    .icon-box { font-size: 26px; }
-    .enemy-name { font-size: 13px; }
-    .intent-badge { font-size: 12px; }
-    .choices-2 { gap: 4px; }
-    .choice-btn { min-height: 38px; padding: 3px 6px; }
-    .btn-main { font-size: 14px; }
-    .btn-sub { font-size: 11px; margin-top: 1px; }
-    .cards-3 { gap: 3px; }
-    .card-btn { min-height: 35px; padding: 2px 8px; border-radius: 10px; }
-    .card-icon { font-size: 18px; }
-    .card-name { font-size: 15px; }
-    .card-desc { font-size: 14px; padding: 2px 5px; }
-  }
-
-  /* 詳細モーダル（レリック・デッキ） */
-  .modal {
-    position: absolute;
-    inset: 0;
-    background: rgba(9, 11, 16, 0.98);
-    padding: 8px;
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    z-index: 10;
-  }
-  .modal.open { display: flex; }
-
-  .modal-title {
-    font-size: 15px;
-    font-weight: 900;
-    color: #5eead4;
-    text-align: center;
-    margin-bottom: 5px;
-    flex-shrink: 0;
-  }
-
-  .modal-body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    font-size: 13px;
-    line-height: 1.4;
-    color: #e2e8f0;
-  }
-
-  .modal-actions {
-    display: flex;
-    gap: 6px;
-    margin-top: 6px;
-    flex-shrink: 0;
-  }
-
-  .save-pill {
-    display: inline-block;
-    background: #132824;
-    border: 1px solid #2dd4bf;
-    color: #99f6e4;
-    border-radius: 6px;
-    padding: 2px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 5px;
-  }
-
-  .relic-card {
-    background: #241c0e;
-    border: 1.5px solid #f59e0b;
-    border-radius: 8px;
-    padding: 5px 7px;
-    margin-top: 4px;
-    font-size: 12px;
-  }
-
-  .deck-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #161c29;
-    border: 1.5px solid #334155;
-    border-radius: 7px;
-    padding: 5px 7px;
-    margin-top: 4px;
-    font-size: 13px;
-  }
-  .deck-item.up { border-color: #facc15; }
+  /* モーダル＆図鑑タブ */
+  .mod{position:absolute;inset:0;background:#090b10;padding:7px;display:none;flex-direction:column;justify-content:space-between;z-index:10}
+  .mod.on{display:flex}
+  .tabs{display:flex;gap:5px;margin-bottom:5px;flex-shrink:0}
+  .tab{flex:1;padding:5px;border-radius:8px;border:1.5px solid #334155;background:#151a24;color:#94a3b8;font-size:13px;font-weight:900;cursor:pointer}
+  .tab.on{background:#163042;border-color:#38bdf8;color:#fff}
+  .mbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:13px;line-height:1.35;color:#e2e8f0}
+  .mact{display:flex;gap:6px;margin-top:5px;flex-shrink:0}
+  .pill{display:inline-block;background:#132824;border:1px solid #2dd4bf;color:#99f6e4;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-bottom:4px}
+  .sec{margin-top:7px;font-weight:900;font-size:13px}
+  .rcard{background:#241c0e;border:1.5px solid #f59e0b;border-radius:8px;padding:4px 7px;margin-top:4px;font-size:12px}
+  .ditem{display:flex;justify-content:space-between;align-items:center;background:#161c29;border:1.5px solid #334155;border-radius:7px;padding:4px 7px;margin-top:4px;font-size:13px}
+  .ditem.upb{border-color:#facc15}
+  .citem{background:#151c28;border:1.5px solid #334155;border-radius:7px;padding:4px 7px;margin-top:4px;font-size:12px}
+  .citem.got{border-color:#2dd4bf;background:#122429}
+  .citem.lock{color:#64748b;border-style:dashed}
 </style>
 </head>
 <body>
-
-<div class="watch-case" id="watchCase">
-  <!-- 上部：大きく見やすいステータス -->
-  <div class="top-group">
-    <div class="top-row1">
-      <span class="floor-badge" id="floorText">B1F</span>
-      <span class="hp-text" id="hpText">❤️60/60</span>
-      <span class="shield-pill" id="shieldText"></span>
-      <button class="stat-btn" id="openStatBtn" type="button">🃏6 🏺0</button>
+<div class="app" id="app">
+  <div class="top">
+    <div class="row1">
+      <span class="fl" id="fl">B1F</span>
+      <span class="hp" id="hp">❤️60/60</span>
+      <span class="sh" id="sh"></span>
+      <button class="mbtn" id="mopen" type="button">🃏6 🏺0</button>
     </div>
-    <div class="bar-bg">
-      <div class="bar-fill" id="hpBar" style="width: 100%;"></div>
-    </div>
-    <div class="player-buffs" id="playerBuffs">BEST:B1F</div>
+    <div class="bar"><div class="fill" id="hpbar" style="width:100%"></div></div>
+    <div class="buffs" id="buffs">BEST:B1F</div>
   </div>
 
-  <!-- 中央：横並びステージ＆ログ -->
-  <div class="stage" id="stage">
-    <div class="stage-main">
-      <div class="icon-box" id="stageIcon">🃏</div>
-      <div class="enemy-info" id="enemyInfo">
-        <div class="enemy-head">
-          <span class="enemy-name" id="enemyName">スライム</span>
-          <span class="enemy-hp-num" id="enemyHpNum">24/24</span>
-        </div>
-        <div class="enemy-bar-bg">
-          <div class="enemy-bar-fill" id="enemyHpBar" style="width: 100%;"></div>
-        </div>
-        <div class="enemy-meta">
-          <span class="intent-badge" id="intentBadge">次:⚔️8</span>
-          <span class="enemy-status" id="enemyStatus"></span>
-        </div>
+  <div class="stage" id="stg">
+    <div class="smain" id="smain">
+      <div class="ico" id="ico">🃏</div>
+      <div class="einfo" id="einfo">
+        <div class="ehead"><span class="ename" id="ename"></span><span class="ehp" id="ehp"></span></div>
+        <div class="ebar"><div class="efill" id="ebar" style="width:100%"></div></div>
+        <div class="emeta"><span class="int" id="int"></span><span class="est" id="est"></span></div>
       </div>
     </div>
-    <div class="log-text" id="logText">毒・防御・連撃のデッキ構築RPG</div>
+    <div class="log" id="log">毒・防御・連撃のデッキ構築RPG</div>
+    <div class="rec" id="rec"></div>
   </div>
 
-  <!-- 下部：探索2択 or 戦闘3カード（全幅3段） -->
-  <div class="action-area">
-    <div class="choices-2" id="choices2">
-      <button class="choice-btn" id="btn1" type="button">
-        <span class="btn-main" id="btn1Main">冒険をはじめる</span>
-        <span class="btn-sub" id="btn1Sub">初期デッキ6枚で挑戦</span>
-      </button>
-      <button class="choice-btn" id="btn2" type="button">
-        <span class="btn-main" id="btn2Main">あそびかた</span>
-        <span class="btn-sub" id="btn2Sub">ルールを確認</span>
-      </button>
+  <div class="act">
+    <div class="c2" id="c2">
+      <button class="btn" id="b1" type="button"><span class="bm" id="b1m"></span><span class="bs" id="b1s"></span></button>
+      <button class="btn" id="b2" type="button"><span class="bm" id="b2m"></span><span class="bs" id="b2s"></span></button>
     </div>
-
-    <div class="cards-3" id="cards3">
-      <button class="card-btn" id="cardBtn0" type="button"></button>
-      <button class="card-btn" id="cardBtn1" type="button"></button>
-      <button class="card-btn" id="cardBtn2" type="button"></button>
+    <div class="c3" id="c3">
+      <button class="cbtn" id="cb0" type="button"></button>
+      <button class="cbtn" id="cb1" type="button"></button>
+      <button class="cbtn" id="cb2" type="button"></button>
     </div>
   </div>
 
-  <!-- レリック・デッキ確認モーダル -->
-  <div class="modal" id="statModal">
-    <div class="modal-title">遺物 ＆ デッキ</div>
-    <div class="modal-body" id="modalBody"></div>
-    <div class="modal-actions">
-      <button class="choice-btn btn-N" id="toTitleBtn" type="button" style="min-height: 38px; flex: 1;">
-        <span class="btn-main">💾中断</span>
-      </button>
-      <button class="choice-btn btn-def" id="closeStatBtn" type="button" style="min-height: 38px; flex: 2;">
-        <span class="btn-main">とじる</span>
-      </button>
+  <div class="mod" id="mod">
+    <div class="tabs">
+      <button class="tab on" id="tabRun" type="button">🃏 今回</button>
+      <button class="tab" id="tabDex" type="button">📖 図鑑</button>
+    </div>
+    <div class="mbody" id="mbody"></div>
+    <div class="mact">
+      <button class="btn t-N" id="mtitle" type="button" style="min-height:36px;flex:1"><span class="bm">💾中断</span></button>
+      <button class="btn t-def" id="mclose" type="button" style="min-height:36px;flex:2"><span class="bm">とじる</span></button>
     </div>
   </div>
 </div>
 
 <script>
 (() => {
-  function syncViewportHeight() {
-    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    document.documentElement.style.setProperty("--app-h", `${Math.floor(h)}px`);
-  }
-  syncViewportHeight();
-  window.addEventListener("resize", syncViewportHeight);
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", syncViewportHeight);
-  }
-  document.addEventListener("touchmove", (e) => {
-    if (!e.target.closest(".modal-body")) e.preventDefault();
-  }, { passive: false });
+  const $ = (id) => document.getElementById(id);
+  const syncH = () => document.documentElement.style.setProperty("--h", `${Math.floor(window.visualViewport ? window.visualViewport.height : window.innerHeight)}px`);
+  syncH();
+  window.addEventListener("resize", syncH);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", syncH);
+  document.addEventListener("touchmove", (e) => { if (!e.target.closest(".mbody")) e.preventDefault(); }, { passive: false });
 
   const BEST_KEY = "watch_deck_rpg_best";
-  const SAVE_KEY = "watch_deck_rpg_autosave_v2";
+  const META_KEY = "watch_deck_rpg_meta_v1";
+  const SAVE_KEY = "watch_deck_rpg_autosave_v4";
+  const MAX_LV = 10;
   let storageOK = true;
 
-  function getBestFloor() {
-    try { return Math.max(1, parseInt(localStorage.getItem(BEST_KEY) || "1", 10)); }
-    catch { storageOK = false; return 1; }
-  }
-  function saveBestFloor(f) {
-    try { localStorage.setItem(BEST_KEY, String(f)); }
-    catch { storageOK = false; }
-  }
-
-  const el = {
-    watchCase: document.getElementById("watchCase"),
-    floorText: document.getElementById("floorText"),
-    hpText: document.getElementById("hpText"),
-    hpBar: document.getElementById("hpBar"),
-    shieldText: document.getElementById("shieldText"),
-    playerBuffs: document.getElementById("playerBuffs"),
-    enemyInfo: document.getElementById("enemyInfo"),
-    enemyName: document.getElementById("enemyName"),
-    enemyHpNum: document.getElementById("enemyHpNum"),
-    enemyHpBar: document.getElementById("enemyHpBar"),
-    intentBadge: document.getElementById("intentBadge"),
-    enemyStatus: document.getElementById("enemyStatus"),
-    stage: document.getElementById("stage"),
-    stageIcon: document.getElementById("stageIcon"),
-    logText: document.getElementById("logText"),
-    choices2: document.getElementById("choices2"),
-    btn1: document.getElementById("btn1"),
-    btn1Main: document.getElementById("btn1Main"),
-    btn1Sub: document.getElementById("btn1Sub"),
-    btn2: document.getElementById("btn2"),
-    btn2Main: document.getElementById("btn2Main"),
-    btn2Sub: document.getElementById("btn2Sub"),
-    cards3: document.getElementById("cards3"),
-    cardBtns: [
-      document.getElementById("cardBtn0"),
-      document.getElementById("cardBtn1"),
-      document.getElementById("cardBtn2"),
-    ],
-    openStatBtn: document.getElementById("openStatBtn"),
-    statModal: document.getElementById("statModal"),
-    modalBody: document.getElementById("modalBody"),
-    toTitleBtn: document.getElementById("toTitleBtn"),
-    closeStatBtn: document.getElementById("closeStatBtn"),
+  const E = {
+    app: $("app"), fl: $("fl"), hp: $("hp"), hpbar: $("hpbar"), sh: $("sh"), buffs: $("buffs"),
+    stg: $("stg"), smain: $("smain"), ico: $("ico"), einfo: $("einfo"), ename: $("ename"),
+    ehp: $("ehp"), ebar: $("ebar"), int: $("int"), est: $("est"), log: $("log"), rec: $("rec"),
+    c2: $("c2"), b1: $("b1"), b1m: $("b1m"), b1s: $("b1s"), b2: $("b2"), b2m: $("b2m"), b2s: $("b2s"),
+    c3: $("c3"), cbs: [$("cb0"), $("cb1"), $("cb2")],
+    mopen: $("mopen"), mod: $("mod"), tabRun: $("tabRun"), tabDex: $("tabDex"),
+    mbody: $("mbody"), mtitle: $("mtitle"), mclose: $("mclose"),
   };
 
-  let state = {};
-  let bestFloor = getBestFloor();
-  let isBusy = false;
-  let action1 = null;
-  let action2 = null;
-  let uidCounter = 1;
-  let isRunActive = false;
-
-  // === 常時効果レリック（遺物）定義：8種 ===
-  const RELIC_DB = {
-    viper_fang: {
-      id: "viper_fang", icon: "🐍", name: "毒蛇の牙", tag: "毒",
-      desc: "毒+2＆敵の毒が減らない",
-    },
-    acid_pot: {
-      id: "acid_pot", icon: "⚗️", name: "腐食の壺", tag: "毒",
-      desc: "毒ダメ発生時にHP+3回復",
-    },
-    iron_shell: {
-      id: "iron_shell", icon: "🐢", name: "鉄亀の甲羅", tag: "防御",
-      desc: "毎ターン盾+4＆全盾+2",
-    },
-    spike_shield: {
-      id: "spike_shield", icon: "🪞", name: "トゲの盾", tag: "防御",
-      desc: "盾で防ぐたび敵に6反射",
-    },
-    combo_glove: {
-      id: "combo_glove", icon: "🥊", name: "手数の籠手", tag: "連撃",
-      desc: "攻撃1Hitごとにダメ+2",
-    },
-    chain_ring: {
-      id: "chain_ring", icon: "🌀", name: "連撃の輪", tag: "連撃",
-      desc: "3Hit以上で盾+6＆力+1",
-    },
-    volt_stone: {
-      id: "volt_stone", icon: "⚡", name: "蓄電の石", tag: "汎用",
-      desc: "戦闘開始時 初回攻撃2倍",
-    },
-    blood_cup: {
-      id: "blood_cup", icon: "🩸", name: "鮮血の杯", tag: "汎用",
-      desc: "バトル勝利ごとにHP+8",
-    },
+  // === 称号（10種） ===
+  const TITLES = {
+    overlord:        { id: "overlord",        i: "👑", n: "深淵の覇者",         b: "斬撃1枚+1 & HP+4",     f: (s) => { bump(s, "slash", 1); s.maxHp += 4; s.hp += 4; } },
+    poison_master:   { id: "poison_master",   i: "🐍", n: "猛毒の錬金術師",     b: "「☠️毒刃」1枚追加",     f: (s) => s.deck.push(mkCard("poison", 0)) },
+    fortress_knight: { id: "fortress_knight", i: "🏰", n: "難攻不落の要塞",     b: "鉄壁1枚+1 & HP+3",     f: (s) => { bump(s, "guard", 1); s.maxHp += 3; s.hp += 3; } },
+    combo_king:      { id: "combo_king",      i: "🌪️", n: "疾風の連撃王",       b: "「🌪️乱れ撃ち」1枚追加", f: (s) => s.deck.push(mkCard("multi", 0)) },
+    archmage:        { id: "archmage",        i: "🔥", n: "蒼穹の魔導師",       b: "「🔥魔弾」1枚追加",     f: (s) => s.deck.push(mkCard("magic", 0)) },
+    gambler:         { id: "gambler",         i: "🎲", n: "運命のギャンブラー", b: "初期カード1枚が+2",    f: (s) => { s.deck[Math.floor(Math.random() * s.deck.length)].lv += 2; } },
+    blacksmith:      { id: "blacksmith",      i: "⚒️", n: "鍛冶の求道者",       b: "斬撃+1 & 鉄壁+1",      f: (s) => { bump(s, "slash", 1); bump(s, "guard", 1); } },
+    relic_hunter:    { id: "relic_hunter",    i: "🏺", n: "遺物ハンター",       b: "チャージ+1 & HP+3",    f: (s) => { bump(s, "charge", 1); s.maxHp += 3; s.hp += 3; } },
+    vampire:         { id: "vampire",         i: "🩸", n: "不死身の吸血鬼",     b: "癒やし+1 & HP+4",      f: (s) => { bump(s, "heal", 1); s.maxHp += 4; s.hp += 4; } },
+    adventurer:      { id: "adventurer",      i: "⚔️", n: "孤高の冒険者",       b: "初期「⚔️斬撃」+1",      f: (s) => bump(s, "slash", 1) },
   };
-  const RELIC_IDS = Object.keys(RELIC_DB);
+  const TITLE_IDS = Object.keys(TITLES);
+  const bump = (s, id, n) => { const c = s.deck.find((x) => x.id === id); if (c) c.lv = Math.min(MAX_LV, c.lv + n); };
 
-  function hasRelic(id) {
-    return state.relics.includes(id);
-  }
-
-  // === スキルカード定義（18種・特大文字向け表記） ===
-  const CARD_DB = {
-    slash: {
-      id: "slash", name: "斬撃", icon: "⚔️", rarity: "N", cls: "card-atk",
-      shortDesc: (u) => `${u ? 13 : 9}ダメ`,
-      fullDesc: (u) => `通常攻撃 ${u ? 13 : 9}ダメ`,
-      play: (u) => {
-        const dmg = performHits(u ? 13 : 9, 1, false);
-        return `⚔️斬撃！${dmg}ダメージ！`;
-      },
-    },
-    vamp: {
-      id: "vamp", name: "吸血剣", icon: "🩸", rarity: "R", cls: "card-atk",
-      shortDesc: (u) => `${u ? 11 : 8}ダメ+吸収`,
-      fullDesc: (u) => `${u ? 11 : 8}ダメ＋HP吸収`,
-      play: (u) => {
-        const dmg = performHits(u ? 11 : 8, 1, false);
-        const heal = Math.max(2, Math.round(dmg * (u ? 0.65 : 0.5)));
-        healPlayer(heal);
-        return `🩸吸血剣！${dmg}ダメ＆HP+${heal}`;
-      },
-    },
-    magic: {
-      id: "magic", name: "魔弾", icon: "🔥", rarity: "R", cls: "card-mag",
-      shortDesc: (u) => `貫通${u ? 12 : 8} 弱体`,
-      fullDesc: (u) => `盾貫通${u ? 12 : 8}＋敵ATK-${u ? 4 : 2}`,
-      play: (u) => {
-        const dmg = performHits(u ? 12 : 8, 1, true);
-        const down = u ? 4 : 2;
-        state.enemy.atkDebuff += down;
-        return `🔥魔弾！貫通${dmg}＆敵ATK-${down}`;
-      },
-    },
-    charge: {
-      id: "charge", name: "チャージ", icon: "⚡", rarity: "R", cls: "card-chg",
-      shortDesc: (u) => `次${u ? "2.5" : "2"}倍 盾${u ? 6 : 3}`,
-      fullDesc: (u) => `次攻撃${u ? "2.5" : "2"}倍＋盾+${u ? 6 : 3}`,
-      play: (u) => {
-        const mult = u ? 2.5 : 2.0;
-        state.chargeMult = Math.max(state.chargeMult, mult);
-        const s = gainShield(u ? 6 : 3);
-        spawnFloat(`⚡次${mult}倍!`, "#fde047");
-        return `⚡チャージ！次${mult}倍＆盾+${s}`;
-      },
-    },
-    heal: {
-      id: "heal", name: "癒やし", icon: "💚", rarity: "N", cls: "card-sup",
-      shortDesc: (u) => `HP+${u ? 18 : 12}`,
-      fullDesc: (u) => `HPを${u ? 18 : 12}回復`,
-      play: (u) => {
-        const h = healPlayer(u ? 18 : 12);
-        return h > 0 ? `💚癒やし！HP+${h}回復！` : `💚HPは満タンだ！`;
-      },
-    },
-    gamble: {
-      id: "gamble", name: "博打斬り", icon: "🎲", rarity: "SR", cls: "card-chg",
-      shortDesc: (u) => `${u ? 32 : 24} か ${u ? 6 : 4}`,
-      fullDesc: (u) => `50%で${u ? 32 : 24} / ハズレ${u ? 6 : 4}`,
-      play: (u) => {
-        const win = Math.random() < 0.5;
-        const dmg = performHits(win ? (u ? 32 : 24) : (u ? 6 : 4), 1, false);
-        return win ? `🎲大当たり！${dmg}ダメージ！` : `🎲ハズレ…${dmg}ダメージ`;
-      },
-    },
-    meteor: {
-      id: "meteor", name: "爆裂魔法", icon: "💥", rarity: "SR", cls: "card-mag",
-      shortDesc: (u) => `貫通${u ? 22 : 16}ダメ`,
-      fullDesc: (u) => `盾貫通の大魔法 ${u ? 22 : 16}ダメ`,
-      play: (u) => {
-        const dmg = performHits(u ? 22 : 16, 1, true);
-        return `💥爆裂魔法！貫通${dmg}ダメ！`;
-      },
-    },
-    poison: {
-      id: "poison", name: "毒刃", icon: "☠️", rarity: "R", cls: "card-psn",
-      shortDesc: (u) => `${u ? 8 : 5}ダメ 毒+${u ? 5 : 3}`,
-      fullDesc: (u) => `${u ? 8 : 5}ダメ＋毎ターン毒${u ? 5 : 3}`,
-      play: (u) => {
-        const dmg = performHits(u ? 8 : 5, 1, false);
-        const p = applyPoison(u ? 5 : 3);
-        return `☠️毒刃！${dmg}ダメ＆毒+${p}`;
-      },
-    },
-    venom_mist: {
-      id: "venom_mist", name: "毒霧", icon: "🌫️", rarity: "R", cls: "card-psn",
-      shortDesc: (u) => `毒+${u ? 9 : 6} 盾+${u ? 8 : 5}`,
-      fullDesc: (u) => `敵に毒+${u ? 9 : 6}＆盾+${u ? 8 : 5}`,
-      play: (u) => {
-        const p = applyPoison(u ? 9 : 6);
-        const s = gainShield(u ? 8 : 5);
-        spawnFloat(`☠️毒+${p}`, "#a3e635");
-        return `🌫️毒霧！毒+${p}＆盾+${s}`;
-      },
-    },
-    poison_burst: {
-      id: "poison_burst", name: "毒爆破", icon: "🧪", rarity: "SR", cls: "card-psn",
-      shortDesc: (u) => `毒${u ? 3 : 2}倍爆破`,
-      fullDesc: (u) => `毒${u ? 3 : 2}倍＆毒値ぶん貫通ダメ`,
-      play: (u) => {
-        if (state.enemy.poison <= 0) {
-          const p = applyPoison(5);
-          spawnFloat(`☠️毒+${p}`, "#a3e635");
-          return `🧪毒がなかったため毒+${p}付与！`;
-        }
-        const factor = u ? 3 : 2;
-        state.enemy.poison *= factor;
-        const dmg = state.enemy.poison;
-        state.enemy.hp = Math.max(0, state.enemy.hp - dmg);
-        shakeIcon();
-        spawnFloat(`🧪${dmg}!`, "#a3e635");
-        return `🧪毒爆破！毒${factor}倍＆${dmg}貫通！`;
-      },
-    },
-    guard: {
-      id: "guard", name: "鉄壁", icon: "🛡️", rarity: "N", cls: "card-def",
-      shortDesc: (u) => `盾+${u ? 14 : 9}`,
-      fullDesc: (u) => `シールド+${u ? 14 : 9}`,
-      play: (u) => {
-        const s = gainShield(u ? 14 : 9);
-        return `🛡️鉄壁！シールド+${s}！`;
-      },
-    },
-    shield_bash: {
-      id: "shield_bash", name: "盾殴り", icon: "🧱", rarity: "R", cls: "card-def",
-      shortDesc: (u) => `盾+${u ? 10 : 7}&盾打`,
-      fullDesc: (u) => `盾+${u ? 10 : 7}後、盾値ぶん攻撃`,
-      play: (u) => {
-        const s = gainShield(u ? 10 : 7);
-        const dmg = performHits(state.shield, 1, false, true);
-        return `🧱盾殴り！盾+${s}から${dmg}ダメ！`;
-      },
-    },
-    counter: {
-      id: "counter", name: "反撃構え", icon: "🌵", rarity: "SR", cls: "card-def",
-      shortDesc: (u) => `盾${u ? 13 : 9} 反射${u ? 14 : 9}`,
-      fullDesc: (u) => `盾+${u ? 13 : 9}＆被弾時${u ? 14 : 9}反射`,
-      play: (u) => {
-        const s = gainShield(u ? 13 : 9);
-        const r = u ? 14 : 9;
-        state.counterDmg += r;
-        return `🌵反撃構え！盾+${s}＆反射${r}`;
-      },
-    },
-    fortress: {
-      id: "fortress", name: "聖防壁", icon: "🏰", rarity: "SR", cls: "card-def",
-      shortDesc: (u) => `盾+${u ? 22 : 15} 持越`,
-      fullDesc: (u) => `盾+${u ? 22 : 15}＆次ターン半分持越`,
-      play: (u) => {
-        const s = gainShield(u ? 22 : 15);
-        state.retainShield = true;
-        return `🏰聖防壁！盾+${s}＆次へ持越！`;
-      },
-    },
-    multi: {
-      id: "multi", name: "乱れ撃ち", icon: "🌪️", rarity: "R", cls: "card-atk",
-      shortDesc: (u) => `4×${u ? 4 : 3}連撃`,
-      fullDesc: (u) => `4ダメ×${u ? 4 : 3}連撃(力バフ乗る)`,
-      play: (u) => {
-        const hits = u ? 4 : 3;
-        const dmg = performHits(4, hits, false);
-        return `🌪️乱れ撃ち(${hits}連)！計${dmg}ダメ！`;
-      },
-    },
-    rapid_blade: {
-      id: "rapid_blade", name: "迅雷刃", icon: "🗡️", rarity: "R", cls: "card-atk",
-      shortDesc: (u) => `2×${u ? 5 : 4} 力+1`,
-      fullDesc: (u) => `2ダメ×${u ? 5 : 4}連撃＋戦闘中力+1`,
-      play: (u) => {
-        const hits = u ? 5 : 4;
-        const dmg = performHits(2, hits, false);
-        state.battleAtkBuff += 1;
-        return `🗡️迅雷刃(${hits}連)！計${dmg}＆力+1`;
-      },
-    },
-    battle_cry: {
-      id: "battle_cry", name: "戦意高揚", icon: "💪", rarity: "R", cls: "card-chg",
-      shortDesc: (u) => `力+${u ? 5 : 3} 盾+${u ? 8 : 5}`,
-      fullDesc: (u) => `戦闘中ずっと力+${u ? 5 : 3}＆盾+${u ? 8 : 5}`,
-      play: (u) => {
-        const up = u ? 5 : 3;
-        state.battleAtkBuff += up;
-        const s = gainShield(u ? 8 : 5);
-        spawnFloat(`💪力+${up}`, "#fde047");
-        return `💪戦意高揚！力+${up}＆盾+${s}`;
-      },
-    },
-    holy: {
-      id: "holy", name: "聖剣連舞", icon: "✨", rarity: "UR", cls: "card-ur",
-      shortDesc: (u) => `7×3 癒+${u ? 12 : 8}`,
-      fullDesc: (u) => `7ダメ×3連撃＋HP${u ? 12 : 8}回復`,
-      play: (u) => {
-        const dmg = performHits(7, 3, false);
-        const h = healPlayer(u ? 12 : 8);
-        return `✨聖剣連舞！計${dmg}ダメ＆HP+${h}`;
-      },
-    },
+  // === レリック（8種） ===
+  const RELICS = {
+    viper_fang:   { id: "viper_fang",   i: "🐍", n: "毒蛇の牙",   t: "毒",   d: "毒+2＆敵の毒が減らない" },
+    acid_pot:     { id: "acid_pot",     i: "⚗️", n: "腐食の壺",   t: "毒",   d: "毒ダメ発生時にHP+3回復" },
+    iron_shell:   { id: "iron_shell",   i: "🐢", n: "鉄亀の甲羅", t: "防御", d: "毎ターン盾+4＆全盾+2" },
+    spike_shield: { id: "spike_shield", i: "🪞", n: "トゲの盾",   t: "防御", d: "盾で防ぐたび敵に6反射" },
+    combo_glove:  { id: "combo_glove",  i: "🥊", n: "手数の籠手", t: "連撃", d: "攻撃1Hitごとにダメ+2" },
+    chain_ring:   { id: "chain_ring",   i: "🌀", n: "連撃の輪",   t: "連撃", d: "3Hit以上で盾+6＆力+1" },
+    volt_stone:   { id: "volt_stone",   i: "⚡", n: "蓄電の石",   t: "汎用", d: "戦闘開始時 初回攻撃2倍" },
+    blood_cup:    { id: "blood_cup",    i: "🩸", n: "鮮血の杯",   t: "汎用", d: "バトル勝利ごとにHP+8" },
   };
+  const RELIC_IDS = Object.keys(RELICS);
 
-  const REWARD_POOL = {
+  // === 通常敵（個性付き）＆ ボス（4種） ===
+  const ENEMIES = [
+    { n: "スライム", i: "🟢", minF: 1, tr: "normal" },
+    { n: "コウモリ", i: "🦇", minF: 1, tr: "multi" },
+    { n: "ゴブリン", i: "👺", minF: 1, tr: "heavy" },
+    { n: "がいこつ", i: "💀", minF: 3, tr: "guard" },
+    { n: "オーク",   i: "👹", minF: 5, tr: "buff" },
+    { n: "ゴースト", i: "👻", minF: 7, tr: "curse" },
+    { n: "デーモン", i: "😈", minF: 10, tr: "curse_multi" },
+    { n: "ドラゴン", i: "🐉", minF: 12, tr: "fortify" },
+  ];
+
+  const BOSSES = [
+    { id: "king_slime",     f: 5,  n: "キングスライム", i: "👑", h: "3連撃ボス！敵ATK低下や盾が有効" },
+    { id: "reaper",         f: 10, n: "死神",           i: "☠️", h: "呪いボス！速攻や毒・盾打が有効" },
+    { id: "crimson_dragon", f: 15, n: "紅蓮の竜",       i: "🐲", h: "硬鱗ボス！盾貫通や毒が有効" },
+    { id: "abyss_lord",     f: 20, n: "深淵の魔王",     i: "👾", h: "総力戦！行動予告を読んで対抗" },
+  ];
+
+  const lvT = (lv) => (lv > 0 ? `+${lv}` : "");
+
+  // === スキルカード（18種・+0〜+10） ===
+  const CARDS = {
+    slash:        { n: "斬撃",     i: "⚔️", r: "N",  c: "t-atk", st: "basic",  sd: (l) => `${9 + l * 2}ダメ`, fd: (l) => `通常攻撃 ${9 + l * 2}ダメ`, p: (l) => `⚔️斬撃${lvT(l)}！${hit(9 + l * 2, 1, 0)}ダメージ！` },
+    guard:        { n: "鉄壁",     i: "🛡️", r: "N",  c: "t-def", st: "def",    sd: (l) => `盾+${9 + l * 2}`, fd: (l) => `シールド+${9 + l * 2}`, p: (l) => `🛡️鉄壁${lvT(l)}！シールド+${addSh(9 + l * 2)}！` },
+    heal:         { n: "癒やし",   i: "💚", r: "N",  c: "t-sup", st: "heal",   sd: (l) => `HP+${10 + l * 2}`, fd: (l) => `HPを${10 + l * 2}回復`, p: (l) => { const h = heal(10 + l * 2); return h > 0 ? `💚癒やし${lvT(l)}！HP+${h}！` : "💚HPは満タンだ！"; } },
+    vamp:         { n: "吸血剣",   i: "🩸", r: "R",  c: "t-atk", st: "heal",   sd: (l) => `${7 + ((l * 1.5) | 0)}吸収`, fd: (l) => `${7 + ((l * 1.5) | 0)}ダメ＋50%吸収`, p: (l) => { const d = hit(7 + ((l * 1.5) | 0), 1, 0), h = Math.max(2, Math.round(d * .5)); heal(h); return `🩸吸血剣${lvT(l)}！${d}ダメ＆HP+${h}`; } },
+    magic:        { n: "魔弾",     i: "🔥", r: "R",  c: "t-mag", st: "magic",  sd: (l) => `貫${7 + ((l * 1.5) | 0)} 弱-${2 + ((l / 3) | 0)}`, fd: (l) => `盾貫通${7 + ((l * 1.5) | 0)}＋敵ATK-${2 + ((l / 3) | 0)}`, p: (l) => { const d = hit(7 + ((l * 1.5) | 0), 1, 1), w = 2 + ((l / 3) | 0); S.enemy.atkDebuff += w; return `🔥魔弾${lvT(l)}！貫通${d}＆敵ATK-${w}`; } },
+    charge:       { n: "チャージ", i: "⚡", r: "R",  c: "t-chg", st: "basic",  sd: (l) => `次${(1.8 + l * .1).toFixed(1)}倍 盾${3 + l}`, fd: (l) => `次攻撃${(1.8 + l * .1).toFixed(1)}倍＋盾+${3 + l}`, p: (l) => { const m = +(1.8 + l * .1).toFixed(1); S.chargeMult = Math.max(S.chargeMult, m); const s = addSh(3 + l); pop(`⚡次${m}倍!`, "#fde047"); return `⚡チャージ${lvT(l)}！次${m}倍＆盾+${s}`; } },
+    poison:       { n: "毒刃",     i: "☠️", r: "R",  c: "t-psn", st: "poison", sd: (l) => `${5 + l} 毒+${3 + ((l * .7) | 0)}`, fd: (l) => `${5 + l}ダメ＋毒+${3 + ((l * .7) | 0)}`, p: (l) => { const d = hit(5 + l, 1, 0), q = addPsn(3 + ((l * .7) | 0)); return `☠️毒刃${lvT(l)}！${d}ダメ＆毒+${q}`; } },
+    venom_mist:   { n: "毒霧",     i: "🌫️", r: "R",  c: "t-psn", st: "poison", sd: (l) => `毒+${5 + ((l * .8) | 0)} 盾${5 + l}`, fd: (l) => `毒+${5 + ((l * .8) | 0)}＆盾+${5 + l}`, p: (l) => { const q = addPsn(5 + ((l * .8) | 0)), s = addSh(5 + l); pop(`☠️毒+${q}`, "#a3e635"); return `🌫️毒霧${lvT(l)}！毒+${q}＆盾+${s}`; } },
+    shield_bash:  { n: "盾殴り",   i: "🧱", r: "R",  c: "t-def", st: "def",    sd: (l) => `盾+${6 + ((l * 1.5) | 0)}&打`, fd: (l) => `盾+${6 + ((l * 1.5) | 0)}後、盾値ダメ(呪い無効)`, p: (l) => { const s = addSh(6 + ((l * 1.5) | 0)); return `🧱盾殴り${lvT(l)}！盾+${s}から${hit(S.shield, 1, 0, 1)}ダメ！`; } },
+    multi:        { n: "乱れ撃ち", i: "🌪️", r: "R",  c: "t-atk", st: "combo",  sd: (l) => `${3 + ((l * .5) | 0)}×${3 + ((l / 5) | 0)}連`, fd: (l) => `${3 + ((l * .5) | 0)}ダメ×${3 + ((l / 5) | 0)}連撃`, p: (l) => { const n = 3 + ((l / 5) | 0); return `🌪️乱れ撃ち${lvT(l)}(${n}連)！計${hit(3 + ((l * .5) | 0), n, 0)}ダメ`; } },
+    rapid_blade:  { n: "迅雷刃",   i: "🗡️", r: "R",  c: "t-atk", st: "combo",  sd: (l) => `${2 + ((l * .4) | 0)}×${3 + (((l + 2) / 4) | 0)} 力+${1 + ((l / 5) | 0)}`, fd: (l) => `${2 + ((l * .4) | 0)}×${3 + (((l + 2) / 4) | 0)}連＋力+${1 + ((l / 5) | 0)}`, p: (l) => { const u = 1 + ((l / 5) | 0), d = hit(2 + ((l * .4) | 0), 3 + (((l + 2) / 4) | 0), 0); S.battleAtkBuff += u; return `🗡️迅雷刃${lvT(l)}！計${d}＆力+${u}`; } },
+    battle_cry:   { n: "戦意高揚", i: "💪", r: "R",  c: "t-chg", st: "combo",  sd: (l) => `力+${2 + ((l * .6) | 0)} 盾${5 + l}`, fd: (l) => `戦闘中ずっと力+${2 + ((l * .6) | 0)}＆盾+${5 + l}`, p: (l) => { const u = 2 + ((l * .6) | 0); S.battleAtkBuff += u; const s = addSh(5 + l); pop(`💪力+${u}`, "#fde047"); return `💪戦意高揚${lvT(l)}！力+${u}＆盾+${s}`; } },
+    counter:      { n: "反撃構え", i: "🌵", r: "SR", c: "t-def", st: "def",    sd: (l) => `盾${8 + ((l * 1.6) | 0)} 反${8 + ((l * 1.6) | 0)}`, fd: (l) => `盾+${8 + ((l * 1.6) | 0)}＆被弾時${8 + ((l * 1.6) | 0)}反射`, p: (l) => { const v = 8 + ((l * 1.6) | 0), s = addSh(v); S.counterDmg += v; return `🌵反撃構え${lvT(l)}！盾+${s}＆反射${v}`; } },
+    gamble:       { n: "博打斬り", i: "🎲", r: "SR", c: "t-chg", st: "gamble", sd: (l) => `貫${18 + l * 3}か${4 + l}`, fd: (l) => `60%盾貫通${18 + l * 3} / 失敗${4 + l}`, p: (l) => { const w = Math.random() < .6, d = hit(w ? 18 + l * 3 : 4 + l, 1, 1); return w ? `🎲大当たり(貫通)！${d}ダメ！` : `🎲ハズレ(貫通)…${d}ダメ`; } },
+    meteor:       { n: "爆裂魔法", i: "💥", r: "SR", c: "t-mag", st: "magic",  sd: (l) => `貫通${13 + ((l * 2.4) | 0)}`, fd: (l) => `盾貫通の大魔法 ${13 + ((l * 2.4) | 0)}ダメ`, p: (l) => `💥爆裂魔法${lvT(l)}！貫通${hit(13 + ((l * 2.4) | 0), 1, 1)}ダメ！` },
+    poison_burst: { n: "毒爆破",   i: "🧪", r: "SR", c: "t-psn", st: "poison", sd: (l) => `毒${(1.5 + l * .1).toFixed(1)}倍貫`, fd: (l) => `毒${(1.5 + l * .1).toFixed(1)}倍＆毒値ぶん貫通ダメ`, p: (l) => { if (S.enemy.poison <= 0) { const q = addPsn(4 + ((l * .6) | 0)); pop(`☠️毒+${q}`, "#a3e635"); return `🧪毒+0のため毒+${q}を付与！`; } const f = +(1.5 + l * .1).toFixed(1); S.enemy.poison = Math.ceil(S.enemy.poison * f); const d = S.enemy.poison; S.enemy.hp = Math.max(0, S.enemy.hp - d); if (d > S.stats.maxHitDmg) S.stats.maxHitDmg = d; shake(); pop(`🧪${d}!`, "#a3e635"); return `🧪毒爆破${lvT(l)}！毒${f}倍＆${d}貫通！`; } },
+    fortress:     { n: "聖防壁",   i: "🏰", r: "SR", c: "t-def", st: "def",    sd: (l) => `盾+${12 + l * 2} 持越`, fd: (l) => `盾+${12 + l * 2}＆次ターン半分持越`, p: (l) => { const s = addSh(12 + l * 2); S.retainShield = true; return `🏰聖防壁${lvT(l)}！盾+${s}＆次へ持越！`; } },
+    holy:         { n: "聖剣連舞", i: "✨", r: "UR", c: "t-UR",  st: "combo",  sd: (l) => `${5 + ((l * .8) | 0)}×3 癒${5 + l}`, fd: (l) => `${5 + ((l * .8) | 0)}×3連＋HP${5 + l}回復`, p: (l) => { const d = hit(5 + ((l * .8) | 0), 3, 0), h = heal(5 + l); return `✨聖剣連舞${lvT(l)}！計${d}＆HP+${h}`; } },
+  };
+  const POOL = {
     N: ["slash", "guard", "heal"],
     R: ["vamp", "multi", "magic", "charge", "poison", "venom_mist", "shield_bash", "rapid_blade", "battle_cry"],
     SR: ["counter", "gamble", "meteor", "poison_burst", "fortress"],
     UR: ["holy"],
   };
 
-  // === 敵定義 ===
-  const ENEMIES = [
-    { name: "スライム", icon: "🟢", minF: 1 },
-    { name: "コウモリ", icon: "🦇", minF: 1 },
-    { name: "ゴブリン", icon: "👺", minF: 1 },
-    { name: "がいこつ", icon: "💀", minF: 3 },
-    { name: "オーク",   icon: "👹", minF: 5 },
-    { name: "ゴースト", icon: "👻", minF: 7 },
-    { name: "デーモン", icon: "😈", minF: 10 },
-    { name: "ドラゴン", icon: "🐉", minF: 12 },
-  ];
-
-  const BOSSES = [
-    { name: "キングスライム", icon: "👑" },
-    { name: "死神",           icon: "☠️" },
-    { name: "紅蓮の竜",       icon: "🐲" },
-    { name: "深淵の魔王",     icon: "👾" },
-  ];
-
-  function createCard(id, upgraded = false) {
-    return { uid: uidCounter++, id, upgraded };
+  // === メタ＆図鑑データ ===
+  function loadMeta() {
+    let legacy = 0;
+    try { legacy = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0; } catch { storageOK = false; }
+    const base = { best: null, legacyBestFloor: legacy, lastTitleId: null, codex: { titles: [], relics: [], bosses: [] } };
+    try {
+      const raw = localStorage.getItem(META_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          base.best = p.best || null;
+          base.legacyBestFloor = Math.max(legacy, p.best ? p.best.floor : 0);
+          base.lastTitleId = p.lastTitleId || null;
+          if (p.codex) {
+            base.codex.titles = Array.isArray(p.codex.titles) ? p.codex.titles.filter((x) => TITLES[x]) : [];
+            base.codex.relics = Array.isArray(p.codex.relics) ? p.codex.relics.filter((x) => RELICS[x]) : [];
+            base.codex.bosses = Array.isArray(p.codex.bosses) ? p.codex.bosses.filter((x) => BOSSES.some((b) => b.id === x)) : [];
+          }
+          // 既存メタからの自動補完
+          [base.best && base.best.titleId, base.lastTitleId].forEach((tid) => {
+            if (tid && TITLES[tid] && !base.codex.titles.includes(tid)) base.codex.titles.push(tid);
+          });
+        }
+      }
+    } catch { storageOK = false; }
+    return base;
   }
 
+  let meta = loadMeta();
+  let S = {}, uid = 1, busy = false, act1 = null, act2 = null, runOn = false, mTab = "run";
+
+  function saveMeta() {
+    try {
+      localStorage.setItem(META_KEY, JSON.stringify({ best: meta.best, lastTitleId: meta.lastTitleId, codex: meta.codex }));
+      localStorage.setItem(BEST_KEY, String(bestFloor()));
+    } catch { storageOK = false; }
+  }
+  const addCodex = (kind, id) => {
+    if (id && !meta.codex[kind].includes(id)) { meta.codex[kind].push(id); saveMeta(); }
+  };
+  const bestFloor = () => Math.max(1, meta.best ? meta.best.floor : 0, meta.legacyBestFloor || 0, S.floor || 0);
+  const hasRel = (id) => S.relics.includes(id);
+  const mkCard = (id, lv = 0) => ({ uid: uid++, id, lv: Math.max(0, Math.min(MAX_LV, lv | 0)) });
+  const emptyStats = () => ({ bossKills: 0, eliteKills: 0, poisonUses: 0, defUses: 0, comboUses: 0, magicUses: 0, gambleUses: 0, healUses: 0, shieldTotal: 0, maxHitDmg: 0 });
+
   function resetGame() {
-    uidCounter = 1;
-    state = {
-      floor: 0,
-      kills: 0,
-      hp: 60,
-      maxHp: 60,
-      powerBonus: 0,
-      shield: 0,
-      retainShield: false,
-      chargeMult: 1,
-      counterDmg: 0,
-      battleAtkBuff: 0,
-      deck: [
-        createCard("slash"),
-        createCard("slash"),
-        createCard("guard"),
-        createCard("guard"),
-        createCard("charge"),
-        createCard("heal"),
-      ],
-      relics: [],
-      drawPile: [],
-      discardPile: [],
-      hand: [],
-      enemy: null,
-      scene: null,
+    uid = 1;
+    S = {
+      floor: 0, kills: 0, hp: 60, maxHp: 60, powerBonus: 0, shield: 0, retainShield: false,
+      chargeMult: 1, counterDmg: 0, battleAtkBuff: 0, weakTurns: 0,
+      deck: [mkCard("slash"), mkCard("slash"), mkCard("guard"), mkCard("guard"), mkCard("charge"), mkCard("heal")],
+      relics: [], drawPile: [], discardPile: [], hand: [], enemy: null, scene: null,
+      stats: emptyStats(), startBonusNote: "",
     };
   }
 
   // === オートセーブ ===
   function saveRun() {
-    if (!isRunActive || !state || state.floor < 1 || state.hp <= 0 || !state.scene) return;
+    if (!runOn || !S || S.floor < 1 || S.hp <= 0 || !S.scene) return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 4, uidCounter: uid, state: S })); } catch { storageOK = false; }
+  }
+  const clearSave = () => { try { localStorage.removeItem(SAVE_KEY); } catch {} };
+  function loadSave() {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 2, uidCounter, state }));
-    } catch {
-      storageOK = false;
-    }
+      const p = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (!p || p.v !== 4 || !p.state) return null;
+      const s = p.state;
+      if (s.floor < 1 || s.hp <= 0 || !Array.isArray(s.deck) || !s.deck.length || !Array.isArray(s.relics) || !s.scene || !s.scene.type) return null;
+      if (!s.deck.every((c) => c && CARDS[c.id] && typeof c.lv === "number")) return null;
+      s.relics = s.relics.filter((id) => RELICS[id]);
+      if (!s.stats) s.stats = emptyStats();
+      if (typeof s.weakTurns !== "number") s.weakTurns = 0;
+      if (s.enemy) {
+        if (typeof s.enemy.bossId === "undefined") s.enemy.bossId = null;
+        if (typeof s.enemy.tr === "undefined") s.enemy.tr = "normal";
+      }
+      return p;
+    } catch { return null; }
   }
-
-  function clearRunSave() {
-    try { localStorage.removeItem(SAVE_KEY); }
-    catch {}
-  }
-
-  function loadRunSave() {
-    try {
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || parsed.v !== 2 || !parsed.state) return null;
-      const s = parsed.state;
-      if (typeof s.floor !== "number" || s.floor < 1) return null;
-      if (typeof s.hp !== "number" || s.hp <= 0) return null;
-      if (!Array.isArray(s.deck) || s.deck.length === 0) return null;
-      if (!Array.isArray(s.relics) || !s.scene || !s.scene.type) return null;
-      if (!s.deck.every((c) => c && CARD_DB[c.id])) return null;
-      s.relics = s.relics.filter((id) => RELIC_DB[id]);
-      return parsed;
-    } catch {
-      return null;
-    }
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") saveRun();
-  });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveRun(); });
   window.addEventListener("pagehide", saveRun);
 
-  // === UI切り替え ===
-  function show2Choices(c1, c2) {
-    el.watchCase.classList.remove("in-battle");
-    el.cards3.classList.remove("active");
-    el.choices2.classList.remove("hidden");
+  // === UI操作 ===
+  const setBusy = (f) => { busy = f; E.b1.disabled = f; E.b2.disabled = f; E.cbs.forEach((b) => { b.disabled = f; }); };
+  const showStage = () => { E.rec.classList.remove("on", "go"); E.smain.style.display = "flex"; E.log.style.display = "-webkit-box"; };
+  const showRec = (html, go) => { E.smain.style.display = "none"; E.log.style.display = "none"; E.rec.innerHTML = html; E.rec.classList.add("on"); E.rec.classList.toggle("go", !!go); };
 
-    el.btn1.className = `choice-btn ${c1.cls || ""}`;
-    el.btn1Main.textContent = c1.main;
-    el.btn1Sub.textContent = c1.sub || "";
-    action1 = c1.onClick;
-
-    el.btn2.className = `choice-btn ${c2.cls || ""}`;
-    el.btn2Main.textContent = c2.main;
-    el.btn2Sub.textContent = c2.sub || "";
-    action2 = c2.onClick;
+  function show2(c1, c2) {
+    E.app.classList.remove("bat");
+    E.c3.classList.remove("on");
+    E.c2.classList.remove("hide");
+    E.b1.className = `btn ${c1.c || ""}`; E.b1m.textContent = c1.m; E.b1s.textContent = c1.s || ""; act1 = c1.f;
+    E.b2.className = `btn ${c2.c || ""}`; E.b2m.textContent = c2.m; E.b2s.textContent = c2.s || ""; act2 = c2.f;
   }
 
-  function show3Cards() {
-    el.watchCase.classList.add("in-battle");
-    el.choices2.classList.add("hidden");
-    el.cards3.classList.add("active");
-
+  function show3() {
+    showStage();
+    E.app.classList.add("bat");
+    E.c2.classList.add("hide");
+    E.c3.classList.add("on");
     for (let i = 0; i < 3; i++) {
-      const btn = el.cardBtns[i];
-      const card = state.hand[i];
-      if (!card || !CARD_DB[card.id]) {
-        btn.style.visibility = "hidden";
-        btn.disabled = true;
-        continue;
-      }
-      const def = CARD_DB[card.id];
-      btn.style.visibility = "visible";
-      btn.disabled = isBusy;
-      btn.className = `card-btn ${def.cls}`;
-      const upMark = card.upgraded ? `<span class="card-tag-up">+</span>` : "";
-      btn.innerHTML = `
-        <span class="card-left">
-          <span class="card-icon">${def.icon}</span>
-          <span class="card-name">${def.name}${upMark}</span>
-        </span>
-        <span class="card-desc">${def.shortDesc(card.upgraded)}</span>
-      `;
+      const b = E.cbs[i], card = S.hand[i];
+      if (!card || !CARDS[card.id]) { b.style.visibility = "hidden"; b.disabled = true; continue; }
+      const d = CARDS[card.id];
+      b.style.visibility = "visible";
+      b.disabled = busy;
+      b.className = `cbtn ${d.c}`;
+      b.innerHTML = `<span class="cl"><span class="ci">${d.i}</span><span class="cn">${d.n}${card.lv ? `<span class="up">+${card.lv}</span>` : ""}</span></span><span class="cd">${d.sd(card.lv)}</span>`;
     }
   }
 
-  function setBusy(flag) {
-    isBusy = flag;
-    el.btn1.disabled = flag;
-    el.btn2.disabled = flag;
-    el.cardBtns.forEach((b) => { b.disabled = flag; });
-  }
+  function ui() {
+    E.fl.textContent = `B${Math.max(1, S.floor)}F`;
+    const pct = Math.max(0, Math.min(100, (S.hp / S.maxHp) * 100));
+    E.hp.textContent = `❤️${S.hp}/${S.maxHp}`;
+    E.hpbar.style.width = `${pct}%`;
+    E.hpbar.classList.toggle("low", pct <= 30);
+    E.sh.textContent = S.shield > 0 ? `🛡️${S.shield}${S.retainShield ? "🔒" : ""}` : "";
+    E.mopen.textContent = `🃏${S.deck.length} 🏺${S.relics.length}`;
 
-  function updateUI() {
-    el.floorText.textContent = `B${Math.max(1, state.floor)}F`;
-    const hpPct = Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100));
-    el.hpText.textContent = `❤️${state.hp}/${state.maxHp}`;
-    el.hpBar.style.width = `${hpPct}%`;
-    el.shieldText.textContent = state.shield > 0
-      ? `🛡️${state.shield}${state.retainShield ? "🔒" : ""}`
-      : "";
-    el.openStatBtn.textContent = `🃏${state.deck.length} 🏺${state.relics.length}`;
+    if (S.enemy) {
+      const bs = [];
+      if (S.weakTurns > 0) bs.push(`💀呪-25%(${S.weakTurns}T)`);
+      if (S.chargeMult > 1) bs.push(`⚡次${S.chargeMult}倍`);
+      const pw = S.powerBonus + S.battleAtkBuff;
+      if (pw > 0) bs.push(`⚔️力+${pw}`);
+      if (S.counterDmg > 0) bs.push(`🌵反射${S.counterDmg}`);
+      E.buffs.style.display = bs.length ? "block" : "none";
+      E.buffs.style.color = S.weakTurns > 0 ? "#e879f9" : "#fde047";
+      E.buffs.textContent = bs.join(" ");
 
-    // 戦闘中はバフがある時だけ表示し、ない時は非表示にしてカード領域を最大化
-    if (state.enemy) {
-      const buffs = [];
-      if (state.chargeMult > 1) buffs.push(`⚡次${state.chargeMult}倍`);
-      const totalBonus = state.powerBonus + state.battleAtkBuff;
-      if (totalBonus > 0) buffs.push(`⚔️力+${totalBonus}`);
-      if (state.counterDmg > 0) buffs.push(`🌵反射${state.counterDmg}`);
-      if (buffs.length > 0) {
-        el.playerBuffs.textContent = buffs.join("  ");
-        el.playerBuffs.style.display = "block";
-      } else {
-        el.playerBuffs.style.display = "none";
-      }
-    } else {
-      el.playerBuffs.textContent = `BEST: B${bestFloor}F`;
-      el.playerBuffs.style.display = "block";
-    }
+      const en = S.enemy, it = en.intent;
+      E.einfo.classList.add("on");
+      E.ename.textContent = en.name;
+      E.ehp.textContent = `${en.hp}/${en.maxHp}`;
+      E.ebar.style.width = `${Math.max(0, (en.hp / en.maxHp) * 100)}%`;
 
-    if (state.enemy) {
-      el.enemyInfo.classList.add("active");
-      el.enemyName.textContent = state.enemy.name;
-      el.enemyHpNum.textContent = `${state.enemy.hp}/${state.enemy.maxHp}`;
-      el.enemyHpBar.style.width = `${Math.max(0, (state.enemy.hp / state.enemy.maxHp) * 100)}%`;
-
-      const intent = state.enemy.intent;
-      el.intentBadge.className = "intent-badge";
-      if (intent.type === "attack") {
-        const dmg = Math.max(1, intent.val - state.enemy.atkDebuff);
-        el.intentBadge.textContent = `次:⚔️${dmg}`;
-      } else if (intent.type === "heavy") {
-        const dmg = Math.max(1, intent.val - state.enemy.atkDebuff);
-        el.intentBadge.textContent = `次:🔥${dmg}`;
-        el.intentBadge.classList.add("heavy");
-      } else if (intent.type === "guard") {
-        el.intentBadge.textContent = `次:🛡️+${intent.val}`;
-        el.intentBadge.classList.add("guard");
-      } else if (intent.type === "buff") {
-        el.intentBadge.textContent = `次:⬆️+${intent.val}`;
-      }
+      E.int.className = "int";
+      const eff = (v) => Math.max(1, v - en.atkDebuff);
+      if (it.t === "atk") E.int.textContent = `次:⚔️${eff(it.v)}`;
+      else if (it.t === "multi") { E.int.textContent = `次:⚔️${eff(it.v)}×${it.h}`; E.int.classList.add("multi"); }
+      else if (it.t === "heavy") { E.int.textContent = `次:🔥${eff(it.v)}`; E.int.classList.add("heavy"); }
+      else if (it.t === "curse") { E.int.textContent = `次:💀呪${eff(it.v)}`; E.int.classList.add("curse"); }
+      else if (it.t === "guard") { E.int.textContent = `次:🛡️+${it.v}`; E.int.classList.add("guard"); }
+      else if (it.t === "fortify") { E.int.textContent = `次:🛡️+${it.v}⬆️`; E.int.classList.add("guard"); }
+      else if (it.t === "buff") E.int.textContent = `次:⬆️+${it.v}`;
+      else { E.int.textContent = "次:💤様子見"; E.int.classList.add("idle"); }
 
       const st = [];
-      if (state.enemy.shield > 0) st.push(`🛡️${state.enemy.shield}`);
-      if (state.enemy.poison > 0) st.push(`☠️${state.enemy.poison}`);
-      if (state.enemy.atkDebuff > 0) st.push(`⬇️-${state.enemy.atkDebuff}`);
-      el.enemyStatus.textContent = st.join(" ");
+      if (en.shield > 0) st.push(`🛡️${en.shield}`);
+      if (en.poison > 0) st.push(`☠️${en.poison}`);
+      if (en.atkDebuff > 0) st.push(`⬇️-${en.atkDebuff}`);
+      E.est.textContent = st.join(" ");
     } else {
-      el.enemyInfo.classList.remove("active");
+      E.einfo.classList.remove("on");
+      E.buffs.style.display = "block";
+      E.buffs.style.color = "#fde047";
+      E.buffs.textContent = `BEST: B${bestFloor()}F`;
     }
   }
 
-  function spawnFloat(text, color = "#ffffff") {
-    const node = document.createElement("div");
-    node.className = "float-num";
-    node.textContent = text;
-    node.style.color = color;
-    el.stage.appendChild(node);
-    setTimeout(() => node.remove(), 650);
+  function pop(txt, col = "#fff") {
+    const n = document.createElement("div");
+    n.className = "flt"; n.textContent = txt; n.style.color = col;
+    E.stg.appendChild(n);
+    setTimeout(() => n.remove(), 620);
   }
+  const shake = () => { E.ico.classList.remove("shk"); void E.ico.offsetWidth; E.ico.classList.add("shk"); };
+  function heal(v) { const b = S.hp; S.hp = Math.min(S.maxHp, S.hp + v); const g = S.hp - b; if (g > 0) pop(`+${g}`, "#4ade80"); return g; }
+  function addSh(v, quiet) { const t = v + (hasRel("iron_shell") ? 2 : 0); S.shield += t; S.stats.shieldTotal += t; if (!quiet) pop(`🛡️+${t}`, "#38bdf8"); return t; }
+  function addPsn(v) { if (!S.enemy) return 0; const t = v + (hasRel("viper_fang") ? 2 : 0); S.enemy.poison += t; return t; }
 
-  function shakeIcon() {
-    el.stageIcon.classList.remove("shake");
-    void el.stageIcon.offsetWidth;
-    el.stageIcon.classList.add("shake");
-  }
-
-  function healPlayer(amount) {
-    const before = state.hp;
-    state.hp = Math.min(state.maxHp, state.hp + amount);
-    const healed = state.hp - before;
-    if (healed > 0) spawnFloat(`+${healed}`, "#4ade80");
-    return healed;
-  }
-
-  function gainShield(baseAmount, silent = false) {
-    const bonus = hasRelic("iron_shell") ? 2 : 0;
-    const total = baseAmount + bonus;
-    state.shield += total;
-    if (!silent) spawnFloat(`🛡️+${total}`, "#38bdf8");
-    return total;
-  }
-
-  function applyPoison(baseAmount) {
-    if (!state.enemy) return 0;
-    const bonus = hasRelic("viper_fang") ? 2 : 0;
-    const total = baseAmount + bonus;
-    state.enemy.poison += total;
-    return total;
-  }
-
-  // === 攻撃実行 ===
-  function performHits(baseVal, hits, pierce, isShieldAttack = false) {
-    if (!state.enemy || state.enemy.hp <= 0) return 0;
-
-    const mult = state.chargeMult;
-    state.chargeMult = 1;
-    const gloveBonus = hasRelic("combo_glove") ? 2 : 0;
-    const atkBonus = isShieldAttack ? 0 : (state.powerBonus + state.battleAtkBuff);
-
-    let totalDealt = 0;
-    let landedHits = 0;
-
-    for (let i = 0; i < hits; i++) {
-      if (state.enemy.hp <= 0) break;
-      const raw = (baseVal + atkBonus + gloveBonus) * mult;
-      let dmg = Math.max(1, Math.round(raw * (0.93 + Math.random() * 0.14)));
-
-      if (!pierce && state.enemy.shield > 0) {
-        const blocked = Math.min(state.enemy.shield, dmg);
-        state.enemy.shield -= blocked;
-        dmg -= blocked;
-      }
-
-      state.enemy.hp = Math.max(0, state.enemy.hp - dmg);
-      totalDealt += dmg;
-      landedHits += 1;
+  function hit(base, times, pierce, isSh) {
+    if (!S.enemy || S.enemy.hp <= 0) return 0;
+    const m = S.chargeMult; S.chargeMult = 1;
+    const gl = hasRel("combo_glove") ? 2 : 0;
+    const ab = isSh ? 0 : S.powerBonus + S.battleAtkBuff;
+    const wm = S.weakTurns > 0 && !isSh ? .75 : 1;
+    let tot = 0, landed = 0;
+    for (let i = 0; i < times && S.enemy.hp > 0; i++) {
+      let d = Math.max(1, Math.round((base + ab + gl) * m * wm * (.93 + Math.random() * .14)));
+      if (!pierce && S.enemy.shield > 0) { const blk = Math.min(S.enemy.shield, d); S.enemy.shield -= blk; d -= blk; }
+      S.enemy.hp = Math.max(0, S.enemy.hp - d);
+      tot += d; landed++;
     }
-
-    shakeIcon();
-    const label = hits > 1
-      ? `${totalDealt} (${landedHits}Hit)`
-      : (pierce ? `🔥${totalDealt}` : `${totalDealt}`);
-    spawnFloat(label, mult > 1 ? "#fde047" : "#ffffff");
-
-    if (landedHits >= 3 && hasRelic("chain_ring")) {
-      gainShield(6, true);
-      state.battleAtkBuff += 1;
-      setTimeout(() => spawnFloat("🌀盾+6 力+1", "#38bdf8"), 150);
+    if (tot > S.stats.maxHitDmg) S.stats.maxHitDmg = tot;
+    shake();
+    pop(times > 1 ? `${tot} (${landed}Hit)` : (pierce ? `🔥${tot}` : `${tot}`), m > 1 ? "#fde047" : "#fff");
+    if (landed >= 3 && hasRel("chain_ring")) {
+      addSh(6, 1); S.battleAtkBuff += 1;
+      setTimeout(() => pop("🌀盾+6 力+1", "#38bdf8"), 140);
     }
-
-    return totalDealt;
+    return tot;
   }
 
-  // === タイトル・再開 ===
+  // === スコア・ランク・称号 ===
+  function evaluate() {
+    const st = S.stats || emptyStats();
+    const totLv = S.deck.reduce((a, c) => a + c.lv, 0);
+    const maxLv = S.deck.reduce((a, c) => Math.max(a, c.lv), 0);
+    const sr = S.deck.filter((c) => CARDS[c.id].r === "SR").length;
+    const ur = S.deck.filter((c) => CARDS[c.id].r === "UR").length;
+    const score = S.floor * 120 + S.kills * 35 + st.eliteKills * 90 + st.bossKills * 350 +
+      S.relics.length * 140 + totLv * 40 + sr * 60 + ur * 120 + Math.min(500, st.maxHitDmg * 3);
+    const rank = score >= 4500 ? "SS" : score >= 3000 ? "S" : score >= 1900 ? "A" : score >= 1100 ? "B" : score >= 550 ? "C" : "D";
+
+    const cnt = (k) => S.deck.filter((c) => CARDS[c.id].st === k).length;
+    const ps = cnt("poison") * 3 + st.poisonUses + (hasRel("viper_fang") ? 5 : 0) + (hasRel("acid_pot") ? 4 : 0);
+    const df = Math.max(0, cnt("def") - 2) * 3 + ((st.shieldTotal / 25) | 0) + (hasRel("iron_shell") ? 5 : 0) + (hasRel("spike_shield") ? 4 : 0);
+    const cb = cnt("combo") * 3 + st.comboUses + (hasRel("combo_glove") ? 5 : 0) + (hasRel("chain_ring") ? 5 : 0);
+    const mg = cnt("magic") * 4 + st.magicUses * 1.5;
+    const hl = Math.max(0, cnt("heal") - 1) * 4 + st.healUses + (hasRel("blood_cup") ? 3 : 0);
+
+    let tid = "adventurer";
+    if (st.bossKills >= 3 || S.floor >= 16) tid = "overlord";
+    else if (st.gambleUses >= 2 && S.deck.some((c) => c.id === "gamble")) tid = "gambler";
+    else if (totLv >= 10 || maxLv >= 5) tid = "blacksmith";
+    else if (S.relics.length >= 3 && Math.max(ps, df, cb, mg) < 10) tid = "relic_hunter";
+    else {
+      const top = [
+        { id: "poison_master", v: ps, m: 4 }, { id: "fortress_knight", v: df, m: 5 },
+        { id: "combo_king", v: cb, m: 4 }, { id: "archmage", v: mg, m: 4 }, { id: "vampire", v: hl, m: 6 },
+      ].filter((x) => x.v >= x.m).sort((a, b) => b.v - a.v);
+      if (top.length) tid = top[0].id;
+      else if (S.relics.length >= 2) tid = "relic_hunter";
+    }
+    const T = TITLES[tid];
+    return { floor: Math.max(1, S.floor), rank, score, titleId: T.id, titleIcon: T.i, titleName: T.n, bonus: T.b };
+  }
+
+  // === タイトル＆開始 ===
+  function bestHtml(note) {
+    const b = meta.best, lt = meta.lastTitleId ? TITLES[meta.lastTitleId] : null;
+    const sub = note || (lt ? `🎁前回特典: ${lt.b}` : "同カード合体＆図鑑コンプを目指せ");
+    if (b) return `<div class="rtop"><span class="rlb">BEST B${b.floor}F</span><span class="rk rk-${b.rank}">${b.rank}</span><span class="rsc">${b.score}pt</span></div><div class="rttl">${b.titleIcon} ${b.titleName}</div><div class="rbns">${sub}</div>`;
+    return `<div class="rtop"><span class="rlb">WATCH DECK RPG</span></div><div class="rttl">🃏 初挑戦！記録を残そう</div><div class="rbns">${sub}</div>`;
+  }
+
   function showTitle() {
-    isRunActive = false;
-    setBusy(false);
-    const saved = loadRunSave();
-
-    if (saved) {
-      state = saved.state;
-      el.stageIcon.textContent = "💾";
-      el.logText.textContent = `B${state.floor}Fの続きがあります`;
-      updateUI();
-      el.enemyInfo.classList.remove("active");
-
-      show2Choices(
-        {
-          main: `▶️ 続きから (B${state.floor}F)`,
-          sub: `❤️${state.hp}/${state.maxHp} 🃏${state.deck.length} 🏺${state.relics.length}`,
-          cls: "btn-sup",
-          onClick: () => resumeFromSave(saved),
-        },
-        {
-          main: "⚔️ はじめから",
-          sub: "セーブを消してB1Fから",
-          cls: "btn-N",
-          onClick: () => confirmNewGame(saved),
-        }
+    runOn = false; setBusy(false);
+    const sv = loadSave(), lt = meta.lastTitleId ? TITLES[meta.lastTitleId] : null;
+    if (sv) {
+      S = sv.state; ui(); E.einfo.classList.remove("on");
+      showRec(bestHtml(`💾 B${S.floor}Fの続きをセーブ中`), 0);
+      show2(
+        { m: `▶️ 続きから (B${S.floor}F)`, s: `❤️${S.hp}/${S.maxHp} 🃏${S.deck.length} 🏺${S.relics.length}`, c: "t-sup", f: () => resume(sv) },
+        { m: "⚔️ はじめから", s: lt ? `特典: ${lt.b}` : "セーブを消してB1Fから", c: "t-N", f: () => confirmNew(sv) }
       );
       return;
     }
-
-    resetGame();
-    el.stageIcon.textContent = "🃏";
-    el.logText.textContent = "毒・防御・連撃のデッキ構築RPG";
-    updateUI();
-    show2Choices(
-      {
-        main: "⚔️ 冒険をはじめる",
-        sub: "オートセーブ対応・初期6枚",
-        cls: "btn-atk",
-        onClick: startNewRun,
-      },
-      {
-        main: "📖 あそびかた",
-        sub: "ルールとビルドを確認",
-        cls: "btn-def",
-        onClick: showHelp,
-      }
+    resetGame(); ui();
+    showRec(bestHtml(null), 0);
+    show2(
+      { m: "⚔️ 冒険をはじめる", s: lt ? `🎁特典: ${lt.b}` : "初期デッキ6枚で挑戦", c: "t-atk", f: startNew },
+      { m: "📖 図鑑を見る", s: `ボス${meta.codex.bosses.length}/4 遺物${meta.codex.relics.length}/8 称号${meta.codex.titles.length}/10`, c: "t-def", f: () => openModal("dex") }
     );
   }
 
-  function confirmNewGame(saved) {
-    el.stageIcon.textContent = "⚠️";
-    el.logText.textContent = `B${saved.state.floor}Fのセーブを消しますか？`;
-    show2Choices(
-      {
-        main: "🔥 消して最初から",
-        sub: "B1Fから新しく挑戦",
-        cls: "btn-atk",
-        onClick: () => {
-          clearRunSave();
-          startNewRun();
-        },
-      },
-      {
-        main: "↩️ もどる",
-        sub: "セーブを残す",
-        cls: "btn-def",
-        onClick: showTitle,
-      }
+  function confirmNew(sv) {
+    showStage(); E.ico.textContent = "⚠️"; E.log.textContent = `B${sv.state.floor}Fのセーブを消しますか？`;
+    show2(
+      { m: "🔥 消して最初から", s: "B1Fから新しく挑戦", c: "t-atk", f: () => { clearSave(); startNew(); } },
+      { m: "↩️ もどる", s: "セーブを残す", c: "t-def", f: showTitle }
     );
   }
 
-  function startNewRun() {
-    clearRunSave();
-    resetGame();
-    isRunActive = true;
-    nextFloor();
+  function startNew() {
+    clearSave(); resetGame();
+    const lt = meta.lastTitleId ? TITLES[meta.lastTitleId] : null;
+    if (lt) { lt.f(S); S.startBonusNote = `🎁${lt.i}${lt.b}`; }
+    runOn = true; nextFloor();
   }
 
-  function resumeFromSave(saved) {
-    state = saved.state;
-    const maxUid = state.deck.reduce((m, c) => Math.max(m, c.uid || 0), 0);
-    uidCounter = Math.max(saved.uidCounter || 1, maxUid + 1);
-    isRunActive = true;
-    setBusy(false);
-    renderCurrentScene(true);
+  function resume(sv) {
+    S = sv.state;
+    const mx = S.deck.reduce((a, c) => Math.max(a, c.uid || 0), 0);
+    uid = Math.max(sv.uidCounter || 1, mx + 1);
+    runOn = true; setBusy(false); renderScene(true);
   }
 
-  function showHelp() {
-    el.stageIcon.textContent = "🏺";
-    el.logText.textContent = "敵の次行動を見て3枚から選択！毒・防御・連撃と遺物でビルド構築";
-    show2Choices(
-      {
-        main: "⚔️ さっそく始める",
-        sub: "B1Fへ潜る",
-        cls: "btn-atk",
-        onClick: startNewRun,
-      },
-      {
-        main: "↩️ タイトルへ",
-        sub: "もどる",
-        cls: "btn-N",
-        onClick: showTitle,
-      }
-    );
-  }
+  // === シーン管理 ===
+  const enter = (sc) => { S.scene = sc; setBusy(false); saveRun(); renderScene(false); };
 
-  // === シーン設定＆復元 ===
-  function enterScene(sceneObj) {
-    state.scene = sceneObj;
-    setBusy(false);
-    saveRun();
-    renderCurrentScene(false);
-  }
-
-  function renderCurrentScene(isResume) {
-    const sc = state.scene;
+  function renderScene(isRes) {
+    showStage();
+    const sc = S.scene;
     if (!sc) { nextFloor(); return; }
 
     if (sc.type === "battle") {
-      if (!state.enemy || state.enemy.hp <= 0) {
-        onWinBattle();
-        return;
-      }
-      if (!state.hand || state.hand.length === 0) drawHand3();
-      el.stageIcon.textContent = state.enemy.icon;
-      el.logText.textContent = isResume
-        ? `再開！${state.enemy.name}と戦闘中`
-        : (sc.logText || `${state.enemy.name}が現れた！`);
-      updateUI();
-      show3Cards();
-      return;
+      if (!S.enemy || S.enemy.hp <= 0) { winBattle(); return; }
+      if (!S.hand || !S.hand.length) draw3();
+      E.ico.textContent = S.enemy.icon;
+      E.log.textContent = isRes ? `再開！${S.enemy.name}と戦闘中` : (sc.log || `${S.enemy.name}が現れた！`);
+      ui(); show3(); return;
     }
 
     if (sc.type === "reward") {
-      el.stageIcon.textContent = "✨";
-      el.logText.textContent = sc.message;
-      updateUI();
-      show2Choices(buildRewardChoice(sc.opt1), buildRewardChoice(sc.opt2));
-      return;
+      E.ico.textContent = "✨"; E.log.textContent = sc.msg; ui();
+      show2(mkRewardBtn(sc.o1), mkRewardBtn(sc.o2)); return;
     }
 
     if (sc.type === "relic") {
-      el.stageIcon.textContent = "🏺";
-      el.logText.textContent = sc.message;
-      updateUI();
-      const r1 = RELIC_DB[sc.ids[0]];
-      const r2 = sc.ids[1] ? RELIC_DB[sc.ids[1]] : null;
-      if (!r1) {
-        offerReward(2, "遺物コンプ！SR以上カード");
-        return;
-      }
-      show2Choices(
-        {
-          main: `${r1.icon} ${r1.name} [${r1.tag}]`,
-          sub: r1.desc,
-          cls: "btn-relic",
-          onClick: () => {
-            state.relics.push(r1.id);
-            spawnFloat(`${r1.icon}GET!`, "#fde047");
-            updateUI();
-            nextFloor();
-          },
-        },
-        r2
-          ? {
-              main: `${r2.icon} ${r2.name} [${r2.tag}]`,
-              sub: r2.desc,
-              cls: "btn-relic",
-              onClick: () => {
-                state.relics.push(r2.id);
-                spawnFloat(`${r2.icon}GET!`, "#fde047");
-                updateUI();
-                nextFloor();
-              },
-            }
-          : {
-              main: "✨ 潜在能力を開放",
-              sub: "最大HP+12 ＆ 全攻撃+2",
-              cls: "btn-UR",
-              onClick: () => {
-                state.maxHp += 12;
-                state.powerBonus += 2;
-                healPlayer(12);
-                updateUI();
-                nextFloor();
-              },
-            }
+      E.ico.textContent = "🏺"; E.log.textContent = sc.msg; ui();
+      const r1 = RELICS[sc.ids[0]], r2 = sc.ids[1] ? RELICS[sc.ids[1]] : null;
+      const done = () => { ui(); if (sc.after != null) offerReward(sc.after, "BOSS報酬！SR/URカードを選ぼう"); else nextFloor(); };
+      if (!r1) { offerReward(2, "遺物コンプ！SR/URカードを選ぼう"); return; }
+      const pickRel = (r) => () => { S.relics.push(r.id); addCodex("relics", r.id); pop(`${r.i}GET!`, "#fde047"); done(); };
+      show2(
+        { m: `${r1.i} ${r1.n} [${r1.t}]`, s: r1.d, c: "t-rel", f: pickRel(r1) },
+        r2 ? { m: `${r2.i} ${r2.n} [${r2.t}]`, s: r2.d, c: "t-rel", f: pickRel(r2) }
+           : { m: "✨ 潜在能力を開放", s: "最大HP+12 ＆ 全攻撃+2", c: "t-UR", f: () => { S.maxHp += 12; S.powerBonus += 2; heal(12); done(); } }
       );
       return;
     }
 
-    if (sc.type === "event") {
-      renderEventScene(sc);
-      return;
-    }
-
+    if (sc.type === "event") { renderEvent(sc); return; }
     nextFloor();
   }
 
-  function renderEventScene(sc) {
-    updateUI();
+  function renderEvent(sc) {
+    ui();
+    const goNext = (ms) => { setBusy(true); setTimeout(() => { setBusy(false); nextFloor(); }, ms); };
 
-    if (sc.eventType === "vault") {
-      const cost = sc.cost;
-      el.stageIcon.textContent = "🏛️";
-      el.logText.textContent = "古代の遺物庫だ！罠を突破する？";
-      show2Choices(
-        {
-          main: "🏺 遺物を探す",
-          sub: `HP-${cost} / 常時レリック2択`,
-          cls: "btn-relic",
-          onClick: () => {
-            state.hp = Math.max(1, state.hp - cost);
-            spawnFloat(`-${cost}`, "#f43f5e");
-            updateUI();
-            offerRelic("レリックを発見！");
-          },
-        },
-        {
-          main: "🚶 安全に引き返す",
-          sub: "HP+14回復して次へ",
-          cls: "btn-def",
-          onClick: () => {
-            healPlayer(14);
-            updateUI();
-            setTimeout(nextFloor, 260);
-          },
-        }
+    if (sc.et === "vault") {
+      E.ico.textContent = "🏛️"; E.log.textContent = "古代の遺物庫だ！罠を突破する？";
+      show2(
+        { m: "🏺 遺物を探す", s: `HP-${sc.cost} / 常時レリック2択`, c: "t-rel", f: () => { S.hp = Math.max(1, S.hp - sc.cost); pop(`-${sc.cost}`, "#f43f5e"); ui(); offerRelic("レリックを発見！", null); } },
+        { m: "🚶 安全に引き返す", s: "HP+14回復して次へ", c: "t-def", f: () => { heal(14); ui(); setTimeout(nextFloor, 260); } }
       );
-      return;
-    }
-
-    if (sc.eventType === "forge") {
-      const c1 = state.deck.find((c) => c.uid === sc.uids[0]);
-      const c2 = sc.uids[1] ? state.deck.find((c) => c.uid === sc.uids[1]) : null;
-      if (!c1) { eventCamp(); return; }
-      const d1 = CARD_DB[c1.id];
-
-      el.stageIcon.textContent = "⚒️";
-      el.logText.textContent = "鍛冶場！強化するカードを選択";
-      show2Choices(
-        {
-          main: `${d1.icon} ${d1.name} → ${d1.name}+`,
-          sub: d1.fullDesc(true),
-          cls: "btn-skl",
-          onClick: () => {
-            c1.upgraded = true;
-            spawnFloat("強化+!", "#fde047");
-            el.logText.textContent = `${d1.name}+ に強化した！`;
-            setBusy(true);
-            setTimeout(() => { setBusy(false); nextFloor(); }, 450);
-          },
-        },
-        c2
-          ? {
-              main: `${CARD_DB[c2.id].icon} ${CARD_DB[c2.id].name} → ${CARD_DB[c2.id].name}+`,
-              sub: CARD_DB[c2.id].fullDesc(true),
-              cls: "btn-skl",
-              onClick: () => {
-                c2.upgraded = true;
-                spawnFloat("強化+!", "#fde047");
-                el.logText.textContent = `${CARD_DB[c2.id].name}+ に強化した！`;
-                setBusy(true);
-                setTimeout(() => { setBusy(false); nextFloor(); }, 450);
-              },
-            }
-          : {
-              main: "❤️ 体力を休める",
-              sub: "HP35%回復して進む",
-              cls: "btn-def",
-              onClick: () => {
-                healPlayer(Math.ceil(state.maxHp * 0.35));
-                updateUI();
-                setTimeout(nextFloor, 300);
-              },
-            }
+    } else if (sc.et === "forge") {
+      const c1 = S.deck.find((c) => c.uid === sc.uids[0]), c2 = sc.uids[1] ? S.deck.find((c) => c.uid === sc.uids[1]) : null;
+      if (!c1) { evCamp(); return; }
+      const mkUp = (c) => {
+        const d = CARDS[c.id], nl = Math.min(MAX_LV, c.lv + 1);
+        return { m: `${d.i} ${d.n}${lvT(c.lv)} → +${nl}`, s: d.fd(nl), c: "t-chg", f: () => { c.lv = nl; pop(`+${nl}!`, "#fde047"); E.log.textContent = `${d.n}+${nl}に強化した！`; goNext(420); } };
+      };
+      E.ico.textContent = "⚒️"; E.log.textContent = "鍛冶場！カードを+1強化しよう";
+      show2(mkUp(c1), c2 ? mkUp(c2) : { m: "❤️ 体力を休める", s: "HP35%回復して進む", c: "t-def", f: () => { heal(Math.ceil(S.maxHp * .35)); ui(); setTimeout(nextFloor, 280); } });
+    } else if (sc.et === "transform") {
+      const tg = S.deck.find((c) => c.uid === sc.uid) || S.deck[0], d = CARDS[tg.id];
+      E.ico.textContent = "🌀"; E.log.textContent = "変異の泉！別スキルへ変化する？";
+      show2(
+        { m: `🌀 ${d.i}${d.n}${lvT(tg.lv)}を変化`, s: "R以上へ変化（強化値引継＆強化チャンス）", c: "t-mag", f: () => {
+          const nid = rollCard(1, tg.id);
+          tg.id = nid; tg.lv = Math.min(MAX_LV, tg.lv + (Math.random() < .45 ? 1 : 0));
+          const nd = CARDS[nid]; pop(`${nd.i}変化!`, "#c084fc"); E.log.textContent = `${nd.i}${nd.n}${lvT(tg.lv)}に変化した！`; ui(); goNext(540);
+        } },
+        { m: "🚶 そのまま進む", s: "安全にHP+12して次へ", c: "t-N", f: () => { heal(12); ui(); setTimeout(nextFloor, 260); } }
       );
-      return;
-    }
-
-    if (sc.eventType === "transform") {
-      const target = state.deck.find((c) => c.uid === sc.uid) || state.deck[0];
-      const def = CARD_DB[target.id];
-
-      el.stageIcon.textContent = "🌀";
-      el.logText.textContent = "変異の泉！カードを別スキルへ変化？";
-      show2Choices(
-        {
-          main: `🌀 ${def.icon}${def.name}${target.upgraded ? "+" : ""}を変化`,
-          sub: "R以上のランダムカードに変化",
-          cls: "btn-mag",
-          onClick: () => {
-            const newId = rollCardId(1, target.id);
-            const up = target.upgraded || Math.random() < 0.35;
-            target.id = newId;
-            target.upgraded = up;
-            const nd = CARD_DB[newId];
-            spawnFloat(`${nd.icon}変化!`, "#c084fc");
-            el.logText.textContent = `${nd.icon}${nd.name}${up ? "+" : ""} に変化した！`;
-            updateUI();
-            setBusy(true);
-            setTimeout(() => { setBusy(false); nextFloor(); }, 580);
-          },
-        },
-        {
-          main: "🚶 そのまま進む",
-          sub: "安全にHP+12して次へ",
-          cls: "btn-N",
-          onClick: () => {
-            healPlayer(12);
-            updateUI();
-            setTimeout(nextFloor, 260);
-          },
-        }
+    } else if (sc.et === "camp") {
+      const tr = sc.trimUid ? S.deck.find((c) => c.uid === sc.trimUid) : null;
+      E.ico.textContent = "🔥"; E.log.textContent = "焚き火だ。どう過ごす？";
+      show2(
+        { m: "🍖 しっかり休む", s: "HPを45%回復する", c: "t-sup", f: () => { heal(Math.ceil(S.maxHp * .45)); ui(); setTimeout(nextFloor, 280); } },
+        tr ? { m: `🗑️ ${CARDS[tr.id].i}${CARDS[tr.id].n}${lvT(tr.lv)}を削除`, s: "デッキ圧縮で強カードを引きやすく", c: "t-def", f: () => { S.deck = S.deck.filter((c) => c.uid !== tr.uid); pop("圧縮!", "#38bdf8"); E.log.textContent = `${CARDS[tr.id].n}を削除した！`; ui(); goNext(420); } }
+           : { m: "⚔️ 素振りをする", s: "全攻撃カードの威力 +1", c: "t-atk", f: () => { S.powerBonus += 1; pop("力+1", "#fde047"); ui(); setTimeout(nextFloor, 280); } }
       );
-      return;
-    }
-
-    if (sc.eventType === "camp") {
-      const trimTarget = sc.trimUid ? state.deck.find((c) => c.uid === sc.trimUid) : null;
-      el.stageIcon.textContent = "🔥";
-      el.logText.textContent = "焚き火だ。どう過ごす？";
-      show2Choices(
-        {
-          main: "🍖 しっかり休む",
-          sub: "HPを45%回復する",
-          cls: "btn-sup",
-          onClick: () => {
-            healPlayer(Math.ceil(state.maxHp * 0.45));
-            updateUI();
-            setTimeout(nextFloor, 300);
-          },
-        },
-        trimTarget
-          ? {
-              main: `🗑️ ${CARD_DB[trimTarget.id].icon}${CARD_DB[trimTarget.id].name}を削除`,
-              sub: "デッキ圧縮で強カードを引きやすく",
-              cls: "btn-def",
-              onClick: () => {
-                state.deck = state.deck.filter((c) => c.uid !== trimTarget.uid);
-                spawnFloat("圧縮!", "#38bdf8");
-                el.logText.textContent = `${CARD_DB[trimTarget.id].name} を削除した！`;
-                updateUI();
-                setBusy(true);
-                setTimeout(() => { setBusy(false); nextFloor(); }, 450);
-              },
-            }
-          : {
-              main: "⚔️ 素振りをする",
-              sub: "全攻撃カードの威力 +1",
-              cls: "btn-atk",
-              onClick: () => {
-                state.powerBonus += 1;
-                spawnFloat("力+1", "#fde047");
-                updateUI();
-                setTimeout(nextFloor, 300);
-              },
-            }
-      );
-      return;
-    }
-
-    if (sc.eventType === "crossroad") {
-      el.stageIcon.textContent = "🚪";
-      el.logText.textContent = "分かれ道だ。どちらへ進む？";
-      show2Choices(
-        {
-          main: "🔥 強敵に挑む",
-          sub: "エリート戦 (レリック確定！)",
-          cls: "btn-relic",
-          onClick: () => startBattle("elite"),
-        },
-        {
-          main: "🧰 宝箱を開ける",
-          sub: "レアカードを2択から選ぶ",
-          cls: "btn-R",
-          onClick: () => offerReward(1, "宝箱からカードを発見！"),
-        }
+    } else {
+      E.ico.textContent = "🚪"; E.log.textContent = "分かれ道だ。どちらへ進む？";
+      show2(
+        { m: "🔥 強敵に挑む", s: "エリート戦 (レリック確定！)", c: "t-rel", f: () => startBattle("elite") },
+        { m: "🧰 宝箱を開ける", s: "強化済みが出やすいカード2択", c: "t-R", f: () => offerReward(1, "宝箱からカードを発見！") }
       );
     }
   }
 
   // === 階層進行 ===
   function nextFloor() {
-    state.floor += 1;
-    state.enemy = null;
-    state.shield = 0;
-    state.retainShield = false;
-    state.chargeMult = 1;
-    state.counterDmg = 0;
-    state.battleAtkBuff = 0;
-    if (state.floor > bestFloor) {
-      bestFloor = state.floor;
-      saveBestFloor(bestFloor);
-    }
-    updateUI();
-
-    if (state.floor % 5 === 0) {
-      startBattle("boss");
-      return;
-    }
-
+    S.floor += 1; S.enemy = null; S.shield = 0; S.retainShield = false; S.chargeMult = 1; S.counterDmg = 0; S.battleAtkBuff = 0; S.weakTurns = 0;
+    ui();
+    if (S.floor === 1) { startBattle("normal"); return; }
+    if (S.floor % 5 === 0) { startBattle("boss"); return; }
     const r = Math.random();
-    if (r < 0.48) startBattle("normal");
-    else if (r < 0.62) eventForge();
-    else if (r < 0.74) eventTransform();
-    else if (r < 0.84) eventRelicVault();
-    else if (r < 0.92) eventCamp();
-    else eventCrossroad();
+    if (r < .46) startBattle("normal");
+    else if (r < .62) evForge();
+    else if (r < .74) evTransform();
+    else if (r < .84) evVault();
+    else if (r < .92) evCamp();
+    else enter({ type: "event", et: "crossroad" });
   }
+  const shuf = (a) => { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [c[i], c[j]] = [c[j], c[i]]; } return c; };
+  const evVault = () => { if (!RELIC_IDS.some((id) => !hasRel(id))) { evForge(); return; } enter({ type: "event", et: "vault", cost: Math.max(5, (S.hp * .2) | 0) }); };
+  const evForge = () => { const cs = S.deck.filter((c) => c.lv < MAX_LV); if (!cs.length) { evCamp(); return; } const x = shuf(cs); enter({ type: "event", et: "forge", uids: [x[0].uid, x[1] ? x[1].uid : null] }); };
+  const evTransform = () => enter({ type: "event", et: "transform", uid: shuf(S.deck)[0].uid });
+  const evCamp = () => { const b = S.deck.filter((c) => c.lv === 0 && (c.id === "slash" || c.id === "guard")); const t = b[0] || S.deck[0]; enter({ type: "event", et: "camp", trimUid: S.deck.length > 4 && t ? t.uid : null }); };
 
-  function eventRelicVault() {
-    const missing = RELIC_IDS.filter((id) => !hasRelic(id));
-    if (missing.length === 0) { eventForge(); return; }
-    const cost = Math.max(5, Math.floor(state.hp * 0.2));
-    enterScene({ type: "event", eventType: "vault", cost });
-  }
-
-  function eventForge() {
-    const candidates = state.deck.filter((c) => !c.upgraded);
-    if (candidates.length === 0) { eventCamp(); return; }
-    const shuffled = shuffle(candidates);
-    const uids = [shuffled[0].uid, shuffled[1] ? shuffled[1].uid : null];
-    enterScene({ type: "event", eventType: "forge", uids });
-  }
-
-  function eventTransform() {
-    const target = shuffle(state.deck)[0];
-    enterScene({ type: "event", eventType: "transform", uid: target.uid });
-  }
-
-  function eventCamp() {
-    const canTrim = state.deck.length > 4;
-    const basics = state.deck.filter((c) => !c.upgraded && (c.id === "slash" || c.id === "guard"));
-    const trimTarget = basics[0] || state.deck[0];
-    enterScene({
-      type: "event",
-      eventType: "camp",
-      trimUid: canTrim && trimTarget ? trimTarget.uid : null,
-    });
-  }
-
-  function eventCrossroad() {
-    enterScene({ type: "event", eventType: "crossroad" });
-  }
-
-  // === バトル＆デッキ循環 ===
-  function shuffle(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  function drawHand3() {
-    state.hand = [];
+  // === バトル＆AI ===
+  function draw3() {
+    S.hand = [];
     for (let i = 0; i < 3; i++) {
-      if (state.drawPile.length === 0) {
-        if (state.discardPile.length === 0) break;
-        state.drawPile = shuffle(state.discardPile);
-        state.discardPile = [];
-      }
-      if (state.drawPile.length > 0) {
-        state.hand.push(state.drawPile.pop());
-      }
+      if (!S.drawPile.length) { if (!S.discardPile.length) break; S.drawPile = shuf(S.discardPile); S.discardPile = []; }
+      if (S.drawPile.length) S.hand.push(S.drawPile.pop());
     }
   }
 
-  function rollEnemyIntent(enemy) {
-    const baseAtk = enemy.atk;
-    const r = Math.random();
-    if (enemy.type === "boss" && enemy.turn % 3 === 2) {
-      return { type: "heavy", val: Math.round(baseAtk * 1.6) };
+  function rollIntent(en) {
+    const a = en.atk, r = Math.random();
+    if (en.intent && en.intent.t === "heavy") return { t: "idle", v: 0 };
+
+    if (en.type === "boss") {
+      if (en.bossId === "king_slime") {
+        if (en.turn % 4 === 2) return { t: "heavy", v: Math.round(a * 1.35) };
+        if (r < .44) return { t: "multi", v: Math.max(2, Math.round(a * .38)), h: 3 };
+        if (r < .68) return { t: "atk", v: a };
+        if (r < .86) return { t: "idle", v: 0 };
+        return { t: "guard", v: Math.round(a * .95) };
+      }
+      if (en.bossId === "reaper") {
+        if (en.turn % 4 === 2) return { t: "heavy", v: Math.round(a * 1.35) };
+        if (r < .38) return { t: "curse", v: Math.round(a * .78) };
+        if (r < .68) return { t: "atk", v: a };
+        if (r < .86) return { t: "idle", v: 0 };
+        return { t: "buff", v: Math.max(1, ((S.floor * .22) | 0) + 1) };
+      }
+      if (en.bossId === "crimson_dragon") {
+        if (en.turn % 3 === 2) return { t: "heavy", v: Math.round(a * 1.42) };
+        if (r < .38) return { t: "fortify", v: Math.round(a * 1.25), b: 2 };
+        if (r < .72) return { t: "atk", v: a };
+        if (r < .88) return { t: "idle", v: 0 };
+        return { t: "multi", v: Math.max(2, Math.round(a * .48)), h: 2 };
+      }
+      if (en.turn % 4 === 3) return { t: "heavy", v: Math.round(a * 1.4) };
+      if (r < .26) return { t: "multi", v: Math.max(2, Math.round(a * .38)), h: 3 };
+      if (r < .48) return { t: "curse", v: Math.round(a * .75) };
+      if (r < .68) return { t: "fortify", v: Math.round(a * 1.15), b: 2 };
+      if (r < .84) return { t: "atk", v: a };
+      return { t: "idle", v: 0 };
     }
-    if (r < 0.52) return { type: "attack", val: baseAtk };
-    if (r < 0.72) return { type: "heavy", val: Math.round(baseAtk * 1.5) };
-    if (r < 0.88) return { type: "guard", val: Math.round(baseAtk * 1.15) };
-    return { type: "buff", val: Math.max(2, Math.floor(state.floor * 0.45) + 2) };
+
+    // 通常・エリート敵の個性別行動
+    const tr = en.tr || "normal";
+    if (tr === "multi")       return r < .45 ? { t: "multi", v: Math.max(2, Math.round(a * .55)), h: 2 } : r < .78 ? { t: "atk", v: a } : { t: "idle", v: 0 };
+    if (tr === "heavy")       return r < .38 ? { t: "heavy", v: Math.round(a * 1.38) } : r < .80 ? { t: "atk", v: a } : { t: "idle", v: 0 };
+    if (tr === "guard")       return r < .40 ? { t: "guard", v: Math.round(a * 1.15) } : r < .82 ? { t: "atk", v: a } : { t: "idle", v: 0 };
+    if (tr === "buff")        return r < .32 ? { t: "buff", v: Math.max(2, ((S.floor * .25) | 0) + 1) } : r < .52 ? { t: "heavy", v: Math.round(a * 1.32) } : r < .85 ? { t: "atk", v: a } : { t: "idle", v: 0 };
+    if (tr === "curse")       return r < .36 ? { t: "curse", v: Math.round(a * .8) } : r < .78 ? { t: "atk", v: a } : { t: "idle", v: 0 };
+    if (tr === "curse_multi") return r < .30 ? { t: "curse", v: Math.round(a * .8) } : r < .60 ? { t: "multi", v: Math.max(2, Math.round(a * .52)), h: 2 } : r < .85 ? { t: "atk", v: a } : { t: "idle", v: 0 };
+    if (tr === "fortify")     return r < .35 ? { t: "fortify", v: Math.round(a * 1.1), b: 1 } : r < .55 ? { t: "heavy", v: Math.round(a * 1.38) } : r < .85 ? { t: "atk", v: a } : { t: "idle", v: 0 };
+    return r < .22 ? { t: "idle", v: 0 } : r < .68 ? { t: "atk", v: a } : r < .84 ? { t: "heavy", v: Math.round(a * 1.35) } : { t: "guard", v: Math.round(a * .95) };
   }
 
   function startBattle(type) {
-    const f = state.floor;
-    let baseHp = 22 + f * 7 + Math.floor(f * f * 0.35);
-    let baseAtk = 6 + Math.floor(f * 1.75);
-    let name = "";
-    let icon = "";
+    const f = S.floor;
+    let bHp = 18 + f * 6 + ((f * f * .25) | 0), bAtk = 4 + ((f * 1.25) | 0);
+    let name = "", icon = "", bossId = null, hint = "", tr = "normal", initSh = 0;
 
     if (type === "boss") {
-      const b = BOSSES[(Math.floor(f / 5) - 1) % BOSSES.length];
-      name = `BOSS ${b.name}`;
-      icon = b.icon;
-      baseHp = Math.floor(baseHp * 2.0);
-      baseAtk = Math.floor(baseAtk * 1.22);
+      const b = BOSSES[(((f / 5) | 0) - 1) % BOSSES.length];
+      bossId = b.id; hint = `${b.i}${b.h}`; name = `BOSS ${b.n}`; icon = b.i;
+      bHp = (bHp * 1.65) | 0; bAtk = (bAtk * 1.1) | 0;
     } else {
       const pool = ENEMIES.filter((e) => e.minF <= f);
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      name = type === "elite" ? `強敵 ${pick.name}` : pick.name;
-      icon = pick.icon;
-      if (type === "elite") {
-        baseHp = Math.floor(baseHp * 1.4);
-        baseAtk = Math.floor(baseAtk * 1.15);
-      }
+      const pk = pool[(Math.random() * pool.length) | 0];
+      name = type === "elite" ? `強敵 ${pk.n}` : pk.n; icon = pk.i; tr = pk.tr;
+      if (type === "elite") { bHp = (bHp * 1.3) | 0; bAtk = (bAtk * 1.08) | 0; }
+      if (tr === "guard") initSh = Math.max(5, Math.round(bAtk * .9));
     }
 
-    state.shield = hasRelic("iron_shell") ? 4 : 0;
-    state.retainShield = false;
-    state.chargeMult = hasRelic("volt_stone") ? 2.0 : 1;
-    state.counterDmg = 0;
-    state.battleAtkBuff = 0;
-    state.drawPile = shuffle(state.deck);
-    state.discardPile = [];
-    state.hand = [];
+    S.shield = hasRel("iron_shell") ? 4 : 0; S.retainShield = false; S.chargeMult = hasRel("volt_stone") ? 2 : 1;
+    S.counterDmg = 0; S.battleAtkBuff = 0; S.weakTurns = 0;
+    S.drawPile = shuf(S.deck); S.discardPile = []; S.hand = [];
 
-    state.enemy = {
-      type,
-      name,
-      icon,
-      hp: baseHp,
-      maxHp: baseHp,
-      atk: baseAtk,
-      shield: 0,
-      poison: 0,
-      atkDebuff: 0,
-      turn: 0,
-      intent: { type: "attack", val: baseAtk },
-    };
+    let first = { t: "atk", v: bAtk };
+    if (bossId === "king_slime" || bossId === "abyss_lord") first = { t: "multi", v: Math.max(2, Math.round(bAtk * .38)), h: 3 };
+    else if (bossId === "reaper") first = { t: "curse", v: Math.round(bAtk * .78) };
+    else if (bossId === "crimson_dragon") first = { t: "fortify", v: Math.round(bAtk * 1.25), b: 2 };
+    else if (tr === "multi") first = { t: "multi", v: Math.max(2, Math.round(bAtk * .55)), h: 2 };
+    else if (tr === "curse") first = { t: "curse", v: Math.round(bAtk * .8) };
 
-    const startNotes = [];
-    if (hasRelic("iron_shell")) startNotes.push("🐢盾+4");
-    if (hasRelic("volt_stone")) startNotes.push("⚡2倍");
-    const noteStr = startNotes.length ? ` [${startNotes.join(" ")}]` : "";
+    S.enemy = { type, bossId, tr, name, icon, hp: bHp, maxHp: bHp, atk: bAtk, shield: initSh, poison: 0, atkDebuff: 0, turn: 0, intent: first };
 
-    drawHand3();
-    enterScene({ type: "battle", logText: `${name}が現れた！${noteStr}` });
+    const notes = [];
+    if (S.startBonusNote) { notes.push(S.startBonusNote); S.startBonusNote = ""; }
+    if (hasRel("iron_shell")) notes.push("🐢盾+4");
+    if (hasRel("volt_stone")) notes.push("⚡2倍");
+    draw3();
+    enter({ type: "battle", log: hint || `${name}が現れた！${notes.length ? " " + notes.join(" ") : ""}` });
   }
 
-  function playHandCard(slotIndex) {
-    if (isBusy || !state.enemy || !state.hand[slotIndex]) return;
+  function playCard(idx) {
+    if (busy || !S.enemy || !S.hand[idx]) return;
     setBusy(true);
+    const card = S.hand[idx], d = CARDS[card.id];
+    const map = { poison: "poisonUses", def: "defUses", combo: "comboUses", magic: "magicUses", gamble: "gambleUses", heal: "healUses" };
+    if (map[d.st]) S.stats[map[d.st]] += 1;
 
-    const card = state.hand[slotIndex];
-    const def = CARD_DB[card.id];
-
-    state.discardPile.push(...state.hand);
-    state.hand = [];
-
-    const msg = def.play(card.upgraded);
-    el.logText.textContent = msg;
-    updateUI();
-
-    if (state.enemy.hp <= 0) {
-      setTimeout(onWinBattle, 380);
-    } else {
-      setTimeout(applyPoisonAndEnemyTurn, 360);
-    }
+    S.discardPile.push(...S.hand); S.hand = [];
+    E.log.textContent = d.p(card.lv);
+    if (S.weakTurns > 0) S.weakTurns -= 1;
+    ui();
+    if (S.enemy.hp <= 0) setTimeout(winBattle, 360);
+    else setTimeout(poisonAndEnemy, 340);
   }
 
-  function applyPoisonAndEnemyTurn() {
-    if (!state.enemy) return;
-
-    if (state.enemy.poison > 0) {
-      const pDmg = state.enemy.poison;
-      state.enemy.hp = Math.max(0, state.enemy.hp - pDmg);
-      if (!hasRelic("viper_fang")) {
-        state.enemy.poison = Math.max(0, state.enemy.poison - 1);
-      }
-      let extra = "";
-      if (hasRelic("acid_pot")) {
-        const h = healPlayer(3);
-        if (h > 0) extra = ` (⚗️+${h})`;
-      }
-      spawnFloat(`☠️${pDmg}`, "#a3e635");
-      el.logText.textContent = `毒ダメージ！${pDmg}与えた！${extra}`;
-      updateUI();
-      if (state.enemy.hp <= 0) {
-        setTimeout(onWinBattle, 380);
-        return;
-      }
-      setTimeout(enemyTurn, 350);
-      return;
+  function poisonAndEnemy() {
+    if (!S.enemy) return;
+    if (S.enemy.poison > 0) {
+      const pd = S.enemy.poison;
+      S.enemy.hp = Math.max(0, S.enemy.hp - pd);
+      if (!hasRel("viper_fang")) S.enemy.poison = Math.max(0, S.enemy.poison - 1);
+      const ex = hasRel("acid_pot") ? (heal(3) > 0 ? " (⚗️+3)" : "") : "";
+      pop(`☠️${pd}`, "#a3e635"); E.log.textContent = `毒ダメージ！${pd}与えた！${ex}`; ui();
+      if (S.enemy.hp <= 0) { setTimeout(winBattle, 360); return; }
+      setTimeout(enemyTurn, 340); return;
     }
-
     enemyTurn();
   }
 
+  function takeHit(dmg, lbl, post) {
+    const blk = Math.min(S.shield, dmg); S.shield -= blk;
+    const hpD = dmg - blk; S.hp = Math.max(0, S.hp - hpD);
+    const ref = S.counterDmg + (blk > 0 && hasRel("spike_shield") ? 6 : 0);
+    let ex = "";
+    if (ref > 0) { S.enemy.hp = Math.max(0, S.enemy.hp - ref); shake(); ex = ` 🌵${ref}反射！`; }
+    if (post) ex += post(hpD);
+    else pop(hpD > 0 ? `-${hpD}` : "BLOCK!", hpD > 0 ? "#f43f5e" : "#38bdf8");
+    E.log.textContent = hpD > 0 ? `${lbl}！${hpD}受けた${ex}` : `シールドで完封！${ex}`;
+  }
+
   function enemyTurn() {
-    if (!state.enemy) return;
-    const intent = state.enemy.intent;
-    state.enemy.shield = 0;
+    if (!S.enemy) return;
+    const en = S.enemy, it = en.intent;
+    en.shield = 0;
+    const eff = (v) => Math.max(1, v - en.atkDebuff);
 
-    if (intent.type === "attack" || intent.type === "heavy") {
-      let dmg = Math.max(1, intent.val - state.enemy.atkDebuff);
-      const blocked = Math.min(state.shield, dmg);
-      state.shield -= blocked;
-      const hpDmg = dmg - blocked;
-      state.hp = Math.max(0, state.hp - hpDmg);
-
-      if (hpDmg > 0) spawnFloat(`-${hpDmg}`, "#f43f5e");
-      else spawnFloat("BLOCK!", "#38bdf8");
-
-      let reflectTotal = state.counterDmg;
-      if (blocked > 0 && hasRelic("spike_shield")) {
-        reflectTotal += 6;
-      }
-
-      let extraTxt = "";
-      if (reflectTotal > 0) {
-        state.enemy.hp = Math.max(0, state.enemy.hp - reflectTotal);
-        shakeIcon();
-        extraTxt = ` 🌵${reflectTotal}反射！`;
-      }
-
-      const label = intent.type === "heavy" ? "強攻撃" : "攻撃";
-      el.logText.textContent = hpDmg > 0
-        ? `敵の${label}！${hpDmg}受けた${extraTxt}`
-        : `シールドで完封！${extraTxt}`;
-    } else if (intent.type === "guard") {
-      state.enemy.shield += intent.val;
-      spawnFloat(`敵🛡️+${intent.val}`, "#93c5fd");
-      el.logText.textContent = `敵は身を固めた！(盾+${intent.val})`;
-    } else if (intent.type === "buff") {
-      state.enemy.atk += intent.val;
-      spawnFloat(`敵⬆️+${intent.val}`, "#f97316");
-      el.logText.textContent = `敵は力を溜めた！(ATK+${intent.val})`;
+    if (it.t === "idle") { pop("💤様子見", "#86efac"); E.log.textContent = `${en.name}は様子を見ている…`; }
+    else if (it.t === "atk" || it.t === "heavy") takeHit(eff(it.v), it.t === "heavy" ? "敵の強攻撃" : "敵の攻撃");
+    else if (it.t === "multi") {
+      const per = eff(it.v);
+      takeHit(per * it.h, `敵の${it.h}連撃(${per}×${it.h})`, (hpD) => { pop(hpD > 0 ? `-${hpD}(${it.h}連)` : "BLOCK!", hpD > 0 ? "#fb923c" : "#38bdf8"); return ""; });
+    } else if (it.t === "curse") {
+      takeHit(eff(it.v), "敵の呪撃", (hpD) => { S.weakTurns = Math.max(S.weakTurns, 2); pop(hpD > 0 ? `-${hpD} 💀弱体` : "完封 💀弱体", "#d8b4fe"); return " 💀攻撃-25%"; });
+    } else if (it.t === "guard") {
+      en.shield += it.v; pop(`敵🛡️+${it.v}`, "#93c5fd"); E.log.textContent = `敵は身を固めた！(盾+${it.v})`;
+    } else if (it.t === "fortify") {
+      en.shield += it.v; en.atk += it.b; pop(`敵🛡️+${it.v} ⬆️+${it.b}`, "#93c5fd"); E.log.textContent = `硬鱗で防御！(盾+${it.v}/ATK+${it.b})`;
+    } else if (it.t === "buff") {
+      en.atk += it.v; pop(`敵⬆️+${it.v}`, "#f97316"); E.log.textContent = `敵は力を溜めた！(ATK+${it.v})`;
     }
 
-    updateUI();
+    ui();
+    if (S.hp <= 0) { setTimeout(gameOver, 400); return; }
+    if (en.hp <= 0) { setTimeout(winBattle, 360); return; }
 
-    if (state.hp <= 0) {
-      setTimeout(gameOver, 420);
-      return;
-    }
-    if (state.enemy.hp <= 0) {
-      setTimeout(onWinBattle, 380);
-      return;
-    }
-
-    const lastLog = el.logText.textContent;
+    const lastLog = E.log.textContent;
     setTimeout(() => {
-      if (state.retainShield) {
-        state.shield = Math.floor(state.shield / 2);
-        state.retainShield = false;
-      } else {
-        state.shield = 0;
-      }
-      if (hasRelic("iron_shell")) {
-        state.shield += 4;
-      }
-
-      state.counterDmg = 0;
-      state.enemy.turn += 1;
-      state.enemy.intent = rollEnemyIntent(state.enemy);
-      drawHand3();
-      enterScene({ type: "battle", logText: lastLog });
-    }, 400);
+      S.shield = (S.retainShield ? (S.shield >> 1) : 0) + (hasRel("iron_shell") ? 4 : 0);
+      S.retainShield = false; S.counterDmg = 0; en.turn += 1; en.intent = rollIntent(en);
+      draw3(); enter({ type: "battle", log: lastLog });
+    }, 390);
   }
 
-  function onWinBattle() {
-    state.kills += 1;
-    const type = state.enemy ? state.enemy.type : "normal";
-    state.enemy = null;
-    state.shield = 0;
-    state.retainShield = false;
-    state.chargeMult = 1;
-    state.counterDmg = 0;
-    state.battleAtkBuff = 0;
+  function winBattle() {
+    S.kills += 1;
+    const en = S.enemy, type = en ? en.type : "normal";
+    if (type === "boss") { S.stats.bossKills += 1; if (en.bossId) addCodex("bosses", en.bossId); }
+    if (type === "elite") S.stats.eliteKills += 1;
+    S.enemy = null; S.shield = 0; S.retainShield = false; S.chargeMult = 1; S.counterDmg = 0; S.battleAtkBuff = 0; S.weakTurns = 0;
     setBusy(false);
+    if (hasRel("blood_cup")) heal(8);
 
-    if (hasRelic("blood_cup")) {
-      healPlayer(8);
-    }
-
-    if (type === "boss") {
-      state.maxHp += 10;
-      state.powerBonus += 1;
-      healPlayer(state.maxHp);
-      offerRelic("BOSS撃破！全快＆レリック獲得");
-    } else if (type === "elite") {
-      offerRelic("強敵撃破！レリックを選ぼう");
-    } else {
-      offerReward(0, "勝利！加えるカードを1枚選ぼう");
-    }
+    if (type === "boss") { S.maxHp += 10; S.powerBonus += 1; heal(S.maxHp); offerRelic("BOSS撃破！全快＆レリック獲得", 2); }
+    else if (type === "elite") offerRelic("強敵撃破！レリックを選ぼう", null);
+    else offerReward(0, "勝利！加える(合体する)1枚を選択");
   }
 
-  // === レリック報酬 ===
-  function offerRelic(message) {
-    const missing = RELIC_IDS.filter((id) => !hasRelic(id));
-    if (missing.length === 0) {
-      offerReward(2, "遺物コンプ！SR以上カード");
-      return;
-    }
-    const shuffled = shuffle(missing);
-    enterScene({
-      type: "relic",
-      message,
-      ids: [shuffled[0], shuffled[1] || null],
-    });
+  // === 報酬（同カード合体強化対応） ===
+  function offerRelic(msg, after) {
+    const ms = RELIC_IDS.filter((id) => !hasRel(id));
+    if (!ms.length) { offerReward(2, "遺物コンプ！SR/URカードを選ぼう"); return; }
+    const x = shuf(ms);
+    enter({ type: "relic", msg, ids: [x[0], x[1] || null], after });
   }
 
-  // === カード報酬（2択） ===
-  function rollCardId(minTier = 0, excludeId = null) {
-    const weights = minTier === 2
-      ? [{ k: "SR", w: 74 }, { k: "UR", w: 26 }]
-      : minTier === 1
-      ? [{ k: "R", w: 56 }, { k: "SR", w: 36 }, { k: "UR", w: 8 }]
-      : [{ k: "N", w: 18 }, { k: "R", w: 56 }, { k: "SR", w: 22 }, { k: "UR", w: 4 }];
-
-    const total = weights.reduce((s, x) => s + x.w, 0);
-    let r = Math.random() * total;
-    let tier = weights[0].k;
-    for (const item of weights) {
-      r -= item.w;
-      if (r <= 0) { tier = item.k; break; }
-    }
-    let pool = REWARD_POOL[tier].filter((id) => id !== excludeId);
-    if (pool.length === 0) pool = REWARD_POOL[tier];
-    return pool[Math.floor(Math.random() * pool.length)];
+  function rollCard(minT, ex) {
+    const w = minT === 2 ? [["SR", 78], ["UR", 22]] : minT === 1 ? [["R", 82], ["SR", 16], ["UR", 2]] : [["N", 45], ["R", 50], ["SR", 4.5], ["UR", .5]];
+    let r = Math.random() * w.reduce((a, b) => a + b[1], 0), t = w[0][0];
+    for (const [k, v] of w) { r -= v; if (r <= 0) { t = k; break; } }
+    const p = POOL[t].filter((id) => id !== ex);
+    const list = p.length ? p : POOL[t];
+    return list[(Math.random() * list.length) | 0];
   }
 
-  function buildRewardChoice(opt) {
-    const def = CARD_DB[opt.cardId];
+  function rollLv(minT) {
+    const f = Math.max(1, S.floor);
+    if (Math.random() >= Math.min(.85, (minT >= 2 ? .55 : minT === 1 ? .45 : .35) + f * .025)) return 0;
+    const mx = Math.min(MAX_LV, 1 + ((f / 2) | 0) + (minT >= 2 ? 1 : 0));
+    return Math.min(MAX_LV, 1 + ((Math.pow(Math.random(), 1.7) * mx) | 0));
+  }
+
+  function mkRewardBtn(opt) {
+    const d = CARDS[opt.id];
+    // 未カンストの同カードがあれば合体対象にする
+    const mrg = S.deck.filter((c) => c.id === opt.id && c.lv < MAX_LV).sort((a, b) => b.lv - a.lv)[0] || null;
+    if (mrg) {
+      const nl = Math.min(MAX_LV, mrg.lv + 1 + opt.lv);
+      return {
+        m: `🔗合体 ${d.i}${d.n}${lvT(mrg.lv)}→+${nl}`,
+        s: d.fd(nl),
+        c: "t-mrg",
+        f: () => { mrg.lv = nl; pop(`🔗合体 +${nl}!`, "#2dd4bf"); ui(); nextFloor(); },
+      };
+    }
     return {
-      main: `${def.icon} ${def.name}${opt.upgraded ? "+" : ""} [${def.rarity}]`,
-      sub: def.fullDesc(opt.upgraded),
-      cls: `btn-${def.rarity}`,
-      onClick: () => {
-        state.deck.push(createCard(opt.cardId, opt.upgraded));
-        updateUI();
-        nextFloor();
-      },
+      m: `${d.i} ${d.n}${lvT(opt.lv)} [${d.r}]`,
+      s: d.fd(opt.lv),
+      c: `t-${d.r}`,
+      f: () => { S.deck.push(mkCard(opt.id, opt.lv)); ui(); nextFloor(); },
     };
   }
 
-  function offerReward(minTier, message) {
-    const id1 = rollCardId(minTier);
-    const id2 = rollCardId(minTier, id1);
-    const up1 = minTier >= 2 || Math.random() < 0.22;
-    const up2 = minTier >= 2 || Math.random() < 0.22;
-
-    enterScene({
-      type: "reward",
-      message,
-      opt1: { cardId: id1, upgraded: up1 },
-      opt2: { cardId: id2, upgraded: up2 },
-    });
+  function offerReward(minT, msg) {
+    const id1 = rollCard(minT), id2 = rollCard(minT, id1);
+    enter({ type: "reward", msg, o1: { id: id1, lv: rollLv(minT) }, o2: { id: id2, lv: rollLv(minT) } });
   }
 
   // === ゲームオーバー ===
   function gameOver() {
-    isRunActive = false;
-    clearRunSave();
-    setBusy(false);
-    state.enemy = null;
-    state.scene = null;
-    el.stageIcon.textContent = "🪦";
-    el.logText.textContent = `B${state.floor}Fで力尽きた… (撃破:${state.kills})`;
-    updateUI();
+    runOn = false; clearSave(); setBusy(false); S.enemy = null; S.scene = null;
+    const res = evaluate();
+    addCodex("titles", res.titleId);
 
-    show2Choices(
-      {
-        main: "🔄 もういちど挑戦",
-        sub: `BEST: B${bestFloor}F`,
-        cls: "btn-atk",
-        onClick: startNewRun,
-      },
-      {
-        main: "🏺 ビルドを見る",
-        sub: `遺物${state.relics.length} / カード${state.deck.length}枚`,
-        cls: "btn-def",
-        onClick: openStatModal,
-      }
+    let isNew = false;
+    if (!meta.best || res.floor > meta.best.floor || (res.floor === meta.best.floor && res.score > meta.best.score)) {
+      meta.best = { floor: res.floor, rank: res.rank, score: res.score, titleId: res.titleId, titleIcon: res.titleIcon, titleName: res.titleName };
+      isNew = true;
+    }
+    meta.lastTitleId = res.titleId;
+    saveMeta(); ui();
+
+    const tag = isNew ? `<span style="color:#fde047">★NEW</span>` : `<span class="rlb">B${res.floor}F</span>`;
+    showRec(`<div class="rtop">${tag}<span class="rk rk-${res.rank}">RANK ${res.rank}</span><span class="rsc">${res.score}pt</span></div><div class="rttl">称号「${res.titleIcon}${res.titleName}」</div><div class="rbns">🎁次回特典: ${res.bonus}</div>`, 1);
+    show2(
+      { m: "🔄 もういちど挑戦", s: `🎁特典: ${res.bonus}`, c: "t-atk", f: startNew },
+      { m: "📖 ビルド・図鑑を見る", s: `遺物${S.relics.length} / カード${S.deck.length}枚`, c: "t-def", f: () => openModal("run") }
     );
   }
 
-  // === モーダル ===
-  function openStatModal() {
-    const saveNote = storageOK
-      ? `<div class="save-pill">💾 オートセーブON</div>`
-      : `<div class="save-pill" style="border-color:#f43f5e; color:#fecaca;">⚠️ 保存無効</div>`;
-
-    const relicHtml = state.relics.length
-      ? state.relics.map((id) => {
-          const r = RELIC_DB[id];
-          return `<div class="relic-card"><b>${r.icon} ${r.name}</b> [${r.tag}]<br>${r.desc}</div>`;
-        }).join("")
-      : "<div style='color:#94a3b8'>まだありません</div>";
-
-    const deckHtml = state.deck.map((c) => {
-      const d = CARD_DB[c.id];
-      return `<div class="deck-item ${c.upgraded ? "up" : ""}">
-        <span><b>${d.icon} ${d.name}${c.upgraded ? "+" : ""}</b></span>
-        <span style="color:#cbd5e1">${d.shortDesc(c.upgraded)}</span>
-      </div>`;
-    }).join("");
-
-    el.modalBody.innerHTML = `
-      ${saveNote}
-      <div>到達:<b>B${Math.max(1, state.floor)}F</b> / BEST:<b>B${bestFloor}F</b> / 力:<b>+${state.powerBonus}</b></div>
-      <div style="margin-top:6px; font-weight:800; color:#fbbf24;">🏺 レリック (${state.relics.length}/${RELIC_IDS.length})</div>
-      ${relicHtml}
-      <div style="margin-top:8px; font-weight:800; color:#93c5fd;">🃏 デッキ (${state.deck.length}枚)</div>
-      ${deckHtml}
-    `;
-
-    el.toTitleBtn.style.display = isRunActive ? "flex" : "none";
-    el.statModal.classList.add("open");
+  // === モーダル（今回ビルド ＆ コレクション図鑑） ===
+  function openModal(tab = "run") {
+    mTab = tab;
+    renderModal();
+    E.mtitle.style.display = runOn ? "flex" : "none";
+    E.mod.classList.add("on");
   }
 
-  el.btn1.addEventListener("click", () => { if (!isBusy && action1) action1(); });
-  el.btn2.addEventListener("click", () => { if (!isBusy && action2) action2(); });
-  el.cardBtns.forEach((btn, idx) => {
-    btn.addEventListener("click", () => playHandCard(idx));
-  });
-  el.openStatBtn.addEventListener("click", openStatModal);
-  el.closeStatBtn.addEventListener("click", () => el.statModal.classList.remove("open"));
-  el.toTitleBtn.addEventListener("click", () => {
-    saveRun();
-    el.statModal.classList.remove("open");
-    showTitle();
-  });
+  function renderModal() {
+    E.tabRun.classList.toggle("on", mTab === "run");
+    E.tabDex.classList.toggle("on", mTab === "dex");
+
+    if (mTab === "run") {
+      const sv = storageOK ? `<div class="pill">💾 オートセーブON</div>` : `<div class="pill" style="border-color:#f43f5e;color:#fecaca">⚠️ 保存無効</div>`;
+      const best = meta.best ? `BEST:<b>B${meta.best.floor}F [${meta.best.rank}] ${meta.best.score}pt</b>` : `BEST:<b>B${bestFloor()}F</b>`;
+      const rels = S.relics.length ? S.relics.map((id) => { const r = RELICS[id]; return `<div class="rcard"><b>${r.i} ${r.n}</b> [${r.t}]<br>${r.d}</div>`; }).join("") : "<div style='color:#94a3b8'>まだありません</div>";
+      const dks = S.deck.map((c) => { const d = CARDS[c.id]; return `<div class="ditem ${c.lv ? "upb" : ""}"><span><b>${d.i} ${d.n}${lvT(c.lv)}</b> [${d.r}]</span><span style="color:#cbd5e1">${d.sd(c.lv)}</span></div>`; }).join("");
+      E.mbody.innerHTML = `${sv}<div>${best}</div><div>到達:<b>B${Math.max(1, S.floor)}F</b> / 撃破:<b>${S.kills}</b> / 力:<b>+${S.powerBonus}</b></div><div class="sec" style="color:#fbbf24">🏺 レリック (${S.relics.length}/${RELIC_IDS.length})</div>${rels}<div class="sec" style="color:#93c5fd">🃏 デッキ (${S.deck.length}枚)</div>${dks}`;
+      return;
+    }
+
+    // 図鑑タブ
+    const cx = meta.codex;
+    const bossHtml = BOSSES.map((b) => {
+      const ok = cx.bosses.includes(b.id);
+      return ok
+        ? `<div class="citem got"><b>${b.i} ${b.n}</b> (B${b.f}F)<br><span style="color:#cbd5e1">${b.h}</span></div>`
+        : `<div class="citem lock">❓ ？？？ (B${b.f}F ボス)</div>`;
+    }).join("");
+
+    const relHtml = RELIC_IDS.map((id) => {
+      const r = RELICS[id], ok = cx.relics.includes(id);
+      return ok
+        ? `<div class="citem got"><b>${r.i} ${r.n}</b> [${r.t}]<br><span style="color:#cbd5e1">${r.d}</span></div>`
+        : `<div class="citem lock">❓ ？？？ [${r.t}]</div>`;
+    }).join("");
+
+    const ttlHtml = TITLE_IDS.map((id) => {
+      const t = TITLES[id], ok = cx.titles.includes(id);
+      return ok
+        ? `<div class="citem got"><b>${t.i} ${t.n}</b><br><span style="color:#5eead4">特典: ${t.b}</span></div>`
+        : `<div class="citem lock">❓ ？？？</div>`;
+    }).join("");
+
+    E.mbody.innerHTML = `
+      <div class="sec" style="color:#fda4af;margin-top:0">👑 撃破ボス (${cx.bosses.length}/${BOSSES.length})</div>${bossHtml}
+      <div class="sec" style="color:#fbbf24">🏺 発見レリック (${cx.relics.length}/${RELIC_IDS.length})</div>${relHtml}
+      <div class="sec" style="color:#5eead4">🏅 獲得称号 (${cx.titles.length}/${TITLE_IDS.length})</div>${ttlHtml}
+    `;
+  }
+
+  E.b1.addEventListener("click", () => { if (!busy && act1) act1(); });
+  E.b2.addEventListener("click", () => { if (!busy && act2) act2(); });
+  E.cbs.forEach((b, i) => b.addEventListener("click", () => playCard(i)));
+  E.mopen.addEventListener("click", () => openModal("run"));
+  E.tabRun.addEventListener("click", () => { mTab = "run"; renderModal(); });
+  E.tabDex.addEventListener("click", () => { mTab = "dex"; renderModal(); });
+  E.mclose.addEventListener("click", () => E.mod.classList.remove("on"));
+  E.mtitle.addEventListener("click", () => { saveRun(); E.mod.classList.remove("on"); showTitle(); });
 
   showTitle();
 })();
