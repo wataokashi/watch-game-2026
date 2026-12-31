@@ -18,7 +18,6 @@
   /* 上部ステータス */
   .top{flex-shrink:0;background:#151a24;border-radius:10px;padding:4px 8px;display:flex;flex-direction:column;gap:3px;cursor:pointer}
   .app.hard .top{background:#21141b;border:1px solid #6b2135}
-  /* タイトル・結果画面では上部を極限スリム化して中央パネルの見切れを防止 */
   .app.is-rec .top{padding:3px 8px;gap:0}
   .app.is-rec .bar,.app.is-rec .buffs{display:none!important}
   .row1{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:900;line-height:1}
@@ -41,39 +40,34 @@
   /* 探索・イベント表示 */
   .evbox{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:2px 4px}
   .evbox.hide{display:none}
-  .ico{font-size:40px;line-height:1}
+  .ico{font-size:38px;line-height:1}
   .log{width:100%;font-size:15px;font-weight:800;line-height:1.25;color:#f8fafc;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-  /* スキップボタン表示時は見出しを1行に圧縮 */
-  .app.has-skip .evbox{flex-direction:row;gap:5px;padding:0 2px}
-  .app.has-skip .ico{font-size:20px}
-  .app.has-skip .log{width:auto;font-size:13px;-webkit-line-clamp:1}
-  .app.has-skip .buffs{display:none!important}
-
-  /* 戦闘用：背景透かし特大敵パネル */
+  /* 戦闘用：中央背景アイコン付き敵パネル */
   .ebox{display:none;width:100%;background:#141924;border:1.5px solid #334155;border-radius:11px;padding:5px 8px;flex-direction:column;gap:3px;position:relative;overflow:hidden;will-change:transform}
   .ebox.on{display:flex}
-  .ebg{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:58px;line-height:1;opacity:.22;pointer-events:none;z-index:0}
+  .ebg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:60px;line-height:1;opacity:.42;pointer-events:none;z-index:0}
   .ehead,.ebar,.emeta{position:relative;z-index:1}
+  .ehead,.emeta{text-shadow:0 1px 3px rgba(0,0,0,.95)}
   .ehead{display:flex;justify-content:space-between;align-items:baseline;gap:5px;font-weight:900;line-height:1.05}
   .enw{display:flex;align-items:baseline;gap:4px;min-width:0;overflow:hidden}
   .ename{color:#fda4af;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .elv{color:#fde047;font-size:12px;font-weight:900;flex-shrink:0}
   .ehp{font-size:15px;color:#fff;white-space:nowrap;flex-shrink:0}
-  .ebar{width:100%;height:6px;background:#2b3240;border-radius:99px;overflow:hidden}
+  .ebar{width:100%;height:6px;background:rgba(43,50,64,.85);border-radius:99px;overflow:hidden}
   .efill{height:100%;background:#f43f5e;border-radius:99px}
   .emeta{display:flex;justify-content:space-between;align-items:center;gap:5px;line-height:1.05}
-  .int{font-size:15px;font-weight:900;color:#fef08a;background:#33270d;border:2px solid #ca8a04;border-radius:6px;padding:1px 7px;white-space:nowrap}
-  .int.multi{color:#ffedd5;background:#4d220f;border-color:#fb923c}
-  .int.heavy{color:#fff;background:#5c1623;border-color:#fb7185}
-  .int.pierce{color:#fef08a;background:#4a192c;border-color:#facc15}
-  .int.curse{color:#f3e8ff;background:#3d1652;border-color:#c084fc}
-  .int.dispel{color:#cffafe;background:#11333d;border-color:#22d3ee}
-  .int.guard{color:#e0f2fe;background:#12304a;border-color:#38bdf8}
-  .int.idle{color:#dcfce7;background:#143625;border-color:#4ade80}
+  .int{font-size:15px;font-weight:900;color:#fef08a;background:rgba(51,39,13,.9);border:2px solid #ca8a04;border-radius:6px;padding:1px 7px;white-space:nowrap;text-shadow:none}
+  .int.multi{color:#ffedd5;background:rgba(77,34,15,.92);border-color:#fb923c}
+  .int.heavy{color:#fff;background:rgba(92,22,35,.92);border-color:#fb7185}
+  .int.pierce{color:#fef08a;background:rgba(74,25,44,.92);border-color:#facc15}
+  .int.curse{color:#f3e8ff;background:rgba(61,22,82,.92);border-color:#c084fc}
+  .int.dispel{color:#cffafe;background:rgba(17,51,61,.92);border-color:#22d3ee}
+  .int.guard{color:#e0f2fe;background:rgba(18,48,74,.92);border-color:#38bdf8}
+  .int.idle{color:#dcfce7;background:rgba(20,54,37,.92);border-color:#4ade80}
   .est{color:#d8b4fe;font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  /* タイトル＆結果パネル（見切れ防止設計） */
+  /* タイトル＆結果パネル */
   .rec{display:none;width:100%;background:#141b27;border:1.5px solid #334155;border-radius:10px;padding:5px 7px;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
   .rec.on{display:flex}
   .rec.go{background:#1e141c;border-color:#f43f5e}
@@ -98,8 +92,8 @@
   .ei-name{font-size:19px;font-weight:900;color:#fda4af;line-height:1.15}
   .ei-sub{font-size:12px;font-weight:800;color:#fde047;line-height:1.2;max-width:100%}
 
-  /* 戦闘0.2秒一瞬テロップ＆数値ポップアップ */
-  .toast{position:absolute;left:8px;right:8px;top:40%;transform:translateY(-50%);background:rgba(9,11,16,.92);border:2px solid #475569;border-radius:10px;padding:5px 8px;font-size:15px;font-weight:900;color:#fff;text-align:center;line-height:1.2;z-index:8;pointer-events:none;opacity:0;transition:opacity .05s}
+  /* システム通知＆数値ポップアップ */
+  .toast{position:absolute;left:8px;right:8px;top:40%;transform:translateY(-50%);background:rgba(9,11,16,.92);border:2px solid #475569;border-radius:10px;padding:5px 8px;font-size:15px;font-weight:900;color:#fff;text-align:center;line-height:1.2;z-index:8;pointer-events:none;opacity:0;transition:opacity .08s}
   .toast.on{opacity:1}
   .flt{position:absolute;top:24%;left:50%;transform:translateX(-50%);font-size:21px;font-weight:900;pointer-events:none;z-index:9;opacity:0;text-shadow:0 2px 5px #000;white-space:nowrap;will-change:transform,opacity}
 
@@ -107,24 +101,18 @@
   .act{flex-shrink:0}
   .app.bat .act{flex:1;min-height:0;display:flex;flex-direction:column}
 
-  /* 探索・報酬ボタン */
-  .c2{display:flex;flex-direction:column;gap:5px}
+  /* 探索・報酬ボタン（3択時は左2枚＋右1枠で戦闘と統一） */
+  .c2{display:flex;flex-direction:row;gap:5px;align-items:stretch}
   .c2.hide{display:none}
+  .c2left{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
   .btn{width:100%;min-height:46px;padding:4px 8px;border-radius:12px;border:2px solid #475569;background:#1e2533;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
   .app.is-rec .btn{min-height:42px;padding:3px 8px}
-  .btn:active:not(:disabled),.mcard:active:not(:disabled),.qside:active:not(:disabled),.skipbtn:active:not(:disabled),.rstbtn:active{transform:scale(.96)}
-  .btn:disabled,.mcard:disabled,.qside:disabled,.skipbtn:disabled{opacity:.45;cursor:default}
+  .btn:active:not(:disabled),.mcard:active:not(:disabled),.qside:active:not(:disabled),.rstbtn:active{transform:scale(.96)}
+  .btn:disabled,.mcard:disabled,.qside:disabled{opacity:.45;cursor:default}
   .bm{font-size:16px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .bs{font-size:12px;font-weight:700;color:#cbd5e1;line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
-  /* 報酬スキップボタン */
-  .skipbtn{display:none;width:100%;min-height:34px;padding:3px 8px;border-radius:10px;border:1.5px solid #4ade80;background:#11291e;color:#bbf7d0;font-size:14px;font-weight:900;cursor:pointer;align-items:center;justify-content:center;white-space:nowrap}
-  .skipbtn.on{display:flex}
-  .app.has-skip .btn{min-height:43px;padding:3px 8px}
-  .app.has-skip .bm{font-size:16px}
-  .app.has-skip .bs{font-size:12px;margin-top:1px}
-
-  /* === 戦闘用：左2枚縦並び(特大) ＋ 右狭い枠(基本カード1文字 or 引き直し) === */
+  /* 戦闘用：左2枚縦並び ＋ 右狭い枠(基本カード or 引き直し) */
   .bpad{display:none;flex:1;min-height:0;flex-direction:row;gap:5px}
   .bpad.on{display:flex}
   .bleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
@@ -135,10 +123,14 @@
   .mc-name{font-size:18px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mc-desc{font-size:15px;font-weight:900;line-height:1.1;color:#fef08a;background:rgba(0,0,0,.38);padding:2px 7px;border-radius:7px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  /* 右の狭い縦長枠（基本カード or 引き直し） */
-  .qside{width:70px;flex-shrink:0;height:100%;padding:4px 2px;border-radius:13px;border:2px solid #475569;background:#1e2636;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;overflow:hidden}
+  /* 右の狭い縦長枠（戦闘＆探索3択で共通デザイン） */
+  .qside{width:70px;flex-shrink:0;padding:4px 2px;border-radius:13px;border:2px solid #475569;background:#1e2636;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;overflow:hidden}
+  .bpad .qside{height:100%}
+  .skipside{display:none}
+  .skipside.on{display:flex}
   .qs-ico{font-size:22px;line-height:1}
   .qs-k{font-size:24px;font-weight:900;line-height:1}
+  .qs-k.sm{font-size:13px;line-height:1.1}
   .qs-v{font-size:15px;font-weight:900;line-height:1.05;color:#fef08a}
   .qside.reroll{background:#152b3d;border-color:#38bdf8;color:#e0f2fe}
   .qside.reroll .qs-k{font-size:15px;margin-top:2px}
@@ -150,13 +142,11 @@
   /* 縦幅が特に狭い端末向けの微調整 */
   @media (max-height:255px){
     .top{padding:2px 6px;gap:2px}.fl,.hp{font-size:14px}.sh{font-size:13px}.buffs{font-size:11px}
-    .ebox{padding:3px 7px;gap:2px}.ebg{font-size:46px}.ename{font-size:15px}.ehp{font-size:14px}.int{font-size:14px;padding:0 6px}
-    .bpad{gap:4px}.bleft{gap:4px}
+    .ebox{padding:3px 7px;gap:2px}.ebg{font-size:48px}.ename{font-size:15px}.ehp{font-size:14px}.int{font-size:14px;padding:0 6px}
+    .bpad,.c2{gap:4px}.bleft,.c2left{gap:4px}
     .mcard{padding:2px 7px;gap:1px;border-radius:11px}.mc-ico{font-size:17px}.mc-name{font-size:16px}.mc-desc{font-size:14px;padding:1px 6px}
-    .qside{width:62px;gap:2px;border-radius:11px}.qs-ico{font-size:18px}.qs-k{font-size:21px}.qs-v{font-size:14px}
+    .qside{width:62px;gap:2px;border-radius:11px}.qs-ico{font-size:18px}.qs-k{font-size:21px}.qs-k.sm{font-size:12px}.qs-v{font-size:14px}
     .btn{min-height:40px;padding:3px 6px}.app.is-rec .btn{min-height:37px;padding:2px 6px}.bm{font-size:15px}.bs{font-size:11px}
-    .app.has-skip .c2{gap:4px}.app.has-skip .btn{min-height:37px;padding:2px 6px}.app.has-skip .bm{font-size:15px}.app.has-skip .bs{font-size:11px}
-    .skipbtn{min-height:29px;font-size:13px}
     .rec{padding:3px 6px;gap:2px}.rtop,.rttl,.rsc{font-size:13px}.rk{font-size:12px;padding:0 5px}.mtb{padding:3px 2px;font-size:11px}
     .ei-ico{font-size:62px}.ei-name{font-size:17px}
   }
@@ -253,17 +243,20 @@
     <div class="ei-sub" id="eiSub"></div>
   </div>
 
-  <!-- 戦闘一瞬テロップ＆数値ポップアップ -->
+  <!-- システム通知＆数値ポップアップ -->
   <div class="toast" id="toast"></div>
   <div class="flt" id="f0"></div>
   <div class="flt" id="f1"></div>
 
   <!-- 下部操作エリア -->
   <div class="act">
+    <!-- 探索・報酬（左2枚縦並び ＋ 3択時のみ右枠表示） -->
     <div class="c2" id="c2">
-      <button class="btn" id="b1" type="button"><span class="bm" id="b1m"></span><span class="bs" id="b1s"></span></button>
-      <button class="btn" id="b2" type="button"><span class="bm" id="b2m"></span><span class="bs" id="b2s"></span></button>
-      <button class="skipbtn" id="bskip" type="button"></button>
+      <div class="c2left">
+        <button class="btn" id="b1" type="button"><span class="bm" id="b1m"></span><span class="bs" id="b1s"></span></button>
+        <button class="btn" id="b2" type="button"><span class="bm" id="b2m"></span><span class="bs" id="b2s"></span></button>
+      </div>
+      <button class="qside skipside" id="bskip" type="button"></button>
     </div>
 
     <!-- 戦闘用：左2枚縦並び ＋ 右狭い枠(基本カード or 引き直し) -->
@@ -412,32 +405,32 @@
 
   // === スキルカード（26種） ===
   const CARDS = {
-    slash:          { n: "斬撃",       k: "斬", i: "⚔️", r: "N",  c: "t-atk", st: "basic",  v: (l) => 9 + l * 2, sd: (l, v) => `${v}ダメ`, bd: (l, v) => pre1(`${v}ダメ`, v), fd: (l, v) => `通常攻撃 ${v}ダメ`, p: (l, v) => `⚔️斬撃${lvT(l)}！${hit(v, 1)}ダメ` },
-    guard:          { n: "鉄壁",       k: "盾", i: "🛡️", r: "N",  c: "t-def", st: "def",    v: (l) => 9 + l * 2, sd: (l, v) => `盾+${v}`, bd: (l, v) => shB(v) !== v ? `盾+${v}${pTag(shB(v), v)}` : `盾+${v}`, fd: (l, v) => `シールド+${v}`, p: (l, v) => `🛡️鉄壁${lvT(l)}！盾+${addSh(v)}` },
-    heal:           { n: "癒やし",     k: "癒", i: "💚", r: "N",  c: "t-sup", st: "heal",   v: (l) => 10 + l * 2, sd: (l, v) => `HP+${v}`, bd: (l, v) => hasRel("crimson_cloak") ? `HP+${v}${pTag(Math.round(v * 1.3), v)}` : `HP+${v}`, fd: (l, v) => `HPを${v}回復`, p: (l, v) => { const h = heal(v); return h > 0 ? `💚癒やし${lvT(l)}！+${h}` : "💚HP満タン"; } },
-    vamp:           { n: "吸血剣",     i: "🩸", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 8 + l * 2, sd: (l, v) => `${v}吸収`, bd: (l, v) => pre1(`${v}吸`, v), fd: (l, v) => `${v}ダメ＋与ダメ60%吸収`, p: (l, v) => { const d = hit(v, 1), h = heal(Math.max(3, Math.round(d * .6))); return `🩸吸血剣！${d} 癒+${h}`; } },
-    blood_fang:     { n: "紅の連牙",   i: "🦇", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .6) | 0), sd: (l, v) => `${v}×2吸`, bd: (l, v) => preN(v, 2, "吸"), fd: (l, v) => `${v}×2連撃＋与ダメ50%吸収`, p: (l, v) => { const d = hit(v, 2), h = heal(Math.max(2, Math.round(d * .5))); return `🦇紅の連牙！${d} 癒+${h}`; } },
-    blood_pact:     { n: "血の盟約",   i: "🖤", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .7) | 0), sd: (l, v) => `力+${v} 次1.5倍`, bd: (l, v) => `HP-5 力+${v} 盾${shB(6 + l)}`, fd: (l, v) => `HP-5し力+${v}・盾+${6 + l}・次1.5倍`, p: (l, v) => { const c = Math.min(S.hp - 1, 5); S.hp -= c; S.battleAtkBuff += v; S.chargeMult = Math.max(S.chargeMult, 1.5); const s = addSh(6 + l, 1); pop(`🖤力+${v} 1.5倍`, "#fb7185"); return `🖤血の盟約！力+${v} 盾+${s}`; } },
-    crimson_scythe: { n: "鮮血の大鎌", i: "🍷", r: "SR", c: "t-vmp", st: "vamp",   v: (l) => 12 + l * 2, sd: (l, v) => `${v}吸+超過盾`, bd: (l, v) => pre1(`${v}吸盾`, v), fd: (l, v) => `${v}ダメ＋60%吸収(超過分は盾に)`, p: (l, v) => { const d = hit(v, 1), h = heal(Math.max(4, Math.round(d * .6)), true); return `🍷鮮血の大鎌！${d} 吸${h}`; } },
-    magic:          { n: "魔弾",       i: "🔥", r: "R",  c: "t-mag", st: "magic",  v: (l) => 8 + ((l * 1.8) | 0), sd: (l, v) => `貫${v} 魔+1`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 敵-${2 + ((l / 3) | 0)}`, fd: (l, v) => `貫通${v}＋敵ATK-${2 + ((l / 3) | 0)}＋魔力+1`, p: (l, v) => { const d = hit(v, 1, { pierce: 1, mag: 1 }), w = 2 + ((l / 3) | 0); S.enemy.atkDebuff += w; S.magicBuff += 1; onMag(); return `🔥魔弾！貫${d} 敵-${w}`; } },
-    ice_lance:      { n: "氷結槍",     i: "❄️", r: "R",  c: "t-mag", st: "magic",  v: (l) => 7 + ((l * 1.5) | 0), sd: (l, v) => `貫${v} 盾${6 + l}`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 盾${shB(6 + l)}`, fd: (l, v) => `貫通${v}＋盾+${6 + l}＋敵ATK-${2 + ((l / 3) | 0)}`, p: (l, v) => { const d = hit(v, 1, { pierce: 1, mag: 1 }), s = addSh(6 + l, 1), w = 2 + ((l / 3) | 0); S.enemy.atkDebuff += w; onMag(); return `❄️氷結槍！貫${d} 盾+${s}`; } },
-    arcane_surge:   { n: "魔力覚醒",   i: "🔮", r: "R",  c: "t-mag", st: "magic",  v: (l) => 4 + l, sd: (l, v) => `魔+${v} 盾${5 + l}`, bd: (l, v) => `魔+${v} 盾+${shB(5 + l)}`, fd: (l, v) => `戦闘中ずっと魔力+${v}＆盾+${5 + l}`, p: (l, v) => { S.magicBuff += v; const s = addSh(5 + l); onMag(); pop(`🔮魔力+${v}`, "#c084fc"); return `🔮魔力覚醒！魔+${v} 盾+${s}`; } },
-    thunder_storm:  { n: "雷嵐",       i: "🌩️", r: "SR", c: "t-mag", st: "magic",  v: (l) => 4 + ((l * .6) | 0), sd: (l, v) => `貫${v}×3`, bd: (l, v) => `貫${preN(v, 3, "", { mag: 1 })}`, fd: (l, v) => `盾貫通${v}×3連魔法(魔力毎回乗る)`, p: (l, v) => { const d = hit(v, 3, { pierce: 1, mag: 1 }); onMag(); return `🌩️雷嵐！貫通計${d}`; } },
-    meteor:         { n: "爆裂魔法",   i: "💥", r: "SR", c: "t-mag", st: "magic",  v: (l) => 15 + ((l * 2.8) | 0), sd: (l, v) => `貫${v} 魔2x`, bd: (l, v) => pre1(`貫${v}`, v, { mag: 1, mm: 2 }), fd: (l, v) => `盾貫通${v}ダメ(魔力2倍適用)`, p: (l, v) => { const d = hit(v, 1, { pierce: 1, mag: 1, mm: 2 }); onMag(); return `💥爆裂魔法！貫${d}`; } },
-    chaos_magic:    { n: "混沌魔法",   i: "🎰", r: "SR", c: "t-mag", st: "magic", gm: 1, v: (l) => 16 + l * 3, sd: (l, v) => `貫${v}/${4 + l} 魔+`, bd: (l, v) => { const e = calcRaw(v, { mag: 1 }); return e !== v ? `貫${v}/${4 + l}${pTag(e, v)}` : `60%貫${v}か${4 + l}`; }, fd: (l, v) => `60%貫通${v}＆魔+${2 + ((l / 5) | 0)} / 失敗貫通${4 + l}`, p: (l, v) => { const w = Math.random() < .6, d = hit(w ? v : 4 + l, 1, { pierce: 1, mag: 1 }), up = 2 + ((l / 5) | 0); if (w) S.magicBuff += up; onMag(); return w ? `🎰大当たり！貫${d} 魔+${up}` : `🎰ハズレ…貫${d}`; } },
-    poison:         { n: "毒刃",       i: "☠️", r: "R",  c: "t-psn", st: "poison", v: (l) => 3 + ((l * .6) | 0), sd: (l, v) => `${5 + l} 毒+${v}`, bd: (l, v) => `${pre1(String(5 + l), 5 + l)} 毒+${psB(v)}`, fd: (l, v) => `${5 + l}ダメ＋毒+${v}`, p: (l, v) => `☠️毒刃！${hit(5 + l, 1)} 毒+${addPsn(v)}` },
-    venom_mist:     { n: "毒霧",       i: "🌫️", r: "R",  c: "t-psn", st: "poison", v: (l) => 4 + ((l * .7) | 0), sd: (l, v) => `毒+${v} 盾${5 + l}`, bd: (l, v) => `毒+${psB(v)} 盾+${shB(5 + l)}`, fd: (l, v) => `毒+${v}＆盾+${5 + l}`, p: (l, v) => { const q = addPsn(v), s = addSh(5 + l); pop(`☠️毒+${q}`, "#a3e635"); return `🌫️毒霧！毒+${q} 盾+${s}`; } },
-    poison_burst:   { n: "毒爆破",     i: "🧪", r: "SR", c: "t-psn", st: "poison", v: (l) => +(1.5 + l * .1).toFixed(1), sd: (l, v) => `毒${v}倍(半消)`, bd: (l, v) => (!S.enemy || S.enemy.poison <= 0) ? `毒+${psB(4 + ((l * .5) | 0))}` : `毒${v}x${pTag(Math.ceil(S.enemy.poison * v), S.enemy.poison, "貫")}`, fd: (l, v) => `敵毒×${v}貫通ダメ(毒半分消費)`, p: (l, v) => { if (S.enemy.poison <= 0) { const q = addPsn(4 + ((l * .5) | 0)); pop(`☠️毒+${q}`, "#a3e635"); return `🧪毒+${q}付与`; } const d = Math.ceil(S.enemy.poison * v); S.enemy.hp = Math.max(0, S.enemy.hp - d); S.enemy.poison >>= 1; if (d > S.stats.maxHitDmg) S.stats.maxHitDmg = d; shake(); pop(`🧪${d}!`, "#a3e635"); return `🧪毒爆破！貫${d}`; } },
-    shield_bash:    { n: "盾殴り",     i: "🧱", r: "R",  c: "t-def", st: "def",    v: (l) => 6 + ((l * 1.5) | 0), sd: (l, v) => `盾+${v}&打`, bd: (l, v) => { const g = shB(v); return `盾+${g}${pTag(calcRaw(S.shield + g, { sh: 1 }), g, "打")}`; }, fd: (l, v) => `盾+${v}後、盾値ダメ(呪い無効)`, p: (l, v) => `🧱盾殴り！盾+${addSh(v)} 打${hit(S.shield, 1, { sh: 1 })}` },
-    counter:        { n: "反撃構え",   i: "🌵", r: "SR", c: "t-def", st: "def",    v: (l) => 8 + ((l * 1.6) | 0), sd: (l, v) => `盾${v} 反${v}`, bd: (l, v) => `盾+${shB(v)} 反射${v}`, fd: (l, v) => `盾+${v}＆被弾時${v}反射`, p: (l, v) => { const s = addSh(v); S.counterDmg += v; return `🌵反撃構え！盾+${s} 反${v}`; } },
-    fortress:       { n: "聖防壁",     i: "🏰", r: "SR", c: "t-def", st: "def",    v: (l) => 12 + l * 2, sd: (l, v) => `盾+${v} 持越`, bd: (l, v) => `盾+${shB(v)} 半分持越`, fd: (l, v) => `盾+${v}＆次ターン半分持越`, p: (l, v) => { S.retainShield = true; return `🏰聖防壁！盾+${addSh(v)} 持越`; } },
-    multi:          { n: "乱れ撃ち",   i: "🌪️", r: "R",  c: "t-atk", st: "combo",  v: (l) => 3 + ((l * .5) | 0), sd: (l, v) => `${v}×${3 + ((l / 5) | 0)}連`, bd: (l, v) => preN(v, 3 + ((l / 5) | 0)), fd: (l, v) => `${v}ダメ×${3 + ((l / 5) | 0)}連撃`, p: (l, v) => `🌪️乱れ撃ち！計${hit(v, 3 + ((l / 5) | 0))}` },
-    rapid_blade:    { n: "迅雷刃",     i: "🗡️", r: "R",  c: "t-atk", st: "combo",  v: (l) => 2 + ((l * .4) | 0), sd: (l, v) => `${v}×${3 + (((l + 2) / 4) | 0)} 力+${1 + ((l / 5) | 0)}`, bd: (l, v) => `${preN(v, 3 + (((l + 2) / 4) | 0))} 力+${1 + ((l / 5) | 0)}`, fd: (l, v) => `${v}×${3 + (((l + 2) / 4) | 0)}連＋力+${1 + ((l / 5) | 0)}`, p: (l, v) => { const u = 1 + ((l / 5) | 0), d = hit(v, 3 + (((l + 2) / 4) | 0)); S.battleAtkBuff += u; return `🗡️迅雷刃！計${d} 力+${u}`; } },
-    battle_cry:     { n: "戦意高揚",   i: "💪", r: "R",  c: "t-chg", st: "combo",  v: (l) => 2 + ((l * .6) | 0), sd: (l, v) => `力+${v} 盾${5 + l}`, bd: (l, v) => `力+${v} 盾+${shB(5 + l)}`, fd: (l, v) => `戦闘中ずっと力+${v}＆盾+${5 + l}`, p: (l, v) => { S.battleAtkBuff += v; const s = addSh(5 + l); pop(`💪力+${v}`, "#fde047"); return `💪戦意高揚！力+${v} 盾+${s}`; } },
-    charge:         { n: "チャージ",   i: "⚡", r: "R",  c: "t-chg", st: "basic",  v: (l) => +(1.8 + l * .1).toFixed(1), sd: (l, v) => `次${v}倍 盾${3 + l}`, bd: (l, v) => `次${v}倍 盾+${shB(3 + l)}`, fd: (l, v) => `次攻撃${v}倍＋盾+${3 + l}`, p: (l, v) => { S.chargeMult = Math.max(S.chargeMult, v); const s = addSh(3 + l); pop(`⚡次${v}倍!`, "#fde047"); return `⚡チャージ！次${v}倍 盾+${s}`; } },
-    gamble:         { n: "博打斬り",   i: "🎲", r: "SR", c: "t-chg", st: "gamble", gm: 1, v: (l) => 18 + l * 3, sd: (l, v) => `貫${v}か${4 + l}`, bd: (l, v) => { const e = calcRaw(v); return e !== v ? `貫${v}/${4 + l}${pTag(e, v)}` : `60%貫${v}か${4 + l}`; }, fd: (l, v) => `60%盾貫通${v} / 失敗${4 + l}`, p: (l, v) => { const w = Math.random() < .6, d = hit(w ? v : 4 + l, 1, { pierce: 1 }); return w ? `🎲大当たり！貫${d}` : `🎲ハズレ…貫${d}`; } },
-    holy:           { n: "聖剣連舞",   i: "✨", r: "UR", c: "t-UR",  st: "combo",  v: (l) => 5 + ((l * .8) | 0), sd: (l, v) => `${v}×3 癒${5 + l}`, bd: (l, v) => `${preN(v, 3)} 癒${5 + l}`, fd: (l, v) => `${v}×3連＋HP${5 + l}回復`, p: (l, v) => `✨聖剣連舞！${hit(v, 3)} 癒+${heal(5 + l)}` },
-    sacred_aegis:   { n: "神域結界",   i: "⚜️", r: "UR", c: "t-UR",  st: "def",    v: (l) => 10 + l * 2, sd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾反${v}`, bd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾${shB(v)}反${v}`, fd: (l, v) => `戦闘中力・魔+${2 + ((l * .5) | 0)}＆盾+${v}＆反射${v}`, p: (l, v) => { const u = 2 + ((l * .5) | 0); S.battleAtkBuff += u; S.magicBuff += u; const s = addSh(v); S.counterDmg += v; pop(`⚜️力魔+${u} 盾+${s}`, "#fde047"); return `⚜️神域結界！力魔+${u} 盾+${s}`; } },
+    slash:          { n: "斬撃",       k: "斬", i: "⚔️", r: "N",  c: "t-atk", st: "basic",  v: (l) => 9 + l * 2, sd: (l, v) => `${v}ダメ`, bd: (l, v) => pre1(`${v}ダメ`, v), fd: (l, v) => `通常攻撃 ${v}ダメ`, p: (l, v) => hit(v, 1) },
+    guard:          { n: "鉄壁",       k: "盾", i: "🛡️", r: "N",  c: "t-def", st: "def",    v: (l) => 9 + l * 2, sd: (l, v) => `盾+${v}`, bd: (l, v) => shB(v) !== v ? `盾+${v}${pTag(shB(v), v)}` : `盾+${v}`, fd: (l, v) => `シールド+${v}`, p: (l, v) => addSh(v) },
+    heal:           { n: "癒やし",     k: "癒", i: "💚", r: "N",  c: "t-sup", st: "heal",   v: (l) => 10 + l * 2, sd: (l, v) => `HP+${v}`, bd: (l, v) => hasRel("crimson_cloak") ? `HP+${v}${pTag(Math.round(v * 1.3), v)}` : `HP+${v}`, fd: (l, v) => `HPを${v}回復`, p: (l, v) => { if (!heal(v)) pop("満タン", "#94a3b8"); } },
+    vamp:           { n: "吸血剣",     i: "🩸", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 8 + l * 2, sd: (l, v) => `${v}吸収`, bd: (l, v) => pre1(`${v}吸`, v), fd: (l, v) => `${v}ダメ＋与ダメ60%吸収`, p: (l, v) => { const d = hit(v, 1); heal(Math.max(3, Math.round(d * .6))); } },
+    blood_fang:     { n: "紅の連牙",   i: "🦇", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .6) | 0), sd: (l, v) => `${v}×2吸`, bd: (l, v) => preN(v, 2, "吸"), fd: (l, v) => `${v}×2連撃＋与ダメ50%吸収`, p: (l, v) => { const d = hit(v, 2); heal(Math.max(2, Math.round(d * .5))); } },
+    blood_pact:     { n: "血の盟約",   i: "🖤", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .7) | 0), sd: (l, v) => `力+${v} 次1.5倍`, bd: (l, v) => `HP-5 力+${v} 盾${shB(6 + l)}`, fd: (l, v) => `HP-5し力+${v}・盾+${6 + l}・次1.5倍`, p: (l, v) => { S.hp -= Math.min(S.hp - 1, 5); S.battleAtkBuff += v; S.chargeMult = Math.max(S.chargeMult, 1.5); addSh(6 + l, 1); pop(`🖤力+${v} 1.5倍`, "#fb7185"); } },
+    crimson_scythe: { n: "鮮血の大鎌", i: "🍷", r: "SR", c: "t-vmp", st: "vamp",   v: (l) => 12 + l * 2, sd: (l, v) => `${v}吸+超過盾`, bd: (l, v) => pre1(`${v}吸盾`, v), fd: (l, v) => `${v}ダメ＋60%吸収(超過分は盾に)`, p: (l, v) => { const d = hit(v, 1); heal(Math.max(4, Math.round(d * .6)), true); } },
+    magic:          { n: "魔弾",       i: "🔥", r: "R",  c: "t-mag", st: "magic",  v: (l) => 8 + ((l * 1.8) | 0), sd: (l, v) => `貫${v} 魔+1`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 敵-${2 + ((l / 3) | 0)}`, fd: (l, v) => `貫通${v}＋敵ATK-${2 + ((l / 3) | 0)}＋魔力+1`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1 }); S.enemy.atkDebuff += 2 + ((l / 3) | 0); S.magicBuff += 1; onMag(); } },
+    ice_lance:      { n: "氷結槍",     i: "❄️", r: "R",  c: "t-mag", st: "magic",  v: (l) => 7 + ((l * 1.5) | 0), sd: (l, v) => `貫${v} 盾${6 + l}`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 盾${shB(6 + l)}`, fd: (l, v) => `貫通${v}＋盾+${6 + l}＋敵ATK-${2 + ((l / 3) | 0)}`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1 }); addSh(6 + l, 1); S.enemy.atkDebuff += 2 + ((l / 3) | 0); onMag(); } },
+    arcane_surge:   { n: "魔力覚醒",   i: "🔮", r: "R",  c: "t-mag", st: "magic",  v: (l) => 4 + l, sd: (l, v) => `魔+${v} 盾${5 + l}`, bd: (l, v) => `魔+${v} 盾+${shB(5 + l)}`, fd: (l, v) => `戦闘中ずっと魔力+${v}＆盾+${5 + l}`, p: (l, v) => { S.magicBuff += v; addSh(5 + l, 1); onMag(); pop(`🔮魔+${v}`, "#c084fc"); } },
+    thunder_storm:  { n: "雷嵐",       i: "🌩️", r: "SR", c: "t-mag", st: "magic",  v: (l) => 4 + ((l * .6) | 0), sd: (l, v) => `貫${v}×3`, bd: (l, v) => `貫${preN(v, 3, "", { mag: 1 })}`, fd: (l, v) => `盾貫通${v}×3連魔法(魔力毎回乗る)`, p: (l, v) => { hit(v, 3, { pierce: 1, mag: 1 }); onMag(); } },
+    meteor:         { n: "爆裂魔法",   i: "💥", r: "SR", c: "t-mag", st: "magic",  v: (l) => 15 + ((l * 2.8) | 0), sd: (l, v) => `貫${v} 魔2x`, bd: (l, v) => pre1(`貫${v}`, v, { mag: 1, mm: 2 }), fd: (l, v) => `盾貫通${v}ダメ(魔力2倍適用)`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1, mm: 2 }); onMag(); } },
+    chaos_magic:    { n: "混沌魔法",   i: "🎰", r: "SR", c: "t-mag", st: "magic", gm: 1, v: (l) => 16 + l * 3, sd: (l, v) => `貫${v}/${4 + l} 魔+`, bd: (l, v) => { const e = calcRaw(v, { mag: 1 }); return e !== v ? `貫${v}/${4 + l}${pTag(e, v)}` : `60%貫${v}か${4 + l}`; }, fd: (l, v) => `60%貫通${v}＆魔+${2 + ((l / 5) | 0)} / 失敗貫通${4 + l}`, p: (l, v) => { const w = Math.random() < .6; hit(w ? v : 4 + l, 1, { pierce: 1, mag: 1 }); if (w) S.magicBuff += 2 + ((l / 5) | 0); onMag(); } },
+    poison:         { n: "毒刃",       i: "☠️", r: "R",  c: "t-psn", st: "poison", v: (l) => 3 + ((l * .6) | 0), sd: (l, v) => `${5 + l} 毒+${v}`, bd: (l, v) => `${pre1(String(5 + l), 5 + l)} 毒+${psB(v)}`, fd: (l, v) => `${5 + l}ダメ＋毒+${v}`, p: (l, v) => { hit(5 + l, 1); addPsn(v); } },
+    venom_mist:     { n: "毒霧",       i: "🌫️", r: "R",  c: "t-psn", st: "poison", v: (l) => 4 + ((l * .7) | 0), sd: (l, v) => `毒+${v} 盾${5 + l}`, bd: (l, v) => `毒+${psB(v)} 盾+${shB(5 + l)}`, fd: (l, v) => `毒+${v}＆盾+${5 + l}`, p: (l, v) => { const q = addPsn(v); addSh(5 + l, 1); pop(`☠️毒+${q}`, "#a3e635"); } },
+    poison_burst:   { n: "毒爆破",     i: "🧪", r: "SR", c: "t-psn", st: "poison", v: (l) => +(1.5 + l * .1).toFixed(1), sd: (l, v) => `毒${v}倍(半消)`, bd: (l, v) => (!S.enemy || S.enemy.poison <= 0) ? `毒+${psB(4 + ((l * .5) | 0))}` : `毒${v}x${pTag(Math.ceil(S.enemy.poison * v), S.enemy.poison, "貫")}`, fd: (l, v) => `敵毒×${v}貫通ダメ(毒半分消費)`, p: (l, v) => { if (S.enemy.poison <= 0) { pop(`☠️毒+${addPsn(4 + ((l * .5) | 0))}`, "#a3e635"); return; } const d = Math.ceil(S.enemy.poison * v); S.enemy.hp = Math.max(0, S.enemy.hp - d); S.enemy.poison >>= 1; if (d > S.stats.maxHitDmg) S.stats.maxHitDmg = d; shake(); pop(`🧪${d}!`, "#a3e635"); } },
+    shield_bash:    { n: "盾殴り",     i: "🧱", r: "R",  c: "t-def", st: "def",    v: (l) => 6 + ((l * 1.5) | 0), sd: (l, v) => `盾+${v}&打`, bd: (l, v) => { const g = shB(v); return `盾+${g}${pTag(calcRaw(S.shield + g, { sh: 1 }), g, "打")}`; }, fd: (l, v) => `盾+${v}後、盾値ダメ(呪い無効)`, p: (l, v) => { addSh(v, 1); hit(S.shield, 1, { sh: 1 }); } },
+    counter:        { n: "反撃構え",   i: "🌵", r: "SR", c: "t-def", st: "def",    v: (l) => 8 + ((l * 1.6) | 0), sd: (l, v) => `盾${v} 反${v}`, bd: (l, v) => `盾+${shB(v)} 反射${v}`, fd: (l, v) => `盾+${v}＆被弾時${v}反射`, p: (l, v) => { const s = addSh(v, 1); S.counterDmg += v; pop(`🌵盾+${s} 反${v}`, "#38bdf8"); } },
+    fortress:       { n: "聖防壁",     i: "🏰", r: "SR", c: "t-def", st: "def",    v: (l) => 12 + l * 2, sd: (l, v) => `盾+${v} 持越`, bd: (l, v) => `盾+${shB(v)} 半分持越`, fd: (l, v) => `盾+${v}＆次ターン半分持越`, p: (l, v) => { S.retainShield = true; pop(`🏰盾+${addSh(v, 1)}🔒`, "#38bdf8"); } },
+    multi:          { n: "乱れ撃ち",   i: "🌪️", r: "R",  c: "t-atk", st: "combo",  v: (l) => 3 + ((l * .5) | 0), sd: (l, v) => `${v}×${3 + ((l / 5) | 0)}連`, bd: (l, v) => preN(v, 3 + ((l / 5) | 0)), fd: (l, v) => `${v}ダメ×${3 + ((l / 5) | 0)}連撃`, p: (l, v) => hit(v, 3 + ((l / 5) | 0)) },
+    rapid_blade:    { n: "迅雷刃",     i: "🗡️", r: "R",  c: "t-atk", st: "combo",  v: (l) => 2 + ((l * .4) | 0), sd: (l, v) => `${v}×${3 + (((l + 2) / 4) | 0)} 力+${1 + ((l / 5) | 0)}`, bd: (l, v) => `${preN(v, 3 + (((l + 2) / 4) | 0))} 力+${1 + ((l / 5) | 0)}`, fd: (l, v) => `${v}×${3 + (((l + 2) / 4) | 0)}連＋力+${1 + ((l / 5) | 0)}`, p: (l, v) => { hit(v, 3 + (((l + 2) / 4) | 0)); S.battleAtkBuff += 1 + ((l / 5) | 0); } },
+    battle_cry:     { n: "戦意高揚",   i: "💪", r: "R",  c: "t-chg", st: "combo",  v: (l) => 2 + ((l * .6) | 0), sd: (l, v) => `力+${v} 盾${5 + l}`, bd: (l, v) => `力+${v} 盾+${shB(5 + l)}`, fd: (l, v) => `戦闘中ずっと力+${v}＆盾+${5 + l}`, p: (l, v) => { S.battleAtkBuff += v; addSh(5 + l, 1); pop(`💪力+${v}`, "#fde047"); } },
+    charge:         { n: "チャージ",   i: "⚡", r: "R",  c: "t-chg", st: "basic",  v: (l) => +(1.8 + l * .1).toFixed(1), sd: (l, v) => `次${v}倍 盾${3 + l}`, bd: (l, v) => `次${v}倍 盾+${shB(3 + l)}`, fd: (l, v) => `次攻撃${v}倍＋盾+${3 + l}`, p: (l, v) => { S.chargeMult = Math.max(S.chargeMult, v); addSh(3 + l, 1); pop(`⚡次${v}倍!`, "#fde047"); } },
+    gamble:         { n: "博打斬り",   i: "🎲", r: "SR", c: "t-chg", st: "gamble", gm: 1, v: (l) => 18 + l * 3, sd: (l, v) => `貫${v}か${4 + l}`, bd: (l, v) => { const e = calcRaw(v); return e !== v ? `貫${v}/${4 + l}${pTag(e, v)}` : `60%貫${v}か${4 + l}`; }, fd: (l, v) => `60%盾貫通${v} / 失敗${4 + l}`, p: (l, v) => { hit(Math.random() < .6 ? v : 4 + l, 1, { pierce: 1 }); } },
+    holy:           { n: "聖剣連舞",   i: "✨", r: "UR", c: "t-UR",  st: "combo",  v: (l) => 5 + ((l * .8) | 0), sd: (l, v) => `${v}×3 癒${5 + l}`, bd: (l, v) => `${preN(v, 3)} 癒${5 + l}`, fd: (l, v) => `${v}×3連＋HP${5 + l}回復`, p: (l, v) => { hit(v, 3); heal(5 + l); } },
+    sacred_aegis:   { n: "神域結界",   i: "⚜️", r: "UR", c: "t-UR",  st: "def",    v: (l) => 10 + l * 2, sd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾反${v}`, bd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾${shB(v)}反${v}`, fd: (l, v) => `戦闘中力・魔+${2 + ((l * .5) | 0)}＆盾+${v}＆反射${v}`, p: (l, v) => { const u = 2 + ((l * .5) | 0); S.battleAtkBuff += u; S.magicBuff += u; const s = addSh(v, 1); S.counterDmg += v; pop(`⚜️力魔+${u} 盾+${s}`, "#fde047"); } },
   };
   const CARD_IDS = Object.keys(CARDS);
   const cVal = (d, l, fn) => d[fn](l, d.v(l));
@@ -583,7 +576,7 @@
           meta = freshMeta(0);
           dIdx = 0; dLv = 0; runOn = false;
           showTitle();
-          showToast("🗑️ 全データを初期化しました", 900);
+          showSysToast("🗑️ 全データを初期化しました", 900);
         },
       },
       {
@@ -595,7 +588,7 @@
     );
   }
 
-  // === 手札振り分け（左2枚＋右に基本カード1枚 or 引き直し） ===
+  // === 手札振り分け ===
   function splitHand() {
     const h = S.hand || [];
     const bi = h.findIndex((c) => CARDS[c.id] && CARDS[c.id].k);
@@ -607,8 +600,8 @@
     return { main: h.slice(0, 2), quick: null };
   }
 
-  // === 0.2秒テロップ＆0.3秒敵登場演出 ===
-  function showToast(msg, ms = 200) {
+  // === システム通知＆0.3秒敵登場演出（戦闘中ログは廃止） ===
+  function showSysToast(msg, ms = 900) {
     if (!msg) return;
     if (toastTimer) clearTimeout(toastTimer);
     E.toast.textContent = msg;
@@ -660,37 +653,35 @@
     E.rec.classList.toggle("go", !!go);
   }
 
-  function show2(c1, c2, skipOpt = null) {
+  // 2択または3択（3択時は戦闘中と同じ「左2枚＋右狭い縦長枠」）
+  function show2(c1, c2, sideOpt = null) {
     E.app.classList.remove("bat");
-    E.app.classList.toggle("has-skip", !!skipOpt);
     E.bpad.classList.remove("on");
     E.c2.classList.remove("hide");
     E.b1.className = `btn ${c1.c || ""}`; E.b1m.textContent = c1.m; E.b1s.textContent = c1.s || ""; act1 = c1.f;
     E.b2.className = `btn ${c2.c || ""}`; E.b2m.textContent = c2.m; E.b2s.textContent = c2.s || ""; act2 = c2.f;
 
-    if (skipOpt) {
-      E.bskip.textContent = skipOpt.m;
-      E.bskip.classList.add("on");
+    if (sideOpt) {
+      E.bskip.className = `qside skipside on ${sideOpt.c || "t-sup"}`;
+      E.bskip.innerHTML = `<span class="qs-ico">${sideOpt.i}</span><span class="qs-k ${sideOpt.k.length > 1 ? "sm" : ""}">${sideOpt.k}</span>${sideOpt.v ? `<span class="qs-v p-up">${sideOpt.v}</span>` : ""}`;
       E.bskip.disabled = busy;
-      actSkip = skipOpt.f;
+      actSkip = sideOpt.f;
     } else {
-      E.bskip.classList.remove("on");
+      E.bskip.className = "qside skipside";
       actSkip = null;
     }
   }
 
   function renderBattlePad() {
     setStageMode("battle");
-    E.app.classList.remove("has-skip");
     E.app.classList.add("bat");
     E.c2.classList.add("hide");
-    E.bskip.classList.remove("on");
+    E.bskip.className = "qside skipside";
     actSkip = null;
     E.bpad.classList.add("on");
 
     const { main, quick } = splitHand();
 
-    // 左：2枚のカードを縦に並べて特大表示
     for (let i = 0; i < 2; i++) {
       const b = E.mcs[i], card = main[i];
       if (!card || !CARDS[card.id]) {
@@ -711,7 +702,6 @@
       `;
     }
 
-    // 右の狭いスペース：基本カード1文字＋カッコ値 or 引き直し
     if (quick) {
       const qd = CARDS[quick.id], base = qd.v(quick.lv);
       let est = base;
@@ -945,6 +935,7 @@
 
   // === シーン管理 ===
   const enter = (sc) => { S.scene = sc; setBusy(false); saveRun(); renderScene(false); };
+  const dispHealAmt = (base) => (hasRel("crimson_cloak") ? Math.round(base * 1.3) : base);
 
   function renderScene(isRes) {
     const sc = S.scene;
@@ -957,8 +948,6 @@
         sc.showIntro = false;
         saveRun();
         playEnemyIntro(S.enemy, sc.intro);
-      } else if (isRes) {
-        showToast(`再開！${S.enemy.name}`, 250);
       }
       return;
     }
@@ -968,16 +957,13 @@
     if (sc.type === "reward") {
       E.ico.textContent = "✨"; E.log.textContent = sc.msg; ui();
       const baseSkip = Math.max(8, Math.round(S.maxHp * .14));
-      const dispHeal = hasRel("crimson_cloak") ? Math.round(baseSkip * 1.3) : baseSkip;
       show2(
         mkRewardBtn(sc.o1),
         mkRewardBtn(sc.o2),
         {
-          m: `⏭️ スキップして HP+${dispHeal} 回復`,
+          i: "⏭️", k: "スキップ", v: `(+${dispHealAmt(baseSkip)})`, c: "t-sup",
           f: () => {
-            heal(baseSkip);
-            ui();
-            setBusy(true);
+            heal(baseSkip); ui(); setBusy(true);
             setTimeout(() => { setBusy(false); nextFloor(); }, 220);
           },
         }
@@ -1018,8 +1004,16 @@
         const d = CARDS[c.id], nl = Math.min(MAX_LV, c.lv + 1);
         return { m: `${d.i} ${d.n}${lvT(c.lv)} → +${nl}`, s: cVal(d, nl, "fd"), c: "t-chg", f: () => { c.lv = nl; pop(`+${nl}!`, "#fde047"); E.log.textContent = `${d.n}+${nl}に強化した！`; go(320); } };
       };
-      E.ico.textContent = "⚒️"; E.log.textContent = "鍛冶場！カードを+1強化しよう";
-      show2(mkU(c1), c2 ? mkU(c2) : { m: "❤️ 体力を休める", s: "HP35%回復して進む", c: "t-def", f: () => { heal(Math.ceil(S.maxHp * .35)); ui(); setTimeout(nextFloor, 240); } });
+      const restBase = Math.ceil(S.maxHp * .28);
+      E.ico.textContent = "⚒️"; E.log.textContent = "鍛冶場！強化するか休憩しよう";
+      if (c2) {
+        show2(mkU(c1), mkU(c2), {
+          i: "💚", k: "休憩", v: `(+${dispHealAmt(restBase)})`, c: "t-sup",
+          f: () => { heal(restBase); ui(); go(240); },
+        });
+      } else {
+        show2(mkU(c1), { m: "💚 体力を休める", s: `HP+${dispHealAmt(restBase)}回復して進む`, c: "t-sup", f: () => { heal(restBase); ui(); go(240); } });
+      }
     } else if (sc.et === "transform") {
       const tg = S.deck.find((c) => c.uid === sc.uid) || S.deck[0], d = CARDS[tg.id];
       E.ico.textContent = "🌀"; E.log.textContent = "変異の泉！別スキルへ変化する？";
@@ -1029,7 +1023,7 @@
           addCodex("cards", nid);
           const nd = CARDS[nid]; pop(`${nd.i}変化!`, "#c084fc"); E.log.textContent = `${nd.i}${nd.n}${lvT(tg.lv)}に変化した！`; ui(); go(420);
         } },
-        { m: "🚶 そのまま進む", s: "安全にHP+12して次へ", c: "t-N", f: () => { heal(12); ui(); setTimeout(nextFloor, 240); } }
+        { m: "🚶 そのまま進む", s: `安全にHP+${dispHealAmt(12)}して次へ`, c: "t-N", f: () => { heal(12); ui(); setTimeout(nextFloor, 240); } }
       );
     } else if (sc.et === "camp") {
       const tr = sc.trimUid ? S.deck.find((c) => c.uid === sc.trimUid) : null, pct = S.hard ? 35 : 45;
@@ -1040,10 +1034,12 @@
            : { m: "⚔️ 素振りをする", s: "全攻撃カードの威力 +1", c: "t-atk", f: () => { S.powerBonus += 1; pop("力+1", "#fde047"); ui(); setTimeout(nextFloor, 240); } }
       );
     } else {
+      const restBase = Math.ceil(S.maxHp * .25);
       E.ico.textContent = "🚪"; E.log.textContent = "分かれ道だ。どちらへ進む？";
       show2(
         { m: "🔥 強敵に挑む", s: "エリート戦 (レリック確定！)", c: "t-rel", f: () => startBattle("elite") },
-        { m: "🧰 宝箱を開ける", s: "強化済みが出やすいカード2択", c: "t-R", f: () => offerReward(1, "宝箱からカードを発見！") }
+        { m: "🧰 宝箱を開ける", s: "強化済みが出やすいカード2択", c: "t-R", f: () => offerReward(1, "宝箱からカードを発見！") },
+        { i: "💚", k: "休憩", v: `(+${dispHealAmt(restBase)})`, c: "t-sup", f: () => { heal(restBase); ui(); go(240); } }
       );
     }
   }
@@ -1072,7 +1068,7 @@
   const evTransform = () => enter({ type: "event", et: "transform", uid: shuf(S.deck)[0].uid });
   const evCamp = () => { const b = S.deck.filter((c) => c.lv === 0 && (c.id === "slash" || c.id === "guard")); const t = b[0] || S.deck[0]; enter({ type: "event", et: "camp", trimUid: S.deck.length > 4 && t ? t.uid : null }); };
 
-  // === バトル＆手札ドロー（基本カードなし時は3枚目を山札へ温存して引き直し表示） ===
+  // === バトル＆手札ドロー ===
   function drawHand(prevHand = null) {
     S.hand = [];
     for (let i = 0; i < 3; i++) {
@@ -1085,7 +1081,6 @@
     }
     if (prevHand && prevHand.length) S.discardPile.push(...prevHand);
 
-    // 3枚引いて基本カードが1枚もない場合、3枚目は山札の先頭へ温存（左2枚＋右に引き直し）
     if (S.hand.length === 3 && !S.hand.some((c) => CARDS[c.id] && CARDS[c.id].k)) {
       S.drawPile.push(S.hand.pop());
     }
@@ -1198,7 +1193,7 @@
     if (d.gm && d.st !== "gamble") S.stats.gambleUses = (S.stats.gambleUses || 0) + 1;
 
     S.discardPile.push(...S.hand); S.hand = [];
-    showToast(cVal(d, card.lv, "p"), 200);
+    cVal(d, card.lv, "p");
     if (S.weakTurns > 0) S.weakTurns -= 1;
     ui();
     if (S.enemy.hp <= 0) setTimeout(winBattle, 240);
@@ -1211,25 +1206,27 @@
       const pd = S.enemy.poison + (hasRel("viper_fang") ? 2 : 0);
       S.enemy.hp = Math.max(0, S.enemy.hp - pd);
       S.enemy.poison = Math.max(0, S.enemy.poison - 1);
-      const ex = hasRel("acid_pot") ? (heal(3) > 0 ? " +3" : "") : "";
-      pop(`☠️${pd}`, "#a3e635"); showToast(`☠️毒 ${pd}${ex}`, 200); ui();
+      if (hasRel("acid_pot")) heal(3);
+      pop(`☠️${pd}`, "#a3e635"); ui();
       if (S.enemy.hp <= 0) { setTimeout(winBattle, 240); return; }
       setTimeout(enemyTurn, 240); return;
     }
     enemyTurn();
   }
 
-  function takeHit(dmg, lbl, o = {}) {
+  function takeHit(dmg, o = {}) {
     const blk = o.pierce ? 0 : Math.min(S.shield, dmg);
     S.shield -= blk;
     const hpD = dmg - blk;
     S.hp = Math.max(0, S.hp - hpD);
     const ref = S.counterDmg + (blk > 0 && hasRel("spike_shield") ? 6 : 0);
-    let ex = "";
-    if (ref > 0) { S.enemy.hp = Math.max(0, S.enemy.hp - ref); shake(); ex = ` 🌵${ref}`; }
-    if (o.post) ex += o.post(hpD);
+    if (ref > 0) {
+      S.enemy.hp = Math.max(0, S.enemy.hp - ref);
+      shake();
+      setTimeout(() => pop(`🌵${ref}`, "#38bdf8"), 120);
+    }
+    if (o.post) o.post(hpD);
     else pop(hpD > 0 ? (o.pierce ? `⚡-${hpD}` : `-${hpD}`) : "BLOCK!", o.pierce ? "#facc15" : hpD > 0 ? "#f43f5e" : "#38bdf8");
-    showToast(hpD > 0 ? `${lbl} -${hpD}${ex}` : `🛡️完封${ex}`, 200);
   }
 
   function enemyTurn() {
@@ -1238,27 +1235,26 @@
     en.shield = 0;
     const eff = (v) => Math.max(1, v - en.atkDebuff);
 
-    if (it.t === "idle") { pop("💤様子見", "#86efac"); showToast("💤 様子見", 200); }
-    else if (it.t === "atk" || it.t === "heavy") takeHit(eff(it.v), it.t === "heavy" ? "🔥強攻撃" : "⚔️攻撃");
-    else if (it.t === "pierce") takeHit(eff(it.v), "⚡貫通", { pierce: 1 });
+    if (it.t === "idle") pop("💤様子見", "#86efac");
+    else if (it.t === "atk" || it.t === "heavy") takeHit(eff(it.v));
+    else if (it.t === "pierce") takeHit(eff(it.v), { pierce: 1 });
     else if (it.t === "multi") {
       const per = eff(it.v);
-      takeHit(per * it.h, `${it.h}連撃`, { post: (hpD) => { pop(hpD > 0 ? `-${hpD}(${it.h}連)` : "BLOCK!", hpD > 0 ? "#fb923c" : "#38bdf8"); return ""; } });
+      takeHit(per * it.h, { post: (hpD) => pop(hpD > 0 ? `-${hpD}(${it.h}連)` : "BLOCK!", hpD > 0 ? "#fb923c" : "#38bdf8") });
     } else if (it.t === "curse") {
-      takeHit(eff(it.v), "💀呪撃", { post: (hpD) => { S.weakTurns = Math.max(S.weakTurns, 2); pop(hpD > 0 ? `-${hpD} 💀弱体` : "完封 💀弱体", "#d8b4fe"); return " 💀弱体"; } });
+      takeHit(eff(it.v), { post: (hpD) => { S.weakTurns = Math.max(S.weakTurns, 2); pop(hpD > 0 ? `-${hpD} 💀弱体` : "完封 💀弱体", "#d8b4fe"); } });
     } else if (it.t === "dispel") {
-      takeHit(eff(it.v), "🌀解除", { post: (hpD) => {
+      takeHit(eff(it.v), { post: (hpD) => {
         S.battleAtkBuff = 0; S.magicBuff = 0; S.chargeMult = 1; S.retainShield = false;
         en.atkDebuff = 0; en.poison >>= 1;
         pop(hpD > 0 ? `-${hpD} 🌀解除` : "完封 🌀解除", "#22d3ee");
-        return " 🌀解除";
       } });
     } else if (it.t === "guard") {
-      en.shield += it.v; pop(`敵🛡️+${it.v}`, "#93c5fd"); showToast(`敵🛡️+${it.v}`, 200);
+      en.shield += it.v; pop(`敵🛡️+${it.v}`, "#93c5fd");
     } else if (it.t === "fortify") {
-      en.shield += it.v; en.atk += it.b; pop(`敵🛡️+${it.v} ⬆️+${it.b}`, "#93c5fd"); showToast(`硬鱗 🛡️+${it.v}`, 200);
+      en.shield += it.v; en.atk += it.b; pop(`敵🛡️+${it.v} ⬆️+${it.b}`, "#93c5fd");
     } else if (it.t === "buff") {
-      en.atk += it.v; pop(`敵⬆️+${it.v}`, "#f97316"); showToast(`敵ATK+${it.v}`, 200);
+      en.atk += it.v; pop(`敵⬆️+${it.v}`, "#f97316");
     }
 
     ui();
@@ -1545,7 +1541,6 @@
     showTitle();
   });
 
-  // 戦闘カード操作（左2枚縦並び ＋ 右基本/引き直し）
   E.bleft.addEventListener("click", (e) => {
     if (justSwiped() || busy || !S.enemy) return;
     const b = e.target.closest(".mcard");
