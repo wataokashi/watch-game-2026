@@ -105,23 +105,23 @@
   .c2{display:flex;flex-direction:row;gap:5px;align-items:stretch}
   .c2.hide{display:none}
   .c2left{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-  .btn{width:100%;min-height:46px;padding:4px 8px;border-radius:12px;border:2px solid #475569;background:#1e2533;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+  .btn{width:100%;min-height:46px;padding:4px 7px;border-radius:12px;border:2px solid #475569;background:#1e2533;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
   .app.is-rec .btn{min-height:42px;padding:3px 8px}
   .btn:active:not(:disabled),.mcard:active:not(:disabled),.qside:active:not(:disabled),.rstbtn:active{transform:scale(.96)}
   .btn:disabled,.mcard:disabled,.qside:disabled{opacity:.45;cursor:default}
   .bm{font-size:16px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .bs{font-size:12px;font-weight:700;color:#cbd5e1;line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .bs{font-size:11px;font-weight:700;color:#cbd5e1;line-height:1.15;margin-top:1px;max-width:100%;word-break:keep-all;text-align:center}
 
   /* 戦闘用：左2枚縦並び ＋ 右狭い枠(基本カード or 引き直し) */
   .bpad{display:none;flex:1;min-height:0;flex-direction:row;gap:5px}
   .bpad.on{display:flex}
   .bleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 
-  .mcard{flex:1;min-height:0;width:100%;padding:4px 9px;border-radius:13px;border:2px solid #475569;background:#1b2230;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-align:left;overflow:hidden}
+  .mcard{flex:1;min-height:0;width:100%;padding:3px 8px;border-radius:13px;border:2px solid #475569;background:#1b2230;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-align:left;overflow:hidden}
   .mc-top{width:100%;display:flex;align-items:center;gap:5px;min-width:0}
-  .mc-ico{font-size:20px;line-height:1;flex-shrink:0}
-  .mc-name{font-size:18px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mc-desc{font-size:15px;font-weight:900;line-height:1.1;color:#fef08a;background:rgba(0,0,0,.38);padding:2px 7px;border-radius:7px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc-ico{font-size:19px;line-height:1;flex-shrink:0}
+  .mc-name{font-size:17px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc-desc{font-size:13px;font-weight:900;line-height:1.15;color:#fef08a;background:rgba(0,0,0,.38);padding:2px 6px;border-radius:6px;max-width:100%;white-space:normal;word-break:keep-all}
 
   /* 右の狭い縦長枠（戦闘＆探索3択で共通デザイン） */
   .qside{width:70px;flex-shrink:0;padding:4px 2px;border-radius:13px;border:2px solid #475569;background:#1e2636;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;overflow:hidden}
@@ -144,9 +144,9 @@
     .top{padding:2px 6px;gap:2px}.fl,.hp{font-size:14px}.sh{font-size:13px}.buffs{font-size:11px}
     .ebox{padding:3px 7px;gap:2px}.ebg{font-size:48px}.ename{font-size:15px}.ehp{font-size:14px}.int{font-size:14px;padding:0 6px}
     .bpad,.c2{gap:4px}.bleft,.c2left{gap:4px}
-    .mcard{padding:2px 7px;gap:1px;border-radius:11px}.mc-ico{font-size:17px}.mc-name{font-size:16px}.mc-desc{font-size:14px;padding:1px 6px}
+    .mcard{padding:2px 6px;gap:1px;border-radius:11px}.mc-ico{font-size:16px}.mc-name{font-size:15px}.mc-desc{font-size:12px;line-height:1.1;padding:1px 5px}
     .qside{width:62px;gap:2px;border-radius:11px}.qs-ico{font-size:18px}.qs-k{font-size:21px}.qs-k.sm{font-size:12px}.qs-v{font-size:14px}
-    .btn{min-height:40px;padding:3px 6px}.app.is-rec .btn{min-height:37px;padding:2px 6px}.bm{font-size:15px}.bs{font-size:11px}
+    .btn{min-height:40px;padding:3px 6px}.app.is-rec .btn{min-height:37px;padding:2px 6px}.bm{font-size:14px}.bs{font-size:10px}
     .rec{padding:3px 6px;gap:2px}.rtop,.rttl,.rsc{font-size:13px}.rk{font-size:12px;padding:0 5px}.mtb{padding:3px 2px;font-size:11px}
     .ei-ico{font-size:62px}.ei-name{font-size:17px}
   }
@@ -187,7 +187,7 @@
   .rcard{background:#241c0e;border:1.5px solid #f59e0b;border-radius:8px;padding:5px 7px;margin-top:4px;font-size:12px}
   .scard{background:#141b27;border:1.5px solid #334155;border-radius:8px;padding:5px 7px;margin-top:4px;font-size:13px}
   .scard.warn{border-color:#c084fc;background:#22152e}
-  .ditem{display:flex;justify-content:space-between;align-items:center;background:#161c29;border:1.5px solid #334155;border-radius:7px;padding:5px 7px;margin-top:4px;font-size:13px}
+  .ditem{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#161c29;border:1.5px solid #334155;border-radius:7px;padding:5px 7px;margin-top:4px;font-size:12px}
   .ditem.upb{border-color:#facc15}
   .citem{background:#151c28;border:1.5px solid #334155;border-radius:8px;padding:6px 8px;margin-top:5px;font-size:13px}
   .citem.got{border-color:#2dd4bf;background:#122429}
@@ -343,9 +343,9 @@
   const bump = (s, id, n) => { const c = s.deck.find((x) => x.id === id); if (c) c.lv = Math.min(MAX_LV, c.lv + n); };
   const addCardTo = (s, id, lv = 0) => { s.deck.push(mkCard(id, lv)); addCodex("cards", id); };
 
-  // === レリック（10種） ===
+  // === レリック（10種：毒蛇の牙を毒減衰なしへ復元） ===
   const RELICS = {
-    viper_fang:    { id: "viper_fang",    i: "🐍", n: "毒蛇の牙",     t: "毒",   d: "毒付与+2＆毒ダメ時さらに+2ダメ" },
+    viper_fang:    { id: "viper_fang",    i: "🐍", n: "毒蛇の牙",     t: "毒",   d: "毒付与+2＆敵の毒が減らない" },
     acid_pot:      { id: "acid_pot",      i: "⚗️", n: "腐食の壺",     t: "毒",   d: "毒ダメ発生時にHP+3回復" },
     iron_shell:    { id: "iron_shell",    i: "🐢", n: "鉄亀の甲羅",   t: "防御", d: "毎ターン盾+4＆全盾+2" },
     spike_shield:  { id: "spike_shield",  i: "🪞", n: "トゲの盾",     t: "防御", d: "盾で防ぐたび敵に6反射" },
@@ -386,6 +386,7 @@
   const lvT = (lv) => (lv > 0 ? `+${lv}` : "");
   const shB = (v) => v + (hasRel("iron_shell") ? 2 : 0);
   const psB = (v) => v + (hasRel("viper_fang") ? 2 : 0);
+  const gmRate = (l) => Math.min(95, 60 + l * 2);
   const pickW = (list) => {
     let r = Math.random() * list.reduce((a, x) => a + x[0], 0);
     for (const [w, val] of list) { r -= w; if (r <= 0) return val; }
@@ -393,9 +394,9 @@
   };
 
   function calcRaw(base, o = {}) {
-    const ab = o.sh ? 0 : (S.powerBonus + S.battleAtkBuff);
+    const ab = (o.sh || o.magOnly) ? 0 : (S.powerBonus + S.battleAtkBuff);
     const gl = hasRel("combo_glove") ? 2 : 0;
-    const mb = o.mag ? S.magicBuff * (o.mm || 1) : 0;
+    const mb = (o.mag || o.magOnly) ? S.magicBuff * (o.mm || 1) : 0;
     const wm = S.weakTurns > 0 && !o.sh ? .75 : 1;
     return Math.max(1, Math.round((base + ab + gl + mb) * (S.chargeMult || 1) * wm));
   }
@@ -403,43 +404,45 @@
   const pre1 = (lbl, base, o) => { const e = calcRaw(base, o); return e !== base ? lbl + pTag(e, base) : lbl; };
   const preN = (base, n, suf = "", o) => `${base}×${n}${suf}${pTag(calcRaw(base, o) * n, base * n)}`;
 
-  // === スキルカード（26種） ===
+  // === スキルカード（28種：全効果を戦闘時に完全表示） ===
   const CARDS = {
     slash:          { n: "斬撃",       k: "斬", i: "⚔️", r: "N",  c: "t-atk", st: "basic",  v: (l) => 9 + l * 2, sd: (l, v) => `${v}ダメ`, bd: (l, v) => pre1(`${v}ダメ`, v), fd: (l, v) => `通常攻撃 ${v}ダメ`, p: (l, v) => hit(v, 1) },
     guard:          { n: "鉄壁",       k: "盾", i: "🛡️", r: "N",  c: "t-def", st: "def",    v: (l) => 9 + l * 2, sd: (l, v) => `盾+${v}`, bd: (l, v) => shB(v) !== v ? `盾+${v}${pTag(shB(v), v)}` : `盾+${v}`, fd: (l, v) => `シールド+${v}`, p: (l, v) => addSh(v) },
     heal:           { n: "癒やし",     k: "癒", i: "💚", r: "N",  c: "t-sup", st: "heal",   v: (l) => 10 + l * 2, sd: (l, v) => `HP+${v}`, bd: (l, v) => hasRel("crimson_cloak") ? `HP+${v}${pTag(Math.round(v * 1.3), v)}` : `HP+${v}`, fd: (l, v) => `HPを${v}回復`, p: (l, v) => { if (!heal(v)) pop("満タン", "#94a3b8"); } },
-    vamp:           { n: "吸血剣",     i: "🩸", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 8 + l * 2, sd: (l, v) => `${v}吸収`, bd: (l, v) => pre1(`${v}吸`, v), fd: (l, v) => `${v}ダメ＋与ダメ60%吸収`, p: (l, v) => { const d = hit(v, 1); heal(Math.max(3, Math.round(d * .6))); } },
-    blood_fang:     { n: "紅の連牙",   i: "🦇", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .6) | 0), sd: (l, v) => `${v}×2吸`, bd: (l, v) => preN(v, 2, "吸"), fd: (l, v) => `${v}×2連撃＋与ダメ50%吸収`, p: (l, v) => { const d = hit(v, 2); heal(Math.max(2, Math.round(d * .5))); } },
-    blood_pact:     { n: "血の盟約",   i: "🖤", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .7) | 0), sd: (l, v) => `力+${v} 次1.5倍`, bd: (l, v) => `HP-5 力+${v} 盾${shB(6 + l)}`, fd: (l, v) => `HP-5し力+${v}・盾+${6 + l}・次1.5倍`, p: (l, v) => { S.hp -= Math.min(S.hp - 1, 5); S.battleAtkBuff += v; S.chargeMult = Math.max(S.chargeMult, 1.5); addSh(6 + l, 1); pop(`🖤力+${v} 1.5倍`, "#fb7185"); } },
-    crimson_scythe: { n: "鮮血の大鎌", i: "🍷", r: "SR", c: "t-vmp", st: "vamp",   v: (l) => 12 + l * 2, sd: (l, v) => `${v}吸+超過盾`, bd: (l, v) => pre1(`${v}吸盾`, v), fd: (l, v) => `${v}ダメ＋60%吸収(超過分は盾に)`, p: (l, v) => { const d = hit(v, 1); heal(Math.max(4, Math.round(d * .6)), true); } },
-    magic:          { n: "魔弾",       i: "🔥", r: "R",  c: "t-mag", st: "magic",  v: (l) => 8 + ((l * 1.8) | 0), sd: (l, v) => `貫${v} 魔+1`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 敵-${2 + ((l / 3) | 0)}`, fd: (l, v) => `貫通${v}＋敵ATK-${2 + ((l / 3) | 0)}＋魔力+1`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1 }); S.enemy.atkDebuff += 2 + ((l / 3) | 0); S.magicBuff += 1; onMag(); } },
-    ice_lance:      { n: "氷結槍",     i: "❄️", r: "R",  c: "t-mag", st: "magic",  v: (l) => 7 + ((l * 1.5) | 0), sd: (l, v) => `貫${v} 盾${6 + l}`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 盾${shB(6 + l)}`, fd: (l, v) => `貫通${v}＋盾+${6 + l}＋敵ATK-${2 + ((l / 3) | 0)}`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1 }); addSh(6 + l, 1); S.enemy.atkDebuff += 2 + ((l / 3) | 0); onMag(); } },
+    vamp:           { n: "吸血剣",     i: "🩸", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 8 + l * 2, sd: (l, v) => `${v}吸60%`, bd: (l, v) => `${pre1(`${v}ダメ`, v)} 吸60%`, fd: (l, v) => `${v}ダメ＋与ダメ60%吸収`, p: (l, v) => { const d = hit(v, 1); heal(Math.max(3, Math.round(d * .6))); } },
+    blood_fang:     { n: "紅の連牙",   i: "🦇", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .6) | 0), sd: (l, v) => `${v}×2吸`, bd: (l, v) => `${preN(v, 2)} 吸50%`, fd: (l, v) => `${v}×2連撃＋与ダメ50%吸収`, p: (l, v) => { const d = hit(v, 2); heal(Math.max(2, Math.round(d * .5))); } },
+    blood_pact:     { n: "血の盟約",   i: "🖤", r: "R",  c: "t-vmp", st: "vamp",   v: (l) => 3 + ((l * .7) | 0), sd: (l, v) => `力+${v} 1.5x`, bd: (l, v) => `HP-5 力+${v} 盾+${shB(6 + l)} 次1.5x`, fd: (l, v) => `HP-5し力+${v}・盾+${6 + l}・次1.5倍`, p: (l, v) => { S.hp -= Math.min(S.hp - 1, 5); S.battleAtkBuff += v; S.chargeMult = Math.max(S.chargeMult, 1.5); addSh(6 + l, 1); pop(`🖤力+${v} 1.5倍`, "#fb7185"); } },
+    crimson_scythe: { n: "鮮血の大鎌", i: "🍷", r: "SR", c: "t-vmp", st: "vamp",   v: (l) => 12 + l * 2, sd: (l, v) => `${v}吸+超盾`, bd: (l, v) => `${pre1(`${v}ダメ`, v)} 吸60% 超盾`, fd: (l, v) => `${v}ダメ＋60%吸収(超過分は盾に)`, p: (l, v) => { const d = hit(v, 1); heal(Math.max(4, Math.round(d * .6)), true); } },
+    magic:          { n: "魔弾",       i: "🔥", r: "R",  c: "t-mag", st: "magic",  v: (l) => 8 + ((l * 1.8) | 0), sd: (l, v) => `貫${v} 敵- 魔+1`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 敵-${2 + ((l / 3) | 0)} 魔+1`, fd: (l, v) => `貫通${v}＋敵ATK-${2 + ((l / 3) | 0)}＋魔力+1`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1 }); S.enemy.atkDebuff += 2 + ((l / 3) | 0); S.magicBuff += 1; onMag(); } },
+    ice_lance:      { n: "氷結槍",     i: "❄️", r: "R",  c: "t-mag", st: "magic",  v: (l) => 7 + ((l * 1.5) | 0), sd: (l, v) => `貫${v} 盾${6 + l} 敵-`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1 })} 盾+${shB(6 + l)} 敵-${2 + ((l / 3) | 0)}`, fd: (l, v) => `貫通${v}＋盾+${6 + l}＋敵ATK-${2 + ((l / 3) | 0)}`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1 }); addSh(6 + l, 1); S.enemy.atkDebuff += 2 + ((l / 3) | 0); onMag(); } },
     arcane_surge:   { n: "魔力覚醒",   i: "🔮", r: "R",  c: "t-mag", st: "magic",  v: (l) => 4 + l, sd: (l, v) => `魔+${v} 盾${5 + l}`, bd: (l, v) => `魔+${v} 盾+${shB(5 + l)}`, fd: (l, v) => `戦闘中ずっと魔力+${v}＆盾+${5 + l}`, p: (l, v) => { S.magicBuff += v; addSh(5 + l, 1); onMag(); pop(`🔮魔+${v}`, "#c084fc"); } },
+    magic_blade:    { n: "魔法剣",     i: "🌠", r: "R",  c: "t-mag", st: "magic",  v: (l) => 5 + l, sd: (l, v) => `物${v}+貫${v}`, bd: (l, v) => `${pre1(`物${v}`, v)}+${pre1(`貫${v}`, v, { magOnly: 1 })}`, fd: (l, v) => `力補正${v}＋魔補正貫通${v}の2連撃`, p: (l, v) => { const d1 = hit(v, 1, { keepCharge: 1, quietPop: 1 }); const d2 = (S.enemy && S.enemy.hp > 0) ? hit(v, 1, { pierce: 1, magOnly: 1, quietPop: 1 }) : 0; S.chargeMult = 1; if (d1 + d2 > S.stats.maxHitDmg) S.stats.maxHitDmg = d1 + d2; pop(d2 ? `${d1}+🔥${d2}` : `${d1}`, "#fde047"); onMag(); } },
     thunder_storm:  { n: "雷嵐",       i: "🌩️", r: "SR", c: "t-mag", st: "magic",  v: (l) => 4 + ((l * .6) | 0), sd: (l, v) => `貫${v}×3`, bd: (l, v) => `貫${preN(v, 3, "", { mag: 1 })}`, fd: (l, v) => `盾貫通${v}×3連魔法(魔力毎回乗る)`, p: (l, v) => { hit(v, 3, { pierce: 1, mag: 1 }); onMag(); } },
-    meteor:         { n: "爆裂魔法",   i: "💥", r: "SR", c: "t-mag", st: "magic",  v: (l) => 15 + ((l * 2.8) | 0), sd: (l, v) => `貫${v} 魔2x`, bd: (l, v) => pre1(`貫${v}`, v, { mag: 1, mm: 2 }), fd: (l, v) => `盾貫通${v}ダメ(魔力2倍適用)`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1, mm: 2 }); onMag(); } },
-    chaos_magic:    { n: "混沌魔法",   i: "🎰", r: "SR", c: "t-mag", st: "magic", gm: 1, v: (l) => 16 + l * 3, sd: (l, v) => `貫${v}/${4 + l} 魔+`, bd: (l, v) => { const e = calcRaw(v, { mag: 1 }); return e !== v ? `貫${v}/${4 + l}${pTag(e, v)}` : `60%貫${v}か${4 + l}`; }, fd: (l, v) => `60%貫通${v}＆魔+${2 + ((l / 5) | 0)} / 失敗貫通${4 + l}`, p: (l, v) => { const w = Math.random() < .6; hit(w ? v : 4 + l, 1, { pierce: 1, mag: 1 }); if (w) S.magicBuff += 2 + ((l / 5) | 0); onMag(); } },
-    poison:         { n: "毒刃",       i: "☠️", r: "R",  c: "t-psn", st: "poison", v: (l) => 3 + ((l * .6) | 0), sd: (l, v) => `${5 + l} 毒+${v}`, bd: (l, v) => `${pre1(String(5 + l), 5 + l)} 毒+${psB(v)}`, fd: (l, v) => `${5 + l}ダメ＋毒+${v}`, p: (l, v) => { hit(5 + l, 1); addPsn(v); } },
-    venom_mist:     { n: "毒霧",       i: "🌫️", r: "R",  c: "t-psn", st: "poison", v: (l) => 4 + ((l * .7) | 0), sd: (l, v) => `毒+${v} 盾${5 + l}`, bd: (l, v) => `毒+${psB(v)} 盾+${shB(5 + l)}`, fd: (l, v) => `毒+${v}＆盾+${5 + l}`, p: (l, v) => { const q = addPsn(v); addSh(5 + l, 1); pop(`☠️毒+${q}`, "#a3e635"); } },
-    poison_burst:   { n: "毒爆破",     i: "🧪", r: "SR", c: "t-psn", st: "poison", v: (l) => +(1.5 + l * .1).toFixed(1), sd: (l, v) => `毒${v}倍(半消)`, bd: (l, v) => (!S.enemy || S.enemy.poison <= 0) ? `毒+${psB(4 + ((l * .5) | 0))}` : `毒${v}x${pTag(Math.ceil(S.enemy.poison * v), S.enemy.poison, "貫")}`, fd: (l, v) => `敵毒×${v}貫通ダメ(毒半分消費)`, p: (l, v) => { if (S.enemy.poison <= 0) { pop(`☠️毒+${addPsn(4 + ((l * .5) | 0))}`, "#a3e635"); return; } const d = Math.ceil(S.enemy.poison * v); S.enemy.hp = Math.max(0, S.enemy.hp - d); S.enemy.poison >>= 1; if (d > S.stats.maxHitDmg) S.stats.maxHitDmg = d; shake(); pop(`🧪${d}!`, "#a3e635"); } },
-    shield_bash:    { n: "盾殴り",     i: "🧱", r: "R",  c: "t-def", st: "def",    v: (l) => 6 + ((l * 1.5) | 0), sd: (l, v) => `盾+${v}&打`, bd: (l, v) => { const g = shB(v); return `盾+${g}${pTag(calcRaw(S.shield + g, { sh: 1 }), g, "打")}`; }, fd: (l, v) => `盾+${v}後、盾値ダメ(呪い無効)`, p: (l, v) => { addSh(v, 1); hit(S.shield, 1, { sh: 1 }); } },
+    chaos_magic:    { n: "混沌魔法",   i: "🎰", r: "SR", c: "t-mag", st: "magic", gm: 1, v: (l) => 16 + l * 3, sd: (l, v) => `${gmRate(l)}%貫${v}/${4 + l}`, bd: (l, v) => `${gmRate(l)}%貫${pre1(String(v), v, { mag: 1 })}/${4 + l} 魔+${2 + ((l / 5) | 0)}`, fd: (l, v) => `${gmRate(l)}%貫通${v}＆魔+${2 + ((l / 5) | 0)} / 失敗貫通${4 + l}`, p: (l, v) => { const w = Math.random() * 100 < gmRate(l); hit(w ? v : 4 + l, 1, { pierce: 1, mag: 1 }); if (w) S.magicBuff += 2 + ((l / 5) | 0); onMag(); } },
+    miasma_drain:   { n: "瘴毒吸収",   i: "🥀", r: "SR", c: "t-mag", st: "magic", psn: 1, v: (l) => 9 + l * 2, sd: (l, v) => `貫${v} 毒+${3 + ((l * .6) | 0)} 毒吸`, bd: (l, v) => { const pA = psB(3 + ((l * .6) | 0)), hB = 2 + ((l / 2) | 0) + (S.enemy ? S.enemy.poison : 0) + pA, hE = hasRel("crimson_cloak") ? Math.round(hB * 1.3) : hB; return `${pre1(`貫${v}`, v, { mag: 1 })} 毒+${pA} 吸(${hE})`; }, fd: (l, v) => `貫通${v}＋毒+${3 + ((l * .6) | 0)}＋(敵毒+${2 + ((l / 2) | 0)})吸血`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1 }); addPsn(3 + ((l * .6) | 0)); heal(2 + ((l / 2) | 0) + S.enemy.poison); onMag(); } },
+    poison:         { n: "毒刃",       i: "☠️", r: "R",  c: "t-psn", st: "poison", v: (l) => 3 + ((l * .7) | 0), sd: (l, v) => `${5 + l} 毒+${v}`, bd: (l, v) => `${pre1(`${5 + l}ダメ`, 5 + l)} 毒+${psB(v)}`, fd: (l, v) => `${5 + l}ダメ＋毒+${v}`, p: (l, v) => { hit(5 + l, 1); addPsn(v); } },
+    venom_mist:     { n: "毒霧",       i: "🌫️", r: "R",  c: "t-psn", st: "poison", v: (l) => 5 + ((l * .8) | 0), sd: (l, v) => `毒+${v} 盾${5 + l}`, bd: (l, v) => `毒+${psB(v)} 盾+${shB(5 + l)}`, fd: (l, v) => `毒+${v}＆盾+${5 + l}`, p: (l, v) => { const q = addPsn(v); addSh(5 + l, 1); pop(`☠️毒+${q}`, "#a3e635"); } },
+    poison_burst:   { n: "毒爆破",     i: "🧪", r: "SR", c: "t-psn", st: "poison", v: (l) => +(1.5 + l * .1).toFixed(1), sd: (l, v) => `毒${v}倍貫通`, bd: (l, v) => (!S.enemy || S.enemy.poison <= 0) ? `毒+${psB(4 + ((l * .6) | 0))}` : `毒${v}倍${pTag(Math.ceil(S.enemy.poison * v), S.enemy.poison, "貫")}`, fd: (l, v) => `敵の毒を${v}倍にし毒値ぶん貫通ダメ`, p: (l, v) => { if (S.enemy.poison <= 0) { pop(`☠️毒+${addPsn(4 + ((l * .6) | 0))}`, "#a3e635"); return; } S.enemy.poison = Math.ceil(S.enemy.poison * v); const d = S.enemy.poison; S.enemy.hp = Math.max(0, S.enemy.hp - d); if (d > S.stats.maxHitDmg) S.stats.maxHitDmg = d; shake(); pop(`🧪${d}!`, "#a3e635"); } },
+    shield_bash:    { n: "盾殴り",     i: "🧱", r: "R",  c: "t-def", st: "def",    v: (l) => 9 + l * 2, sd: (l, v) => `盾+${v} 打1.2x`, bd: (l, v) => { const g = shB(v), raw = Math.round((S.shield + g) * 1.2); return `盾+${g}${pTag(calcRaw(raw, { sh: 1 }), g, "打")}`; }, fd: (l, v) => `盾+${v}後、現在盾の1.2倍ダメ(呪い無効)`, p: (l, v) => { addSh(v, 1); hit(Math.round(S.shield * 1.2), 1, { sh: 1 }); } },
     counter:        { n: "反撃構え",   i: "🌵", r: "SR", c: "t-def", st: "def",    v: (l) => 8 + ((l * 1.6) | 0), sd: (l, v) => `盾${v} 反${v}`, bd: (l, v) => `盾+${shB(v)} 反射${v}`, fd: (l, v) => `盾+${v}＆被弾時${v}反射`, p: (l, v) => { const s = addSh(v, 1); S.counterDmg += v; pop(`🌵盾+${s} 反${v}`, "#38bdf8"); } },
-    fortress:       { n: "聖防壁",     i: "🏰", r: "SR", c: "t-def", st: "def",    v: (l) => 12 + l * 2, sd: (l, v) => `盾+${v} 持越`, bd: (l, v) => `盾+${shB(v)} 半分持越`, fd: (l, v) => `盾+${v}＆次ターン半分持越`, p: (l, v) => { S.retainShield = true; pop(`🏰盾+${addSh(v, 1)}🔒`, "#38bdf8"); } },
-    multi:          { n: "乱れ撃ち",   i: "🌪️", r: "R",  c: "t-atk", st: "combo",  v: (l) => 3 + ((l * .5) | 0), sd: (l, v) => `${v}×${3 + ((l / 5) | 0)}連`, bd: (l, v) => preN(v, 3 + ((l / 5) | 0)), fd: (l, v) => `${v}ダメ×${3 + ((l / 5) | 0)}連撃`, p: (l, v) => hit(v, 3 + ((l / 5) | 0)) },
+    fortress:       { n: "聖防壁",     i: "🏰", r: "SR", c: "t-def", st: "def",    v: (l) => 12 + l * 2, sd: (l, v) => `盾+${v} 持越`, bd: (l, v) => `盾+${shB(v)} 次半持越`, fd: (l, v) => `盾+${v}＆次ターン半分持越`, p: (l, v) => { S.retainShield = true; pop(`🏰盾+${addSh(v, 1)}🔒`, "#38bdf8"); } },
+    multi:          { n: "乱れ撃ち",   i: "🌪️", r: "R",  c: "t-atk", st: "combo",  v: (l) => 3 + ((l * .5) | 0), sd: (l, v) => `${v}×${3 + ((l / 5) | 0)}連`, bd: (l, v) => preN(v, 3 + ((l / 5) | 0), "連"), fd: (l, v) => `${v}ダメ×${3 + ((l / 5) | 0)}連撃`, p: (l, v) => hit(v, 3 + ((l / 5) | 0)) },
     rapid_blade:    { n: "迅雷刃",     i: "🗡️", r: "R",  c: "t-atk", st: "combo",  v: (l) => 2 + ((l * .4) | 0), sd: (l, v) => `${v}×${3 + (((l + 2) / 4) | 0)} 力+${1 + ((l / 5) | 0)}`, bd: (l, v) => `${preN(v, 3 + (((l + 2) / 4) | 0))} 力+${1 + ((l / 5) | 0)}`, fd: (l, v) => `${v}×${3 + (((l + 2) / 4) | 0)}連＋力+${1 + ((l / 5) | 0)}`, p: (l, v) => { hit(v, 3 + (((l + 2) / 4) | 0)); S.battleAtkBuff += 1 + ((l / 5) | 0); } },
     battle_cry:     { n: "戦意高揚",   i: "💪", r: "R",  c: "t-chg", st: "combo",  v: (l) => 2 + ((l * .6) | 0), sd: (l, v) => `力+${v} 盾${5 + l}`, bd: (l, v) => `力+${v} 盾+${shB(5 + l)}`, fd: (l, v) => `戦闘中ずっと力+${v}＆盾+${5 + l}`, p: (l, v) => { S.battleAtkBuff += v; addSh(5 + l, 1); pop(`💪力+${v}`, "#fde047"); } },
     charge:         { n: "チャージ",   i: "⚡", r: "R",  c: "t-chg", st: "basic",  v: (l) => +(1.8 + l * .1).toFixed(1), sd: (l, v) => `次${v}倍 盾${3 + l}`, bd: (l, v) => `次${v}倍 盾+${shB(3 + l)}`, fd: (l, v) => `次攻撃${v}倍＋盾+${3 + l}`, p: (l, v) => { S.chargeMult = Math.max(S.chargeMult, v); addSh(3 + l, 1); pop(`⚡次${v}倍!`, "#fde047"); } },
-    gamble:         { n: "博打斬り",   i: "🎲", r: "SR", c: "t-chg", st: "gamble", gm: 1, v: (l) => 18 + l * 3, sd: (l, v) => `貫${v}か${4 + l}`, bd: (l, v) => { const e = calcRaw(v); return e !== v ? `貫${v}/${4 + l}${pTag(e, v)}` : `60%貫${v}か${4 + l}`; }, fd: (l, v) => `60%盾貫通${v} / 失敗${4 + l}`, p: (l, v) => { hit(Math.random() < .6 ? v : 4 + l, 1, { pierce: 1 }); } },
-    holy:           { n: "聖剣連舞",   i: "✨", r: "UR", c: "t-UR",  st: "combo",  v: (l) => 5 + ((l * .8) | 0), sd: (l, v) => `${v}×3 癒${5 + l}`, bd: (l, v) => `${preN(v, 3)} 癒${5 + l}`, fd: (l, v) => `${v}×3連＋HP${5 + l}回復`, p: (l, v) => { hit(v, 3); heal(5 + l); } },
-    sacred_aegis:   { n: "神域結界",   i: "⚜️", r: "UR", c: "t-UR",  st: "def",    v: (l) => 10 + l * 2, sd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾反${v}`, bd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾${shB(v)}反${v}`, fd: (l, v) => `戦闘中力・魔+${2 + ((l * .5) | 0)}＆盾+${v}＆反射${v}`, p: (l, v) => { const u = 2 + ((l * .5) | 0); S.battleAtkBuff += u; S.magicBuff += u; const s = addSh(v, 1); S.counterDmg += v; pop(`⚜️力魔+${u} 盾+${s}`, "#fde047"); } },
+    gamble:         { n: "博打斬り",   i: "🎲", r: "SR", c: "t-chg", st: "gamble", gm: 1, v: (l) => 18 + l * 3, sd: (l, v) => `${gmRate(l)}%貫${v}/${4 + l}`, bd: (l, v) => `${gmRate(l)}%貫${pre1(String(v), v)}/${4 + l}`, fd: (l, v) => `${gmRate(l)}%盾貫通${v} / 失敗${4 + l}`, p: (l, v) => { hit(Math.random() * 100 < gmRate(l) ? v : 4 + l, 1, { pierce: 1 }); } },
+    holy:           { n: "聖剣連舞",   i: "✨", r: "UR", c: "t-UR",  st: "combo",  v: (l) => 5 + ((l * .8) | 0), sd: (l, v) => `${v}×3 癒${5 + l}`, bd: (l, v) => `${preN(v, 3)} 癒+${hasRel("crimson_cloak") ? Math.round((5 + l) * 1.3) : 5 + l}`, fd: (l, v) => `${v}×3連＋HP${5 + l}回復`, p: (l, v) => { hit(v, 3); heal(5 + l); } },
+    sacred_aegis:   { n: "神域結界",   i: "⚜️", r: "UR", c: "t-UR",  st: "def",    v: (l) => 10 + l * 2, sd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾反${v}`, bd: (l, v) => `力魔+${2 + ((l * .5) | 0)} 盾+${shB(v)} 反${v}`, fd: (l, v) => `戦闘中力・魔+${2 + ((l * .5) | 0)}＆盾+${v}＆反射${v}`, p: (l, v) => { const u = 2 + ((l * .5) | 0); S.battleAtkBuff += u; S.magicBuff += u; const s = addSh(v, 1); S.counterDmg += v; pop(`⚜️力魔+${u} 盾+${s}`, "#fde047"); } },
+    meteor:         { n: "爆裂魔法",   i: "💥", r: "UR", c: "t-UR",  st: "magic",  v: (l) => 18 + l * 3, sd: (l, v) => `貫${v} 魔2x+盾`, bd: (l, v) => `${pre1(`貫${v}`, v, { mag: 1, mm: 2 })} 魔2x 盾+${shB(4 + l + S.magicBuff * 2)}`, fd: (l, v) => `貫通${v}(魔力2倍)＋盾(${4 + l}+魔×2)`, p: (l, v) => { hit(v, 1, { pierce: 1, mag: 1, mm: 2 }); const s = addSh(4 + l + S.magicBuff * 2, 1); setTimeout(() => pop(`🛡️+${s}`, "#38bdf8"), 110); onMag(); } },
   };
   const CARD_IDS = Object.keys(CARDS);
   const cVal = (d, l, fn) => d[fn](l, d.v(l));
 
   const POOL = {
     N: ["slash", "guard", "heal"],
-    R: ["vamp", "blood_fang", "blood_pact", "magic", "ice_lance", "arcane_surge", "multi", "rapid_blade", "battle_cry", "poison", "venom_mist", "shield_bash", "charge"],
-    SR: ["crimson_scythe", "thunder_storm", "meteor", "chaos_magic", "poison_burst", "counter", "fortress", "gamble"],
-    UR: ["holy", "sacred_aegis"],
+    R: ["vamp", "blood_fang", "blood_pact", "magic", "ice_lance", "arcane_surge", "magic_blade", "multi", "rapid_blade", "battle_cry", "poison", "venom_mist", "shield_bash", "charge"],
+    SR: ["crimson_scythe", "thunder_storm", "chaos_magic", "miasma_drain", "poison_burst", "counter", "fortress", "gamble"],
+    UR: ["holy", "sacred_aegis", "meteor"],
   };
 
   // === メタ＆図鑑 ===
@@ -600,7 +603,7 @@
     return { main: h.slice(0, 2), quick: null };
   }
 
-  // === システム通知＆0.3秒敵登場演出（戦闘中ログは廃止） ===
+  // === システム通知＆0.3秒敵登場演出 ===
   function showSysToast(msg, ms = 900) {
     if (!msg) return;
     if (toastTimer) clearTimeout(toastTimer);
@@ -653,7 +656,6 @@
     E.rec.classList.toggle("go", !!go);
   }
 
-  // 2択または3択（3択時は戦闘中と同じ「左2枚＋右狭い縦長枠」）
   function show2(c1, c2, sideOpt = null) {
     E.app.classList.remove("bat");
     E.bpad.classList.remove("on");
@@ -819,7 +821,7 @@
   function hit(base, times, o = {}) {
     if (!S.enemy || S.enemy.hp <= 0) return 0;
     const est = calcRaw(base, o), boosted = S.chargeMult > 1;
-    S.chargeMult = 1;
+    if (!o.keepCharge) S.chargeMult = 1;
     let tot = 0, landed = 0;
     for (let i = 0; i < times && S.enemy.hp > 0; i++) {
       let d = Math.max(1, Math.round(est * (.94 + Math.random() * .12)));
@@ -829,7 +831,9 @@
     }
     if (tot > S.stats.maxHitDmg) S.stats.maxHitDmg = tot;
     shake();
-    pop(times > 1 ? `${tot} (${landed}Hit)` : (o.pierce ? `🔥${tot}` : `${tot}`), boosted ? "#fde047" : "#fff");
+    if (!o.quietPop) {
+      pop(times > 1 ? `${tot} (${landed}Hit)` : (o.pierce ? `🔥${tot}` : `${tot}`), boosted ? "#fde047" : "#fff");
+    }
     if (landed >= 3 && hasRel("chain_ring")) { addSh(6, 1); S.battleAtkBuff += 1; setTimeout(() => pop("🌀盾+6 力+1", "#38bdf8"), 110); }
     return tot;
   }
@@ -1000,8 +1004,9 @@
     } else if (sc.et === "forge") {
       const c1 = S.deck.find((c) => c.uid === sc.uids[0]), c2 = sc.uids[1] ? S.deck.find((c) => c.uid === sc.uids[1]) : null;
       if (!c1) { evCamp(); return; }
+      // 基本カードは+2強化、その他は+1強化
       const mkU = (c) => {
-        const d = CARDS[c.id], nl = Math.min(MAX_LV, c.lv + 1);
+        const d = CARDS[c.id], step = d.k ? 2 : 1, nl = Math.min(MAX_LV, c.lv + step);
         return { m: `${d.i} ${d.n}${lvT(c.lv)} → +${nl}`, s: cVal(d, nl, "fd"), c: "t-chg", f: () => { c.lv = nl; pop(`+${nl}!`, "#fde047"); E.log.textContent = `${d.n}+${nl}に強化した！`; go(320); } };
       };
       const restBase = Math.ceil(S.maxHp * .28);
@@ -1191,6 +1196,7 @@
     const map = { poison: "poisonUses", def: "defUses", combo: "comboUses", magic: "magicUses", gamble: "gambleUses", vamp: "vampUses", heal: "healUses" };
     if (map[d.st]) S.stats[map[d.st]] = (S.stats[map[d.st]] || 0) + 1;
     if (d.gm && d.st !== "gamble") S.stats.gambleUses = (S.stats.gambleUses || 0) + 1;
+    if (d.psn && d.st !== "poison") S.stats.poisonUses = (S.stats.poisonUses || 0) + 1;
 
     S.discardPile.push(...S.hand); S.hand = [];
     cVal(d, card.lv, "p");
@@ -1203,9 +1209,9 @@
   function poisonAndEnemy() {
     if (!S.enemy) return;
     if (S.enemy.poison > 0) {
-      const pd = S.enemy.poison + (hasRel("viper_fang") ? 2 : 0);
+      const pd = S.enemy.poison;
       S.enemy.hp = Math.max(0, S.enemy.hp - pd);
-      S.enemy.poison = Math.max(0, S.enemy.poison - 1);
+      if (!hasRel("viper_fang")) S.enemy.poison = Math.max(0, S.enemy.poison - 1);
       if (hasRel("acid_pot")) heal(3);
       pop(`☠️${pd}`, "#a3e635"); ui();
       if (S.enemy.hp <= 0) { setTimeout(winBattle, 240); return; }
@@ -1302,8 +1308,15 @@
     return list[(Math.random() * list.length) | 0];
   }
 
-  function rollLv(minT) {
-    const f = Math.max(1, S.floor), prob = (minT >= 2 ? .55 : minT === 1 ? .45 : .35) + (S.hard ? .08 : 0) + f * .022;
+  // 基本カードは入手時の初期+値が高めに出現
+  function rollLv(minT, cardId) {
+    const f = Math.max(1, S.floor);
+    if (cardId && CARDS[cardId] && CARDS[cardId].k) {
+      const baseMin = Math.min(MAX_LV, 2 + ((f / 5) | 0));
+      const maxB = Math.min(MAX_LV, baseMin + 2 + ((f / 6) | 0) + (S.hard ? 1 : 0));
+      return Math.min(MAX_LV, baseMin + ((Math.random() * (maxB - baseMin + 1)) | 0));
+    }
+    const prob = (minT >= 2 ? .55 : minT === 1 ? .45 : .35) + (S.hard ? .08 : 0) + f * .022;
     if (Math.random() >= Math.min(.9, prob)) return 0;
     const mx = Math.min(MAX_LV, 1 + ((f / 3) | 0) + (minT >= 2 ? 1 : 0) + (S.hard ? 1 : 0));
     return Math.min(MAX_LV, 1 + ((Math.pow(Math.random(), 1.65) * mx) | 0));
@@ -1321,7 +1334,7 @@
 
   function offerReward(minT, msg) {
     const id1 = rollCard(minT), id2 = rollCard(minT, id1);
-    enter({ type: "reward", msg, o1: { id: id1, lv: rollLv(minT) }, o2: { id: id2, lv: rollLv(minT) } });
+    enter({ type: "reward", msg, o1: { id: id1, lv: rollLv(minT, id1) }, o2: { id: id2, lv: rollLv(minT, id2) } });
   }
 
   // === ゲームオーバー ===
@@ -1375,7 +1388,7 @@
 
     const enB = [];
     if (en.shield > 0) enB.push(`🛡️ 敵盾 ${en.shield}`);
-    if (en.poison > 0) enB.push(`☠️ 毒 ${en.poison} (毎T ${en.poison + (hasRel("viper_fang") ? 2 : 0)}ダメ)`);
+    if (en.poison > 0) enB.push(`☠️ 毒 ${en.poison} (毎T ${en.poison}ダメ${hasRel("viper_fang") ? "・減衰なし" : ""})`);
     if (en.atkDebuff > 0) enB.push(`⬇️ 攻撃 -${en.atkDebuff}`);
     const enSt = enB.length ? enB.join(" / ") : "状態異常なし";
 
